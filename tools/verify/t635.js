@@ -7,11 +7,13 @@ const URL='http://localhost:'+(process.env.NPORT||8105)+'/work.html', CODE='NISS
  await p.goto(URL); await p.waitForSelector('#heroPass',{timeout:15000}); await p.waitForTimeout(800); await p.click('#heroPass'); await p.keyboard.type('1234'); await p.click('#heroPass2'); await p.keyboard.type('1234'); await p.click('text=Crear y entrar'); await p.waitForTimeout(2500); try{ await p.click('text=Ahora no',{timeout:800}); }catch(e){}
  await p.evaluate(()=>{ window.__pla.open(); }); await p.waitForTimeout(800);
  await p.evaluate(()=>{ const P=window.__pla.st(); P.emps=P.emps||[]; for(let i=0;i<6;i++) P.emps.push({id:'eZ'+i,n:'FUNC '+i,days:{},con:{}}); window.__svIntent&&window.__svIntent(); window.__pla.save(); });
- const sync=async()=>{ await p.evaluate(()=>{ try{ window.__svIntent&&window.__svIntent(); window.__syncNow(); }catch(e){} }); await p.waitForTimeout(3500); };
+ await p.evaluate(()=>{ window.__tes.open(); }); await p.waitForTimeout(6000); await p.click('[data-sv="seed"]'); await p.waitForTimeout(300); await p.click('.ask-ov [data-ak="yes"]'); await p.waitForTimeout(300); await p.click('.ask-ov [data-ak="yes"]'); await p.waitForTimeout(5000);
+ const sync=async()=>{ await p.evaluate(()=>{ try{ window.__svIntent&&window.__svIntent(); window.__sv.push(); }catch(e){} }); await p.waitForTimeout(3500); };
  await sync(); await sync();
  const n0=await p.evaluate(()=>window.__pla.st().emps.filter(e=>/^eZ/.test(e.id)).length); ok(n0===6,'6 funcionarios cargados y subidos');
  // el aparato «pierde» 6 funcionarios (como cuando bajó la central incompleta) y alguien toca algo
  await p.evaluate(()=>{ const P=window.__pla.st(); P.emps=P.emps.filter(e=>!/^eZ/.test(e.id)); window.__svIntent&&window.__svIntent(); window.__pla.save(); }); await sync();
+ const dbg=await p.evaluate(()=>{ const S=window.__sv&&window.__sv.st&&window.__sv.st(); if(!S) return 'nosv'; return {on:S.on, known:Object.keys(S.known||{}).length, kz:Object.keys(S.known||{}).filter(k=>/eZ/.test(k)||/eZ/.test(JSON.stringify(S.known[k].m||''))).length, q:Object.keys(S.q||{}).length, qdel:Object.values(S.q||{}).filter(x=>x.del).length, err:S.err, mode:S.mode}; }); console.log('dbg',JSON.stringify(dbg));
  const sh=await p.isVisible('#svDel'); ok(sh,'sale el escudo: este aparato quiere BORRAR datos de la central');
  if(sh){ await p.click('#svDel [data-sd="no"]'); await p.waitForTimeout(4000); }
  const n1=await p.evaluate(()=>window.__pla.st().emps.filter(e=>/^eZ/.test(e.id)).length); ok(n1===6,'«No borrar»: los 6 funcionarios vuelven a este aparato ('+n1+')');
