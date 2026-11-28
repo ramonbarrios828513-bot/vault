@@ -1,0 +1,19 @@
+// v1359 · 🛡️ «No borrar: traer todo de nuevo» vuelve a poner en el aparato lo que le faltaba, y el aviso de borrar NO vuelve a salir al seguir trabajando
+const { chromium } = require('/opt/node-tools/node_modules/playwright');
+let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+const URL='http://localhost:'+(process.env.NPORT||8105)+'/work.html', CODE='NISSI-ABCD-EFGH-JKLM-NPQR-STUV';
+(async()=>{ const b=await chromium.launch();
+ const ctx=await b.newContext({viewport:{width:1366,height:900}}); await ctx.route(/fonts\.googleapis|jsdelivr|gstatic|cdnjs/, r=>r.abort()); await ctx.addInitScript((c)=>{ window.__plModeOK=true; window.__dblOK=true; try{ localStorage.setItem('wk-face','fam'); localStorage.setItem('nube-role','first'); if(!localStorage.getItem('nube-code')) localStorage.setItem('nube-code',c); }catch(e){} }, CODE); const p=await ctx.newPage(); p.on('dialog',d=>d.accept()); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(URL); await p.waitForSelector('#heroPass',{timeout:15000}); await p.waitForTimeout(800); await p.click('#heroPass'); await p.keyboard.type('1234'); await p.click('#heroPass2'); await p.keyboard.type('1234'); await p.click('text=Crear y entrar'); await p.waitForTimeout(2500); try{ await p.click('text=Ahora no',{timeout:800}); }catch(e){}
+ await p.evaluate(()=>{ window.__pla.open(); }); await p.waitForTimeout(800);
+ await p.evaluate(()=>{ const P=window.__pla.st(); P.emps=P.emps||[]; for(let i=0;i<6;i++) P.emps.push({id:'eZ'+i,n:'FUNC '+i,days:{},con:{}}); window.__svIntent&&window.__svIntent(); window.__pla.save(); });
+ const sync=async()=>{ await p.evaluate(()=>{ try{ window.__svIntent&&window.__svIntent(); window.__syncNow(); }catch(e){} }); await p.waitForTimeout(3500); };
+ await sync(); await sync();
+ const n0=await p.evaluate(()=>window.__pla.st().emps.filter(e=>/^eZ/.test(e.id)).length); ok(n0===6,'6 funcionarios cargados y subidos');
+ // el aparato «pierde» 6 funcionarios (como cuando bajó la central incompleta) y alguien toca algo
+ await p.evaluate(()=>{ const P=window.__pla.st(); P.emps=P.emps.filter(e=>!/^eZ/.test(e.id)); window.__svIntent&&window.__svIntent(); window.__pla.save(); }); await sync();
+ const sh=await p.isVisible('#svDel'); ok(sh,'sale el escudo: este aparato quiere BORRAR datos de la central');
+ if(sh){ await p.click('#svDel [data-sd="no"]'); await p.waitForTimeout(4000); }
+ const n1=await p.evaluate(()=>window.__pla.st().emps.filter(e=>/^eZ/.test(e.id)).length); ok(n1===6,'«No borrar»: los 6 funcionarios vuelven a este aparato ('+n1+')');
+ await sync(); await sync(); ok(!(await p.isVisible('#svDel')),'al seguir trabajando el aviso NO vuelve a salir');
+ ok(!errs.length,'sin errores '+errs.join(' | ')); console.log('fallas '+fail); await b.close(); process.exit(fail?1:0); })();
