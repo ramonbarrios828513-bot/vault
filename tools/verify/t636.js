@@ -1,0 +1,22 @@
+// v1359 · 🍬 vuelto en producto cuando el aparato NO tiene el stock cargado (la notebook): igual sugiere los productos, y el campo blanco BUSCA mientras escribís (nombre o barra) con su barra para copiar
+const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1200,height:900}});
+ await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=false; V.sales=[]; V.movs=[]; V.vendAct='Ana'; V.pr=V.pr||{}; delete V.pr.vuArts; delete V.pr.vuInit;
+   Object.assign(V.arts,{ m1:{id:'m1',n:'IBUPROFENO 400',pvp:2650,u:1}, c1:{id:'c1',n:'CARAMELO HORTELA MENTA',pvp:35,u:1,bar:['7891234567895']}, c3:{id:'c3',n:'CHICLE BELDENT',pvp:100,u:1}, k9:{id:'k9',n:'CARAMELO SIN STOCK',pvp:50,u:1} });
+   V.stk={}; V.stk.k9=0; V.sold={}; window.__vt.open(); });
+ await p.waitForTimeout(300);
+ await p.click('#ventas [data-vt="ini"]'); await p.waitForTimeout(300); await p.fill('.vt-cnt [data-vn="GS:1000"]','10'); await p.dispatchEvent('.vt-cnt [data-vn="GS:1000"]','change'); await p.waitForTimeout(200); await p.click('.vt-cnt [data-vc="ok"]'); await p.waitForTimeout(500);
+ await p.evaluate(()=>document.querySelectorAll('.ico-ov,.vt-aut,.ask-ov').forEach(o=>o.remove()));
+ await p.evaluate(()=>{ const V=window.__vt.st(), t=V.tabs[0]; V.cur=t.id; t.cat='sd'; t.fp='ef'; t.lines=[{aid:'m1',n:'IBUPROFENO 400',q:1,pvp:2650,uq:1,nodesc:true,val:true}]; window.__vt.open(); });
+ await p.waitForTimeout(300); await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(600);
+ await p.fill('.vt-ov [data-rqn="1000"]','3'); await p.dispatchEvent('.vt-ov [data-rqn="1000"]','input'); await p.waitForTimeout(800);
+ const T=()=>p.evaluate(()=>[...document.querySelectorAll('.vt-ov')].pop().innerText); let tx=await T();
+ ok(/Falta ₲ 350 de vuelto/.test(tx),'falta ₲ 350 de vuelto');
+ ok(/CARAMELO HORTELA MENTA/.test(tx)&&/stock sin cargar/.test(tx)&&!/No hay productos/.test(tx),'sin stock cargado igual sugiere el caramelo (dice «stock sin cargar»)');
+ ok(/₲ 35 × 10 = ₲ 350/.test(tx)&&/cubre justo/.test(tx),'calcula cuántos cubren justo: 10 × ₲ 35 = ₲ 350');
+ ok(!/CARAMELO SIN STOCK/.test(tx),'el que tiene stock 0 cargado no aparece');
+ await p.click('.vt-ov [data-vtq]'); await p.waitForTimeout(300); tx=await T(); ok(/Productos para completar ₲ 350/.test(tx),'al tocar el campo blanco ya muestra los productos para el vuelto');
+ await p.fill('.vt-ov [data-vtq]','chic'); await p.dispatchEvent('.vt-ov [data-vtq]','input'); await p.waitForTimeout(300); const box=await p.evaluate(()=>document.querySelector('.vt-ov [data-vtl]').innerText); ok(/CHICLE BELDENT/.test(box)&&!/CARAMELO HORTELA/.test(box),'al escribir «chic» filtra: aparece el chicle');
+ await p.fill('.vt-ov [data-vtq]','cara'); await p.dispatchEvent('.vt-ov [data-vtq]','input'); await p.waitForTimeout(300); const box2=await p.evaluate(()=>document.querySelector('.vt-ov [data-vtl]').innerText); ok(/CARAMELO HORTELA/.test(box2)&&/7891234567895/.test(box2),'al escribir «cara» aparece el caramelo con su barra para copiar');
+ await p.click('.vt-ov [data-vtl] [data-vp="vts"]'); await p.waitForTimeout(500); const L=await p.evaluate(()=>{ const V=window.__vt.st(), t=V.tabs.find(x=>x.id===V.cur); return JSON.stringify(t.vtL||t.vt||null); }); tx=await T(); ok(/Vuelto en producto/.test(tx)&&/CARAMELO HORTELA MENTA/.test(tx),'➕ Usar lo agrega al vuelto en producto');
+ ok(!errs.length,'sin errores '+errs.join(' | ')); console.log(bad?'✘ con fallas':'✅ todo bien'); await b.close(); process.exit(bad?1:0); })();
