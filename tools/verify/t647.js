@@ -6,7 +6,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  await p.evaluate(()=>document.querySelector('#fichasMod [data-an]').click()); await p.waitForTimeout(600);
  await F('[data-ar="n"]','Mov Prueba'); await F('[data-ar="pa"]','X 1 mg'); await F('[data-ar="pvp"]','10000'); await F('[data-ar="costo"]','6000'); await F('[data-ar="stk0"]','100');
  await p.evaluate(()=>[...document.querySelectorAll('.ico-ov')].pop().querySelector('[data-ok]').click()); await p.waitForTimeout(800);
- const id=await p.evaluate(()=>{ const V=window.__vt.st(); const id=Object.keys(V.arts).find(i=>V.arts[i].n==='Mov Prueba'); V.sold[id]=31; V.sales.push({t:Date.now(),num:9,tab:'Venta 1',vend:'Emilce',lines:[{aid:id,q:1,uq:20,n:'Mov Prueba - Caja x20'},{aid:id,q:1,uq:10,n:'Mov Prueba - Tira x10'},{aid:id,q:1,uq:1,n:'Mov Prueba - Fracción'}]}); return id; });
+ const id=await p.evaluate(()=>{ const V=window.__vt.st(); const id=Object.keys(V.arts).find(i=>V.arts[i].n==='Mov Prueba'); V.sold[id]=31; V.sales.push({t:Date.now(),num:9,tab:'Venta 1',vend:'Emilce',cli:'Juan Pérez',lines:[{aid:id,q:1,uq:20,pt:'caja',pid:'caja',n:'Mov Prueba - Caja x20'},{aid:id,q:1,uq:10,pt:'tab',pid:'ptab',n:'Mov Prueba - Tira x10'},{aid:id,q:1,uq:1,pt:'fr',pid:'pfr',n:'Mov Prueba - Fracción'}]}); return id; });
  await p.evaluate(()=>{ document.querySelectorAll('.ico-ov').forEach(o=>o.remove()); window.__fichas.open(); }); await p.waitForTimeout(500);
  await p.evaluate(id=>document.querySelector('#fichasMod [data-ae="'+id+'"]').click(),id); await p.waitForTimeout(600);
  const campo=await p.evaluate(()=>[...document.querySelectorAll('.ico-ov')].pop().querySelector('[data-ar="stk0"]').value); ok(campo==='69','la ficha muestra el stock real después de vender 31 de 100 → '+campo);
@@ -33,5 +33,11 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  t=await p.evaluate(()=>document.querySelector('.smv').innerText); ok(/Merma · vencido/.test(t)&&/vencido 10\/2026/.test(t)&&/Ana PIN/.test(t),'queda el tipo, el motivo y quién (PIN)');
  const rows=await p.evaluate(id=>window.__smv.rows(id),id); ok(rows[rows.length-1].saldo===s3,'el saldo de la última fila = stock actual');
  await p.click('.smv [data-mvf="mer"]'); await p.waitForTimeout(300); t=await p.evaluate(()=>document.querySelector('.smv').innerText); ok(/vencido/.test(t)&&!/Ticket/.test(t),'filtro 🚨 Mermas');
+ await p.click('.smv [data-mvf="all"]'); await p.waitForTimeout(300);
+ t=await p.evaluate(()=>document.querySelector('.smv').innerText); ok(/Había/.test(t)&&/Queda/.test(t)&&/Juan Pérez/.test(t)&&/Emilce/.test(t)&&/Vendido por 💊 Tira/.test(t),'cada fila: había / queda, cliente y quién vendió; resumen vendido por Tira');
+ const r2=await p.evaluate(id=>window.__smv.rows(id),id); const v=r2.filter(r=>r.k==='venta'); ok(v.every(r=>r.antes-r.q===r.saldo),'en cada venta: había − vendido = queda '+v.map(r=>r.antes+'−'+r.q+'='+r.saldo).join(' · '));
+ await p.click('.smv [data-mvr="tab"]'); await p.waitForTimeout(300); t=await p.evaluate(()=>[...document.querySelectorAll('.smv tr')].slice(1).map(r=>r.innerText).join('|')); ok(/Tira/.test(t)&&!/Fracción ·/.test(t)&&!/Caja ·/.test(t),'filtro 💊 Tira muestra solo las tiras');
+ await p.click('.smv [data-mvr="all"]'); await p.waitForTimeout(300); await p.click('.smv button.smv-ch[data-mvf="venc"]'); await p.waitForTimeout(300); t=await p.evaluate(()=>[...document.querySelectorAll('.smv tr')].slice(1).map(r=>r.innerText).join('|')); ok(/vencido/.test(t)&&!/Ticket/.test(t)&&!/Compra/.test(t),'tocar «Merma · vencido» muestra solo ese tipo');
+ await p.click('.smv [data-mvf="all"]'); await p.waitForTimeout(300);
  await p.screenshot({path:'/tmp/claude-0/smv.png'});
  ok(!errs.length,'sin errores '+errs.join(' | ')); console.log(bad?'✘ con fallas':'✅ todo bien'); await b.close(); process.exit(bad?1:0); })();
