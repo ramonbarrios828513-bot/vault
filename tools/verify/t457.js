@@ -13,6 +13,6 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  ok(/TARDE/.test(r.nov.tur)&&r.nov.u.join()==='15:00 a 23:00','noviembre impreso: 15:00 a 23:00 todo el mes');
  ok(/H[IÍ]BRIDO/.test(r.may.tur)&&r.may.u.join()==='06:30 a 23:00','mayo (antes del cambio) queda como estaba');
  ok(r.E.noCut&&r.E.exD,'sin corte y las extras siguen activas');
- ok(r.aplJun&&!r.aplMay,'desde junio el cálculo ya no usa reglas de híbrido; mayo sí');
+ ok(r.aplJun&&r.aplMay,'v1383: híbrido eliminado en TODOS los meses (junio y mayo también)');
  ok(r.E.asig.every(Boolean),'el cambio programado del 18/11 queda tachado (no borrado)');
  ok(!errs.length,'sin errores: '+errs.slice(0,3).join(' | ')); await b.close(); process.exit(fail?1:0); })();
