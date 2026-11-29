@@ -13,7 +13,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.fill('#vtQ','7840199086491'); await p.press('#vtQ','Enter'); await p.waitForTimeout(400);
  ok(/Kitadol.* x1 ✔ \| Zetamol.* x1 ⏳/.test(await L()),'el lector valida el producto sin sumar cantidad: '+await L());
  await p.evaluate(()=>[...document.querySelectorAll('#ventas [data-vt="lval"]')].pop().click()); await p.waitForTimeout(300);
- await p.evaluate(()=>{ const o=[...document.querySelectorAll('.vt-ov')].filter(x=>x.querySelector('[data-nb]')).pop(); o.querySelector('[data-nbcp]').click(); o.querySelector('[data-nbok]').click(); }); await p.waitForTimeout(400);
+ await p.evaluate(()=>{ const o=[...document.querySelectorAll('.vt-ov')].filter(x=>x.querySelector('[data-nb]')).pop(); o.querySelector('[data-nbcp]').click(); }); await p.waitForTimeout(300); await p.selectOption('[data-ba="mot"]',{index:1}); await p.click('[data-ba="ok"]'); await p.waitForTimeout(400);
  ok(/Kitadol.* x1 ✔ \| Zetamol.* x1 ✔/.test(await L()),'con «⏳ Validar por barra» + 📋 Copiar también valida: '+await L());
  await p.click('#ventas [data-vt="avent"]'); await p.waitForTimeout(500);
  ok((await p.evaluate(()=>{ const V=window.__vt.st(); const t=V.tabs.find(x=>x.id===V.cur); return t.k+':'+t.lines.length; }))==='v:2','con todo validado, ya pasa a la venta para facturar');

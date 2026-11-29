@@ -9,9 +9,10 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.click('[data-ak="yes"]'); await p.waitForTimeout(400);
  const bar=await p.evaluate(()=>window.__vt.st().arts.vs.bar[0]);
  ok(/^2\d{12}$/.test(bar),'producto sin barra: el sistema le crea su barra interna → '+bar);
- const cp=await p.evaluate(()=>{ const o=[...document.querySelectorAll('.vt-ov')].filter(x=>x.querySelector('[data-nb]')).pop(); const c=o&&o.querySelector('[data-nbcp]'); if(c) c.click(); return o?o.querySelector('[data-nb]').value:''; });
- ok(cp===bar&&(await nl())==='','📋 Copiar pone la barra en el casillero (todavía no entra): '+cp);
- await p.evaluate(()=>[...document.querySelectorAll('.vt-ov [data-nbok]')].pop().click()); await p.waitForTimeout(300);
+ await p.evaluate(()=>{ const o=[...document.querySelectorAll('.vt-ov')].filter(x=>x.querySelector('[data-nb]')).pop(); const c=o&&o.querySelector('[data-nbcp]'); if(c) c.click(); }); await p.waitForTimeout(300);
+ const ba=await p.evaluate(()=>!!document.querySelector('[data-ba="mot"]')); ok(ba&&(await nl())==='','v1369: 🔐 Copiar la barra pide motivo, foto y PIN (todavía no entra)');
+ await p.selectOption('[data-ba="mot"]',{index:1}); await p.click('[data-ba="ok"]'); await p.waitForTimeout(400);
+ await p.evaluate(()=>{ const b=[...document.querySelectorAll('.vt-ov [data-nbok]')].pop(); if(b) b.click(); }); await p.waitForTimeout(300);
  ok(/Gripasan.* x1/.test(await nl()),'✅ Validar y cargar: entra a la venta → '+await nl());
  // cambiar la barra desde la ficha: la vieja queda inactiva
  await p.evaluate(()=>window.__fichas.open()); await p.waitForTimeout(300); await p.click('#fichasMod [data-ae="vs"]'); await p.waitForTimeout(400);
