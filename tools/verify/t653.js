@@ -6,7 +6,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(600); const inp=await p.$('[data-rqn="10000"]'); await inp.fill('1'); await inp.dispatchEvent('input'); await p.waitForTimeout(300); await p.click('[data-vp="ok"]'); await p.waitForTimeout(900);
  let r=await p.evaluate(()=>{ const V=window.__vt.st(); return {s:V.sales.length, l:V.tabs.find(x=>x.id===window.__tid).lines.length, pd:!!(V.paid&&V.paid[window.__tid])}; }); ok(r.s===1&&r.l===0&&r.pd,'al cobrar la ventana queda VACÍA y sellada '+JSON.stringify(r));
  // copia vieja vuelve a aparecer (otra ventana / guardado viejo)
- await p.evaluate(()=>{ document.querySelectorAll('.ico-ov,.ask-ov').forEach(o=>o.remove()); const V=window.__vt.st(); V.tabs.find(x=>x.id===window.__tid).lines=JSON.parse(JSON.stringify(window.__old)); });
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov,.ask-ov').forEach(o=>o.remove()); const V=window.__vt.st(); const tt=V.tabs.find(x=>x.id===window.__tid); tt.lines=JSON.parse(JSON.stringify(window.__old)); tt.mt=Date.now()-60000; });
  await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(600);
  r=await p.evaluate(()=>{ const V=window.__vt.st(); return {s:V.sales.length, l:V.tabs.find(x=>x.id===window.__tid).lines.length, dlg:!!document.querySelector('[data-rqn]')}; }); ok(r.s===1&&r.l===0&&!r.dlg,'si vuelven los mismos productos ya cobrados: se limpian solos y NO se cobran dos veces '+JSON.stringify(r));
  // venta nueva igual en la misma ventana (cargada después) sí se puede

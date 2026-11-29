@@ -1,7 +1,7 @@
 // v1378 · 🛵 delivery: sí o sí cobrar el envío o marcarlo GRATIS con motivo; si no, no pasa a venta ni cobra
 const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1300,height:900}});
- await p.evaluate(()=>{ window.__noBarVal=1; window.__vtAut=(w,pre,d)=>d('Encargado'); window.__vt.open(); const V=window.__vt.st(); V.open=true; V.iniAt=Date.now(); V.finAt=0; V.vendAct='Ana'; const id='vadl1'; V.arts[id]={id,n:'Prod Delivery',pvp:10000,costo:6000,u:1,grp:'General'}; V.pres[id]=[{id:'caja'}]; V.stk[id]=50; V.sold[id]=0;
+ await p.evaluate(()=>{ window.__noBarVal=1; window.__dlvTest=1; window.__vtAut=(w,pre,d)=>d('Encargado'); window.__vt.open(); const V=window.__vt.st(); V.open=true; V.iniAt=Date.now(); V.finAt=0; V.vendAct='Ana'; const id='vadl1'; V.arts[id]={id,n:'Prod Delivery',pvp:10000,costo:6000,u:1,grp:'General'}; V.pres[id]=[{id:'caja'}]; V.stk[id]=50; V.sold[id]=0;
   let t=V.tabs.find(x=>x.k==='p'); t.lines=[{aid:id,pid:'caja',pt:'caja',n:'Prod Delivery',pvp:10000,cost:6000,uq:1,q:1,val:true}]; t.dlv=true; delete t.dlvFree; V.cur=t.id; window.__vt.open(); });
  await p.waitForTimeout(400); await p.evaluate(()=>document.querySelectorAll('.ico-ov,.vt-aut,.ask-ov').forEach(o=>o.remove()));
  ok(/Falta decidir el envío/.test(await p.evaluate(()=>document.querySelector('#ventas').innerText)),'el presupuesto delivery avisa «⛔ Falta decidir el envío»');
