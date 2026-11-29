@@ -18,4 +18,5 @@ const URL='http://localhost:'+(process.env.NPORT||8105)+'/work.html', CODE='NISS
  if(sh){ await p.click('#svDel [data-sd="no"]'); await p.waitForTimeout(4000); }
  const n1=await p.evaluate(()=>window.__pla.st().emps.filter(e=>/^eZ/.test(e.id)).length); ok(n1===6,'«No borrar»: los 6 funcionarios vuelven a este aparato ('+n1+')');
  await sync(); await sync(); ok(!(await p.isVisible('#svDel')),'al seguir trabajando el aviso NO vuelve a salir');
+ await p.evaluate(()=>{ const S=window.__sv.st(); const k0=Object.values(S.known)[0]; for(let i=0;i<5;i++) S.known['fakevac'+i]={t:k0.t,s:'[]',m:{p:['tes','vacia'+i],k:'V'}}; }); await sync(); const vq=await p.evaluate(()=>Object.keys(window.__sv.st().q).filter(k=>/fakevac/.test(k)).length); ok(vq===0 && !(await p.isVisible('#svDel')),'v1361: listas vacías que este aparato no tiene NO se borran ni hacen saltar el aviso');
  ok(!errs.length,'sin errores '+errs.join(' | ')); console.log('fallas '+fail); await b.close(); process.exit(fail?1:0); })();
