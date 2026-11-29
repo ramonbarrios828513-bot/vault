@@ -8,9 +8,9 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  const pv=await p.evaluate(()=>document.querySelector('[data-fxr="USD"]').textContent+' / '+document.querySelector('[data-fxr="BRL"]').textContent); await p.click('[data-fxok]'); await p.waitForTimeout(300);
  const R=await p.evaluate(()=>window.__vt.st().rate); ok(R.USD===6480&&R.BRL===1170,'banco compra US$ 7.200 y R$ 1.300 → con 10 % menos la caja recibe US$ ₲ 6.480 y R$ ₲ 1.170 (vista previa: '+pv+')');
  await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(600);
- await p.click('[data-vp="rec"]'); await p.waitForTimeout(400); const hint=await p.evaluate(()=>(document.querySelector('.vt-cnt')||{}).innerText||''); ok(/6\.480/.test(hint)&&/de hoy/.test(hint),'el cuadro de billetes muestra la cotización de hoy');
- const set=async(k,v)=>{ await p.fill('.vt-cnt [data-vn="'+k+'"]',v); await p.dispatchEvent('.vt-cnt [data-vn="'+k+'"]','change'); };
- await set('USD:5','1'); await set('BRL:10','1'); await set('GS:10000','2'); await p.waitForTimeout(200); await p.click('.vt-cnt [data-vc="ok"]'); await p.waitForTimeout(500);
+ const hint=await p.evaluate(()=>document.querySelector('.ico-ov').innerText); const noBtn=await p.evaluate(()=>!document.querySelector('[data-vp="rec"]')); ok(/6\.480/.test(hint)&&/Dólares/.test(hint)&&/Reales/.test(hint)&&noBtn,'el cuadro de billetes ya trae ₲, US$ y R$ juntos (sin botón aparte) con la cotización de hoy');
+ const set=async(k,v)=>{ const i=await p.$('[data-rqn="'+k+'"]'); await i.fill(v); await i.dispatchEvent('input'); await p.waitForTimeout(150); };
+ await set('USD:5','1'); await set('BRL:10','1'); await set('10000','2'); await p.waitForTimeout(400);
  // 5×6480=32400 + 11700 + 20000 = 64100 → vuelto 4100
  const st=await p.evaluate(()=>(document.body.innerText.match(/Pagado[^\n]*/)||[''])[0]); ok(/64\.100/.test(st)&&/Vuelto ₲ 4\.100/.test(st),'US$ 5 + R$ 10 + ₲ 20.000 = ₲ 64.100 → vuelto ₲ 4.100 ('+st+')');
  await p.click('[data-vp="ok"]'); await p.waitForTimeout(900); for(let i=0;i<3;i++){ const x=await p.evaluate(()=>{ const o=[...document.querySelectorAll('.ask-ov')].pop(); if(o){ const b=o.querySelector('[data-ak="yes"]'); if(b){ b.click(); return 1;} } return 0; }); if(!x) break; await p.waitForTimeout(400); }
