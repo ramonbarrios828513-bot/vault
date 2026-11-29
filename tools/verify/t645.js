@@ -9,4 +9,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  ok(txt.init&&/NISSIFARMA/.test(txt.s)&&/Prueba de impresora/.test(txt.s),'🧾 la prueba sale en ESC/POS ('+txt.n+' bytes)');
  const lines=txt.s.split('\n').filter(Boolean); ok(lines.every(l=>l.replace(/[\x1b\x1d][\s\S]{1,2}/g,'').length<=34)&&lines.some(l=>/Caramelo x 7 +Gs 350/.test(l)),'renglones de 32 letras (58 mm) con el monto a la derecha: «'+(lines.find(l=>/Caramelo/.test(l))||'')+'»');
  const esc=await p.evaluate(()=>{ const B=window.__btEsc('<p>Caña ñandutí ¿sí? ₲ 1.000 🎉</p>'); return [...B]; }); ok(esc.includes(0xa4)&&esc.includes(0xa8)&&!esc.includes(0xf0),'acentos y ñ en la tabla de la impresora, el ₲ como «Gs» y sin emojis');
+ await p.evaluate(()=>{ window.__btBytes.length=0; window.__barPrint({n:'Ibuprofeno 400'},{id:'caja',n:'Caja',bar:'2000000000015',pvp:5000},2); }); await p.waitForTimeout(800);
+ const lb=await p.evaluate(()=>{ const B=window.__btBytes, s=String.fromCharCode(...B); const k=s.indexOf('\x1d\x6b\x43\x0d'); return { k, bar:s.slice(k+4,k+17), cnt:s.split('\x1d\x6b\x43').length-1, nm:/Ibuprofeno/.test(s), pr:/Gs 5\.000/.test(s) }; });
+ ok(lb.k>=0&&lb.bar==='2000000000015'&&lb.cnt===2&&lb.nm&&lb.pr,'🏷️ «imprimir la barra de nuevo» sale por la impresorita: EAN-13 real x2 con nombre y precio → '+JSON.stringify(lb));
  ok(!errs.length,'sin errores '+errs.join(' | ')); console.log(bad?'✘ con fallas':'✅ todo bien'); await b.close(); process.exit(bad?1:0); })();
