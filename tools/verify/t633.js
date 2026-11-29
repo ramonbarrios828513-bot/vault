@@ -13,7 +13,9 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  const t0=await p.evaluate(()=>[...document.querySelectorAll('.vt-ov')].pop().innerText); ok(/7790001112223/.test(t0)&&!!(await p.$('.vt-ov [data-vp="vtcp"][data-bc="7790001112223"]')),'muestra la barra del sugerido para copiar');
  await p.fill('.vt-ov [data-vtq]','7790001112223'); await p.press('.vt-ov [data-vtq]','Enter'); await p.waitForTimeout(700);
  const tx=await p.evaluate(()=>[...document.querySelectorAll('.vt-ov')].pop().innerText);
- ok(/Vuelto en producto/.test(tx)&&/CARAMELO HORTELA/.test(tx)&&/Falta ₲ 600 de vuelto/.test(tx),'con la barra entra el caramelo y queda faltando ₲ 600 '+(tx.match(/Falta ₲ [\d.]+ de vuelto/)||[''])[0]);
+ ok(/Falta ₲ 100 de vuelto/.test(tx),'v1364: con la barra entra la cantidad que cubre (3 × ₲ 250) '+(tx.match(/Falta ₲ [\d.]+ de vuelto/)||[''])[0]);
+ await p.fill('.vt-ov [data-vtqn="0"]','1'); await p.dispatchEvent('.vt-ov [data-vtqn="0"]','change'); await p.waitForTimeout(600); const txq=await p.evaluate(()=>[...document.querySelectorAll('.vt-ov')].pop().innerText);
+ ok(/Vuelto en producto/.test(txq)&&/CARAMELO HORTELA/.test(txq)&&/Falta ₲ 600 de vuelto/.test(txq),'cambiando la cantidad a 1 queda faltando ₲ 600 '+(txq.match(/Falta ₲ [\d.]+ de vuelto/)||[''])[0]);
  await p.fill('.vt-ov [data-vtq]','moño'); await p.press('.vt-ov [data-vtq]','Enter'); await p.waitForTimeout(500);
  await p.fill('.vt-ov [data-vtq]','beldent'); await p.press('.vt-ov [data-vtq]','Enter'); await p.waitForTimeout(500);
  for(let k=0;k<3&&(await p.$('.vt-ov [data-vp="vtv"]'));k++){ await p.click('.vt-ov [data-vp="vtv"]'); await p.waitForTimeout(400); }
