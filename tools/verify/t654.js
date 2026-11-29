@@ -1,0 +1,12 @@
+// v1382 · ventanas pendientes a facturar parpadean + aviso urgente · vaciar con productos pide el motivo y queda anotado
+const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ await p.evaluate(()=>{ window.__noBarVal=1; window.__vt.open(); const V=window.__vt.st(); V.open=true; V.iniAt=Date.now(); V.finAt=0; V.vendAct='Ana'; const id='vapd1'; V.arts[id]={id,n:'Pend Prod',pvp:10000,costo:6000,u:1,grp:'General'}; V.pres[id]=[{id:'caja'}]; V.stk[id]=50; V.sold[id]=0; const vs=V.tabs.filter(x=>x.k==='v'); vs[0].lines=[{aid:id,pid:'caja',pt:'caja',n:'Pend Prod',pvp:10000,cost:6000,uq:1,q:1,val:true}]; vs[1].lines=[{aid:id,pid:'caja',pt:'caja',n:'Pend Prod',pvp:10000,cost:6000,uq:1,q:2,val:true}]; V.cur=vs[0].id; window.__tid=vs[0].id; window.__vt.open(); });
+ await p.waitForTimeout(400); await p.evaluate(()=>document.querySelectorAll('.ico-ov,.ask-ov,.vt-aut').forEach(o=>o.remove()));
+ let r=await p.evaluate(()=>({pend:document.querySelectorAll('#ventas .vt-t.pend').length, bar:(document.querySelector('#ventas .vt-pendbar')||{}).innerText||''})); ok(r.pend===2&&/REVISAR URGENTE: 2 ventana/.test(r.bar)&&/Venta 1/.test(r.bar),'las 2 ventanas con productos parpadean y sale «⚠️ REVISAR URGENTE: 2 ventana(s) pendiente(s)»');
+ await p.click('#ventas [data-vt="vaciar"]'); await p.waitForTimeout(300); await p.click('[data-vvok]'); await p.waitForTimeout(200);
+ ok(/Elegí el motivo/.test(await p.evaluate(()=>document.querySelector('[data-vvmsg]').textContent))&&await p.evaluate(()=>window.__vt.st().tabs.find(x=>x.id===window.__tid).lines.length)===1,'vaciar sin motivo NO deja');
+ await p.click('input[name="vvm"][value="0"]'); await p.click('[data-vvok]'); await p.waitForTimeout(400);
+ r=await p.evaluate(()=>{ const V=window.__vt.st(); const m=V.movs.filter(x=>x.k==='vaciar').pop(); return {l:V.tabs.find(x=>x.id===window.__tid).lines.length, m}; }); ok(r.l===0&&r.m&&/preguntó el precio/.test(r.m.mot)&&r.m.quien==='Ana'&&r.m.g>0,'con el motivo «preguntó el precio y no volvió» se vacía y queda anotado quién y cuánto');
+ r=await p.evaluate(()=>({pend:document.querySelectorAll('#ventas .vt-t.pend').length})); ok(r.pend===1,'queda 1 sola pendiente parpadeando');
+ ok(!errs.length,'sin errores '+errs.join(' | ')); console.log(bad?'✘ con fallas':'✅ todo bien'); await b.close(); process.exit(bad?1:0); })();
