@@ -3,7 +3,7 @@ const setup=require('./rvlib2.js');
 let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}, pla:true});
  await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(1500); await p.evaluate(()=>{ document.querySelectorAll('.k-party,.ico-ov').forEach(x=>x.remove()); });
- const n0=await p.evaluate(()=>window.__pla.st().emps.filter(x=>!x.baja&&x.mod!=='externo').length);
+ const n0=await p.evaluate(()=>window.__pla.st().emps.filter(x=>window.__plAsisOn(x)).length);
  await p.evaluate(()=>document.querySelector('#planilla .pl-mbw [data-plasis]').click()); await p.waitForTimeout(400);
  await p.evaluate(()=>document.querySelector('[data-as="rev"]').click()); await p.waitForTimeout(500);
  const id=await p.evaluate(()=>document.querySelector('[data-rvb]').dataset.rvb);
