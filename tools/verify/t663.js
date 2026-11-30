@@ -11,7 +11,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  await p.evaluate(()=>document.querySelector('[data-rv="ent"]').click()); await p.waitForTimeout(800);
  let h=await p.evaluate(()=>window.__H||[...document.querySelectorAll('iframe')].map(f=>{try{return f.contentDocument.documentElement.outerHTML}catch(e){return ''}}).find(x=>/Constancia de entrega/.test(x))||'');
  ok(/Constancia de entrega/.test(h)&&/Firma del funcionario/.test(h)&&/Firma del encargado/.test(h),'la hoja tiene firmas del funcionario y del encargado');
- const n=(h.match(/class="pg"/g)||[]).length; ok(n>=2,'una hoja por sucursal: '+n);
+ ok(!/class="pg"/.test(h)&&/Sucursal<\/th>/.test(h),'todos en una sola hoja, con columna sucursal');
  require('fs').writeFileSync('/tmp/claude-0/ent.html',h);
  ok(!errs.length,'sin errores JS '+errs.join('|'));
  await b.close(); process.exit(fail?1:0); })();
