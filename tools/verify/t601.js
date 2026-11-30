@@ -19,7 +19,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  console.log(tb.join('\n'));
  const row=re=>tb.find(x=>re.test(x))||'';
  ok(/Itaú ₲ 70\.000$/.test(row(/PERFUME ROSA/)),'perfume con margen → tarjeta Itaú 30 %: '+row(/PERFUME ROSA/).slice(-40));
- ok(/Basa ₲ 72\.000$/.test(row(/Perfume barato/)),'perfume sin margen → Basa 28 % porque esa promo puede pasar el tope (Itaú se corta en el tope): '+row(/Perfume barato/).slice(-40));
+ ok(!/Basa ₲ 72\.000$/.test(row(/Perfume barato/)),'v1403: perfume sin margen → la promo ya NO pasa el techo (regla de Ramón: el techo nunca se rompe): '+row(/Perfume barato/).slice(-40));
  ok(/Efectivo ₲ 75\.000$/.test(row(/KITADOL/)),'medicamento (grupo Medicamentos) → efectivo 25 %: '+row(/KITADOL/).slice(-40));
  ok(/Continental ₲ 65\.000$/.test(row(/VITAMINA/)),'vitamina (MARCA 73) → QR Continental 35 %: '+row(/VITAMINA/).slice(-40));
  ok(/Continental ₲ 67\.000$/.test(row(/ALGODON/)),'producto de la lista (código 9001) → QR Continental 33 %: '+row(/ALGODON/).slice(-40));
