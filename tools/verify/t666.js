@@ -1,0 +1,28 @@
+// v1415 · calendario: desde las 17:00 lo de hoy sin marcar pagado pasa al día hábil siguiente · botón «vencidos en su día real» · emitido/vence en la fila · etiqueta chiquita «cheques»
+const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ const I=await p.evaluate(()=>{ const T=window.__tes.st(); const ds=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); const f=d=>{const x=new Date(); x.setDate(x.getDate()+d); return ds(x);};
+  T.chq=[{id:'h1',st:'pend',tipo:'cheque',cta:'Basa-G',num:'21',prov:'Prov Hoy',monto:7000000,co:f(0),em:f(-30)},{id:'v1',st:'pend',tipo:'cheque',cta:'Basa-G',num:'22',prov:'Prov Viejo',monto:4000000,co:f(-4),fdeb:f(-4),em:f(-35)}]; T.ag=[]; T.cos=[]; window.__tes.open();
+  return { hoy: window.__tes.hoy ? window.__tes.hoy() : ds(new Date()), viejo: f(-4) }; });
+ const setH=h=>p.evaluate(h=>{ if(!window.__gh0) window.__gh0=Date.prototype.getHours; Date.prototype.getHours=function(){ return h; }; },h);
+ const items=()=>p.evaluate(()=>{ const d=document.createElement('div'); return [...document.querySelectorAll('.pc-it')].map(x=>x.innerText.replace(/\s+/g,' ')).join(' || '); });
+ const cal=async()=>{ await p.evaluate(()=>{ const b=document.querySelector('[data-tes="tab"][data-v="cal"]'); b&&b.click(); }); await p.waitForTimeout(500); };
+ await setH(10); await cal();
+ const cellHoy=await p.evaluate(()=>{ const b=document.querySelector('.cl-d.hoy'); return b?b.innerText.replace(/\s+/g,' '):''; });
+ ok(/11,0 M/.test(cellHoy),'10:00 → el cheque de hoy sigue en hoy: '+cellHoy);
+ ok(/cheques/.test(cellHoy),'el cuadro dice chiquito «cheques»');
+ await setH(18); await p.evaluate(()=>window.__tes.open()); await cal();
+ const cellHoy2=await p.evaluate(()=>{ const b=document.querySelector('.cl-d.hoy'); return b?b.innerText.replace(/\s+/g,' '):''; });
+ ok(!/11,0 M|7,0 M/.test(cellHoy2),'18:00 → el cheque de hoy sin marcar pagado ya NO está en hoy: '+cellHoy2);
+ const all=await p.evaluate(()=>[...document.querySelectorAll('.cl-d')].filter(b=>/⛔/.test(b.innerText)).map(b=>b.dataset.v).join(','));
+ ok(all.length>0,'aparece como vencido en el día hábil siguiente: '+all);
+ await p.evaluate(v=>{ const b=document.querySelector('.cl-d[data-v="'+v+'"]'); b&&b.click(); },all.split(',')[0]); await p.waitForTimeout(400);
+ const rows=await items(); ok(/emitido/.test(rows)&&/vence/.test(rows),'cada cheque dice emitido y vence: '+rows.slice(0,220));
+ ok(/pasó al/.test(rows),'dice a qué día pasó');
+ await p.click('[data-vreal]'); await p.waitForTimeout(400);
+ ok(/en su día real/.test(await p.evaluate(()=>document.querySelector('[data-vreal]').innerText)),'botón cambia a «Vencidos: en su día real»');
+ const vjCell=await p.evaluate(v=>{ const b=document.querySelector('.cl-d[data-v="'+v+'"]'); return b?b.innerText.replace(/\s+/g,' '):'(otro mes)'; },I.viejo);
+ ok(/4,0 M|4 M|otro mes/.test(vjCell),'en su día real el viejo vuelve a su fecha: '+vjCell);
+ await p.evaluate(()=>{ Date.prototype.getHours=window.__gh0; });
+ await p.screenshot({path:'/tmp/claude-0/cal17.png'});
+ ok(!errs.length,'sin errores '+errs.join(' | ')); await b.close(); process.exit(bad?1:0); })();
