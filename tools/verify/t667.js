@@ -1,0 +1,44 @@
+// v1416 · Orden de compra: buscador (nombre, código, código de barras, varios con coma) encima de la lista y filtro «solo lo que NO cubre 30/60/90 días»
+const setup=require("./rvlib.js");
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:768}});
+ await p.evaluate(()=>{ window.__vt.open(); }); await p.waitForTimeout(300);
+ await p.evaluate(async()=>{ const wb=await (await fetch('/mig.json')).json(); window.__fichas.mig(wb); }); await p.waitForTimeout(1500);
+ await p.evaluate(()=>{ const g=document.querySelector('[data-impgo]'); g&&g.click(); }); await p.waitForTimeout(20000);
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov').forEach(o=>o.remove()); const v=document.getElementById('ventas'); if(v) v.hidden=true; window.__ar.open(); }); await p.waitForTimeout(2500);
+ await p.evaluate(async()=>{ const b=[...document.querySelectorAll('#articulos .cp-b')].find(x=>/PREPARAR ORDEN/.test(x.textContent)); b.click(); await new Promise(r=>setTimeout(r,900)); const q=document.getElementById('plQ'); q.value='policlinica sa sr'; q.dispatchEvent(new Event('input')); await new Promise(r=>setTimeout(r,300)); document.querySelector('#plL [data-plp]').click(); });
+ await p.waitForTimeout(5000);
+ await p.evaluate(()=>{ const b=document.querySelector('#articulos [data-ng="view"][data-v="tab3"]'); b&&b.click(); }); await p.waitForTimeout(1500);
+
+ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+ await p.evaluate(()=>{ const b=document.querySelector('#articulos [data-ng="view"][data-v="flt"]'); b&&b.click(); }); await p.waitForTimeout(1500);
+ const cnt=()=>p.evaluate(()=>document.querySelectorAll('#articulos [data-ngfrow]').length);
+ const n0=await cnt();
+ const pos=await p.evaluate(()=>{ const f=document.querySelector('#articulos [data-ngf]'), r=document.querySelector('#articulos [data-ngfrow]'), c=document.querySelector('#articulos [data-ngcubn]'); return {f:!!f, above: f&&r? f.getBoundingClientRect().top < r.getBoundingClientRect().top : false, cub:!!c}; });
+ ok(pos.f&&pos.above,'buscador justo encima de la lista ('+n0+' productos)'); ok(pos.cub,'filtro «Mostrar solo lo que NO cubre: [__] días» editable');
+ const nm=await p.evaluate(()=>[...document.querySelectorAll('#articulos [data-ngfrow]')].map(r=>(r.querySelector('b')||r).textContent.trim()).filter(Boolean));
+ const w1=nm[2].split(/\s+/).slice(0,2).join(' '), w2=nm[20].split(/\s+/).slice(0,2).join(' ');
+ await p.fill('#articulos [data-ngf]', w1); await p.waitForTimeout(1200);
+ const n1=await cnt(); ok(n1>=1&&n1<n0,'buscar «'+w1+'» trae solo esos ('+n1+')');
+ await p.fill('#articulos [data-ngf]', w1+', '+w2); await p.waitForTimeout(1200);
+ const n2=await cnt(); ok(n2>n1,'varios con coma: «'+w1+', '+w2+'» trae los dos ('+n2+')');
+ const bar=await p.evaluate(()=>{ const ids=[...document.querySelectorAll('#articulos [data-ngfrow]')].map(r=>r.dataset.ngfrow); for(const id of Object.keys(window.__ar&&window.__ar.st?window.__ar.st().items:{})) {} return null; });
+ await p.fill('#articulos [data-ngf]', 'zzqqxx'); await p.waitForTimeout(1200);
+ ok(/no está en esta orden/.test(await p.evaluate(()=>document.getElementById('articulos').innerText)),'si no está, avisa y ofrece ➕ Agregar producto (F7)');
+ await p.evaluate(()=>{ const b=document.querySelector('#articulos [data-ngclr]'); b&&b.click(); }); await p.waitForTimeout(1200);
+ ok(await cnt()===n0,'✖ Quitar filtros vuelve a todos');
+ await p.fill('#articulos [data-ngcubn]','35'); await p.press('#articulos [data-ngcubn]','Enter'); await p.waitForTimeout(1500);
+ const n3=await cnt(); ok(/no cubren 35 días/.test(await p.evaluate(()=>document.getElementById('articulos').innerText))&&n3<=n0,'escribo 35 + Enter: solo los que no cubren 35 días ('+n3+' de '+n0+')');
+ await p.fill('#articulos [data-ngcubn]','47'); await p.evaluate(()=>document.querySelector('#articulos [data-ngcubgo]').click()); await p.waitForTimeout(1500);
+ ok(/no cubren 47 días/.test(await p.evaluate(()=>document.getElementById('articulos').innerText)),'escribo 47 + ✔ Filtrar');
+ await p.evaluate(()=>document.querySelector('#articulos [data-ngcub="0"]').click()); await p.waitForTimeout(1200); ok(await cnt()===n0,'✖ Ver todos vuelve a mostrar todo');
+ // con stock y ventas reales: 3 productos que cubren 10, 40 y 200 días
+ const ids=await p.evaluate(()=>{ const A=window.__ar.st(); const rows=[...document.querySelectorAll('#articulos [data-ngfrow]')].map(r=>r.dataset.ngfrow); const id3=rows.slice(0,3); const S=(typeof CZ_SUC!=='undefined'?CZ_SUC:null); A.ven=A.ven||{}; A.ven.dias=30; A.ven.s=A.ven.s||{}; A.stk=A.stk||{}; A.stk.s=A.stk.s||{}; const all=rows; all.forEach(id=>{ A.ven.s[id]={'KM7':300}; A.stk.s[id]={'KM7':2000}; }); A.ven.s[id3[0]]={'KM7':300}; A.stk.s[id3[0]]={'KM7':100}; A.ven.s[id3[1]]={'KM7':300}; A.stk.s[id3[1]]={'KM7':400}; return id3; });
+ await p.fill('#articulos [data-ngcubn]','45'); await p.press('#articulos [data-ngcubn]','Enter'); await p.waitForTimeout(1500);
+ const vis=await p.evaluate(()=>[...document.querySelectorAll('#articulos [data-ngfrow]')].map(r=>r.dataset.ngfrow));
+ ok(vis.includes(ids[0])&&vis.includes(ids[1])&&vis.length===2,'con 45 días: solo los 2 que no cubren (10 y 40 días), no el de 200 días: '+vis.length);
+ await p.fill('#articulos [data-ngcubn]','20'); await p.press('#articulos [data-ngcubn]','Enter'); await p.waitForTimeout(1500);
+ const vis2=await p.evaluate(()=>[...document.querySelectorAll('#articulos [data-ngfrow]')].map(r=>r.dataset.ngfrow));
+ ok(vis2.length===1&&vis2[0]===ids[0],'con 20 días: solo el que cubre 10 días');
+ await p.screenshot({path:'/tmp/claude-0/neg.png'});
+ ok(!errs.length,'sin errores JS '+errs.join('|'));
+ await b.close(); process.exit(fail?1:0); })();
