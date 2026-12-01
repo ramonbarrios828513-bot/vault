@@ -1,0 +1,35 @@
+// v1413 · 💰 promos con meta de dinero, 📅 días del mes (pro-salario) y plantillas pro-salario / aguinaldo (se crean apagadas)
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ const r=await p.evaluate(()=>{ document.querySelectorAll('.vt-ov').forEach(o=>o.remove()); window.__vt.open(); const V=window.__vt.st(); const T=window.__promoT; const o={};
+  V.arts.mt1={id:'mt1',n:'CREMA META',grp:'General',pvp:100000,costo:35000,cod:'7701'}; V.arts.mt2={id:'mt2',n:'OTRO',grp:'General',pvp:100000,costo:35000,cod:'7702'};
+  const L1={aid:'mt1',n:'CREMA META',q:1,pvp:100000}, L2={aid:'mt2',n:'OTRO',q:1,pvp:100000};
+  const t0=Date.now()-1000; V.sales=V.sales||[]; const old=V.sales.slice();
+  V.sales.push({t:Date.now()-500, total:300000, lines:[{aid:'mt1',q:2,u:80000},{aid:'mt2',q:1,u:140000}]});
+  const q={id:'qm',on:true,v2:1,tipo:'pct',pct:10,fp:'*',dias:[],meses:[],cli:'todos',todos:true,ap:'',fin:'meta',finN:500000,t0};
+  o.caja=T.caja(q); o.vigA=T.vig(q,'ef',L1);
+  V.sales.push({t:Date.now()-400, total:250000, lines:[]});
+  o.caja2=T.caja(q); o.vigB=T.vig(q,'ef',L1);
+  const q2={id:'qp',on:true,v2:1,tipo:'pct',pct:10,fp:'*',dias:[],meses:[],cli:'todos',todos:true,ap:'lis',apv:'7701',fin:'meta',finN:200000,t0};
+  o.cajaP=T.caja(q2); o.vigP2=T.vig(q2,'ef',L2);
+  const s={dm1:25,dm2:31}; o.d24=T.dm(s,new Date(2026,10,24)); o.d25=T.dm(s,new Date(2026,10,25)); o.d30=T.dm(s,new Date(2026,10,30)); o.feb28=T.dm(s,new Date(2027,1,28)); o.none=T.dm({},new Date(2026,10,3));
+  V.sales=old; return o; });
+ ok(r.caja===300000 && r.vigA,'meta ₲500.000: con ₲300.000 juntados la promo sigue');
+ ok(r.caja2===550000 && !r.vigB,'al pasar ₲500.000 la promo corta sola');
+ ok(r.cajaP===160000 && r.vigP2===false,'meta solo de ciertos productos: cuenta solo esos (₲160.000) y no aplica a otros');
+ ok(!r.d24 && r.d25 && r.d30,'pro-salario: del 25 a fin de mes (24 no, 25 y 30 sí)');
+ ok(r.feb28,'«al 31» en febrero llega hasta el 28');
+ ok(r.none,'sin días del mes = todo el mes');
+ // plantillas en el módulo
+ await p.evaluate(()=>window.__drl.open('pr')); await p.waitForTimeout(500);
+ const n0=await p.evaluate(()=>(window.__vt.st().pr.promos||[]).length);
+ await p.click('[data-prtpl="sal"]'); await p.waitForTimeout(300); await p.evaluate(()=>document.querySelectorAll('.ask-ov').forEach(x=>x.remove()));
+ await p.click('[data-prtpl="agu"]'); await p.waitForTimeout(300);
+ const P=await p.evaluate(()=>window.__vt.st().pr.promos.slice(0,2));
+ ok(P.length===2 && P[1].dm1===25 && P[1].dm2===31 && P[1].on===false && P[1].fin==='meta','plantilla pro-salario: 25 a fin de mes, meta de dinero, APAGADA');
+ ok(P[0].meses.length===1 && P[0].meses[0]===11 && P[0].on===false,'plantilla aguinaldo: solo diciembre, APAGADA');
+ const inp=p.locator('[data-prq="0|finN"]'); await inp.fill('30.000.000'); await inp.dispatchEvent('change'); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>window.__vt.st().pr.promos[0].finN)===30000000,'la meta se escribe con puntos: ₲ 30.000.000');
+ ok(/Juntado/.test(await p.evaluate(()=>document.body.innerText)),'muestra cuánto se juntó');
+ ok(!errs.length,'sin errores JS '+errs.join('|'));
+ await b.close(); process.exit(fail?1:0); })();
