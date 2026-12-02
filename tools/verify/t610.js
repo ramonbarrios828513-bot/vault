@@ -3,7 +3,7 @@ const setup=require('./rvlib.js');
 let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:768}});
  await p.evaluate(()=>{ window.__tes.open(); }); await p.waitForTimeout(500);
- const save=async(np,nn,nm,f)=>{ await p.evaluate(([np,nn,nm,f])=>{ const v=(id,x)=>{ const e=document.getElementById(id); e.value=x; e.dispatchEvent(new Event('input',{bubbles:true})); }; v('tesNP',np); v('tesNN',nn); v('tesNM',nm); v('tesNF',f); v('tesNE','2026-11-11'); document.querySelector('[data-tes="simSave"]').click(); },[np,nn,nm,f]); await p.waitForTimeout(900); };
+ const save=async(np,nn,nm,f)=>{ await p.evaluate(([np,nn,nm,f])=>{ const v=(id,x)=>{ const e=document.getElementById(id); e.value=x; e.dispatchEvent(new Event('input',{bubbles:true})); }; v('tesNP',np); v('tesNN',nn); v('tesNM',nm); v('tesNF',f); v('tesNE','2026-11-11'); document.querySelector('[data-tes="simSave"]').click(); for(let i=0;i<3;i++){ const y=document.querySelector('.ask-ov [data-ak=yes]'); if(y) y.click(); } },[np,nn,nm,f]); await p.waitForTimeout(900); };
  await p.evaluate(()=>[...document.querySelectorAll('#tesoreria button')].find(x=>/Cargar cheques nuevos/.test(x.textContent)).click()); await p.waitForTimeout(600);
  const m=await p.evaluate(()=>{ const d=new Date(); d.setMonth(d.getMonth()+1); return d.toISOString().slice(0,7); });
  await save('PROV AAA','880001','30500000',m+'-10'); await save('PROV BBB','880002','60000000',m+'-17');
