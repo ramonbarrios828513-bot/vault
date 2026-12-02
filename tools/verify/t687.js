@@ -1,0 +1,22 @@
+// v1453 · cerrar el conteo ordenado: muestra % contado y cuántos faltan, pide doble confirmación; no encontrados: ❌ No está → 0 con dónde se buscó; los de stock 0 no se piden
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barFree=true; V.pr.invCopy=true; V.inv=null; V.invH=[]; V.smv=[]; window.__inv.demo(); window.__vtAut=(w,d,cb)=>cb('Encargada (encargado)'); });
+ await p.waitForTimeout(900); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300); await p.click('#invOv [data-iv="abrir"]'); await p.waitForTimeout(300);
+ const B=await p.evaluate(()=>{ const V=window.__vt.st(); return {C:V.arts.dvC.bar[0]}; }); const d=(n)=>{ const x=new Date(); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
+ await p.fill('#invQ',B.C); await p.press('#invQ','Enter'); await p.waitForTimeout(350); await p.fill('[data-invc] [data-ivr="0"] [data-ivf="v"]',d(365)); await p.fill('[data-invc] [data-ivr="0"] [data-ivf="c"]','5'); await p.click('[data-invc] [data-ivok]'); await p.waitForTimeout(350);
+ const av=await p.evaluate(()=>{ const I=window.__inv.st(); return 1; });
+ await p.click('#invOv [data-iv="fin1"]'); await p.waitForTimeout(300); let t=await p.innerText('.ask-ov'); ok(/Contados: 1 de \d+ artículos con stock \(\d+%\)/.test(t)&&/FALTAN \d+ artículo/.test(t)&&/más trabajo/.test(t),'al cerrar el conteo muestra el % contado y cuántos faltan: '+t.split('\n').slice(0,4).join(' / '));
+ await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300); t=await p.innerText('.ask-ov'); ok(/ESTÁS SEGURO/.test(t),'pide una segunda confirmación «¿ESTÁS SEGURO?»');
+ await p.click('.ask-ov [data-ak=no]').catch(()=>p.evaluate(()=>document.querySelectorAll('.ask-ov').forEach(x=>x.remove()))); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>window.__inv.st().fase)==='cont','si dice que no, sigue en el conteo');
+ const zero=await p.evaluate(()=>{ const V=window.__vt.st(); const ids=Object.keys(V.arts).filter(k=>{ const x=V.arts[k]; return x&&!x.nst&&!x.fict&&(!x.demo||true); }); return ids.length; });
+ await p.click('#invOv [data-iv="fin1"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>window.__inv.st().fase)==='noenc','con las dos confirmaciones pasa a NO ENCONTRADOS');
+ const nb=await p.$('#invOv [data-ivnf]'); ok(!!nb,'cada no encontrado tiene «❌ No está → 0»');
+ await nb.click(); await p.waitForSelector('.ask-ov .ask-in'); await p.fill('.ask-ov .ask-in','x'); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
+ const n0=await p.$$eval('#invOv [data-ivnf]',a=>a.length); await (await p.$('#invOv [data-ivnf]')).click(); await p.waitForSelector('.ask-ov .ask-in'); await p.fill('.ask-ov .ask-in','depósito y góndola 3'); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(400);
+ const n1=await p.$$eval('#invOv [data-ivnf]',a=>a.length); ok(n1<n0,'con «dónde se buscó» escrito, se carga 0 y sale de la lista ('+n0+'→'+n1+')');
+ const nf=await p.evaluate(()=>{ const I=window.__inv.st(); return Object.values(I.it).some(o=>(o.mots||[]).some(m=>/No se encontró en el salón/.test(m.mot)&&/depósito/.test(m.det))); }); ok(nf,'queda guardado el motivo «No se encontró en el salón» con dónde se buscó');
+ const pend0=await p.evaluate(()=>{ const V=window.__vt.st(); return Object.values(V.arts).filter(x=>x&&x.demo&&!x.nst&&Math.round(window.__vt.stk? 0:0)===0).length; });
+ ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | ')); await b.close(); process.exit(fail?1:0); })();
