@@ -13,11 +13,11 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await scan('7840199086491');
  const nrows=await p.$$eval('[data-invc] [data-ivr]',x=>x.length); const blind=await p.innerText('[data-invc]');
  ok(nrows===2&&!/60/.test(blind),'al pasar el lector abre el conteo con una fila por vencimiento conocido y SIN mostrar el stock del sistema');
- await fill([{c:'1',s:''},{c:'0',s:'20'}]);
+ await fill([{c:'1'},{c:'1'}]);
  let s=await st(); ok(s.F===60&&s.vk===40&&s.dk===-20&&s.lots===V1+':20,'+V2+':20','congela el stock (60) y lo contado (40) es el vigente, por vencimiento: '+JSON.stringify(s));
  await p.evaluate(()=>{ const V=window.__vt.st(); V.sold.vk=(V.sold.vk||0)+20; }); s=await st();
  ok(s.vk===20&&s.dk===-20,'se sigue vendiendo: stock vigente baja a 20 y la diferencia sigue siendo −20 (el teórico también bajó)');
- await p.click('#invOv [data-ivc="vk"]'); await p.waitForTimeout(300); await fill([{c:'1',s:''},{c:'0',s:'20'}]);
+ await p.click('#invOv [data-ivc="vk"]'); await p.waitForTimeout(300); await fill([{c:'1'},{c:'1'}]);
  s=await st(); ok(s.vk===40&&s.dk===0&&s.F===60,'corregir el conteo (se encontró más): pasa a ser el vigente (40), la diferencia se recalcula (0) y el congelado sigue siendo el primero');
  await scan('7840199086492'); await fill([{c:'10'}]); ok(/Falta la fecha/.test(await p.evaluate(()=>document.getElementById('toast').textContent)),'sin fecha de vencimiento no guarda el conteo'); await fill([{v:V2,c:'10'}]);
  await p.click('#invOv [data-iv="fin1"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(400);

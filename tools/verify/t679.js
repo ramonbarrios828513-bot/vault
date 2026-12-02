@@ -1,0 +1,20 @@
+// v1427 · stock por PRESENTACIÓN y vencimiento: blíster, caja y tira con sus propios vencimientos (no se mezclan), fracción libre; al vender una caja de un vencimiento que solo está en blíster, se abre el blíster
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ const d=(n)=>{ const x=new Date(); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }, V1=d(40), V2=d(200), V3=d(600);
+ await p.evaluate(([V1,V2,V3])=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barFree=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.am={id:'am',va:1,n:'Amoxicilina 500',u:200,pm:'Blíster',frac:true,bar:['7840100000001'],pvp:400000,cod:'7',neg:'pvp'}; V.pres.am=[{id:'cj',t:'otro',n:'Caja',q:20,bar:'7840100000002',pvp:40000},{id:'tr',t:'tab',n:'Tira',q:10,bar:'7840100000003',pvp:20000},{id:'fr',t:'fr',n:'Fracción',q:1,bar:'7840100000004',pvp:2000}]; V.stk={am:295}; V.sold={}; V.lotes={am:[{id:'b',pid:'caja',lote:'B',vence:V3,q:200},{id:'c1',pid:'cj',lote:'C1',vence:V1,q:40},{id:'c2',pid:'cj',lote:'C2',vence:V2,q:20},{id:'t1',pid:'tr',lote:'T',vence:V1,q:30},{id:'f',pid:'fr',lote:'',vence:'2030-12-31',libre:1,q:5}]}; V.sales=[]; V.inv=null; V.tabs.forEach(t=>t.lines=[]); V.cur=V.tabs[0].id; V.tabs[0].k='v'; V.stock={GS:{100000:9,50000:5,20000:5,10000:5,5000:5,2000:5,1000:5},BRL:{},USD:{}}; window.__vt.open(); },[V1,V2,V3]);
+ await p.waitForTimeout(1300);
+ const sum=await p.evaluate(()=>window.__ven.sum('am')); ok(/1 Blíster/.test(sum)&&/3 Caja/.test(sum)&&/3 Tira/.test(sum)&&/5 (FR|Fracción)/.test(sum),'muestra el total en sus presentaciones reales sin mezclar: '+sum);
+ const scan=async(bar)=>{ await p.click('#vtQ'); await p.fill('#vtQ',bar); await p.keyboard.press('Enter'); await p.waitForTimeout(500); };
+ await scan('7840100000002'); const tx=await p.evaluate(()=>{ const o=document.querySelector('[data-venpick]'); return o?o.innerText:''; });
+ ok(/3 vencimientos/.test(tx)&&/se abre 1 Blíster/.test(tx),'la caja pide vencimiento entre sus cajas y ofrece abrir el blíster de otra fecha: '+tx.replace(/\s+/g,' ').slice(0,260));
+ await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V1); await p.waitForTimeout(300);
+ await scan('7840100000004'); ok(!(await p.$('[data-venpick]')),'la fracción suelta es libre: no pide vencimiento');
+ await scan('7840100000002'); await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V3); await p.waitForTimeout(300); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
+ await p.evaluate(()=>{ const V=window.__vt.st(); const t=V.tabs.find(x=>x.id===V.cur); t.cat='sd'; t.fp='ef'; window.__vt.open(); }); await p.waitForTimeout(1200);
+ await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(400); await p.evaluate(()=>{ const i=document.querySelector('.vt-ov [data-rqn="100000"]'); i.value='1'; i.dispatchEvent(new Event('input',{bubbles:true})); }); await p.waitForTimeout(300);
+ await p.click('.vt-ov [data-vp="ok"]'); await p.waitForTimeout(400); await p.evaluate(()=>{ const v=document.querySelector('[data-vok]'); if(v) v.click(); }); await p.waitForTimeout(500);
+ const L=await p.evaluate(()=>window.__vt.st().lotes.am.map(q=>(q.pid||'caja')+':'+q.vence.slice(0,4)+':'+q.q).sort().join()); const s2=await p.evaluate(()=>window.__ven.sum('am'));
+ ok(!/^caja:/.test(L)&&/cj:\d{4}:180/.test(L)&&/fr:2030:4/.test(L)&&/cj:\d{4}:20,cj/.test(L),'al cobrar: 1 caja del vencimiento corto, 1 fracción y el blíster se abre (quedan 9 cajas de esa fecha): '+L+' · '+s2);
+ ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
+ await b.close(); process.exit(fail?1:0); })();
