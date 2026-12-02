@@ -1,4 +1,4 @@
-// v1455 · barra leída por la cámara en el inventario: abre el conteo sin teclado; barra que no existe → aviso claro
+// v1456 · en el celular no hay Enter: una barra completa abre sola el conteo; botón 🔎 Buscar · barra leída por la cámara en el inventario: abre el conteo sin teclado; barra que no existe → aviso claro
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:412,height:880}});
  await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barFree=true; V.pr.invCopy=true; V.inv=null; V.invH=[]; window.__inv.demo(); window.__vtAut=(w,d,cb)=>cb('E (encargado)'); });
@@ -12,4 +12,11 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.evaluate(()=>{ window.__barCam=(cb)=>setTimeout(()=>cb('7891222713525'),50); });
  await p.click('#invOv [data-bcam]'); await p.waitForTimeout(700);
  const t=await p.evaluate(()=>document.body.innerText); ok(/7891222713525<?\/?b?>? no está cargada|no está cargada en ningún producto/.test(t),'barra que no existe: aviso claro de que no está cargada');
+ await p.evaluate(()=>document.querySelectorAll('.vt-ov').forEach(x=>{ if(x.style.zIndex==='2147483600') x.remove(); }));
+ await p.fill('#invQ',''); await p.type('#invQ',bar,{delay:20}); await p.waitForTimeout(800); ok(!!(await p.$('[data-invc]')),'escribiendo/leyendo la barra completa SIN Enter abre solo el cuadro para contar');
+ await p.click('[data-invc] [data-x]'); await p.waitForTimeout(300);
+ await p.fill('#invQ',bar.slice(0,5)); await p.waitForTimeout(500); ok(!(await p.$('[data-invc]')),'una barra a medias no abre nada');
+ await p.fill('#invQ',bar); await p.click('#invOv [data-iv="qgo"]'); await p.waitForTimeout(600); ok(!!(await p.$('[data-invc]')),'el botón 🔎 Buscar también abre el conteo');
+ await p.click('[data-invc] [data-x]'); await p.waitForTimeout(300);
+ await p.fill('#invQ',bar); await p.press('#invQ','Enter'); await p.waitForTimeout(700); ok((await p.$$('[data-invc]')).length===1,'con lector que manda Enter se abre UNA sola vez');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | ')); await b.close(); process.exit(fail?1:0); })();
