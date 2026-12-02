@@ -17,6 +17,7 @@ const fake = ()=>{ delete window.__invNetOK; const call=(op,a,b)=>window.__fsDow
  ok(!!Object.keys(STORE).find(k=>k.endsWith('/head'))&&await A.p.evaluate(()=>!!window.__inv.st().room),'al abrir la pantalla en la notebook, el inventario viejo se comparte');
  await Bm.p.click('#invOv [data-iv="buscar"]'); await Bm.p.waitForTimeout(900);
  tb=await Bm.p.innerText('#invOv'); ok(/Hay un inventario ABIERTO/.test(tb)&&/PC Caja 1/.test(tb),'con 🔄 Buscar, el celular lo encuentra y se puede unir');
+ const hasAbrir=await Bm.p.$('#invOv [data-iv="abrir"]'); if(hasAbrir){ await hasAbrir.click(); await Bm.p.waitForTimeout(900); const al=await Bm.p.evaluate(()=>document.body.innerText); ok(/Ya hay un inventario ABIERTO/.test(al)&&!(await Bm.p.evaluate(()=>!!window.__inv.st())),'el celular NO puede abrir otro inventario general: lo manda a Unir'); } else ok(true,'el botón abrir no se muestra cuando hay uno abierto');
  ok(/Cuenta: \S/.test(tb),'muestra con qué cuenta cuenta esta máquina');
  ok(!A.errs.length&&!Bm.errs.length,'sin errores '+A.errs.concat(Bm.errs).slice(0,3).join(' | '));
  await A.b.close(); await Bm.b.close(); process.exit(fail?1:0); })();
