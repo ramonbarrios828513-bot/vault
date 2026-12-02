@@ -16,11 +16,21 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  const c2=await p.evaluate(()=>(window.__tes.st().chq.find(c=>c.num==='990002')||{}).prov);
  ok(!(await ask())&&c2==='GRAFICA DEL ESTE','«GRAFICA DEL ESTE SA» se une solo con «GRAFICA DEL ESTE» (no duplica): '+c2);
  await fill('GRAFICA DEL ESTEE','990004','700000'); await p.waitForTimeout(400);
- const a2=await ask(); ok(/se parece a «GRAFICA DEL ESTE»/.test(a2),'con un error de tipeo («ESTEE») avisa que se parece a «GRAFICA DEL ESTE»');
- await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes]').click()); await p.waitForTimeout(900);
+ const a2=await ask(); ok(/Sí, es «GRAFICA DEL ESTE»/.test(a2)&&/No, es otro/.test(a2)&&/Volver a corregir/.test(a2),'con un error de tipeo («ESTEE») pregunta con 3 botones: Sí es / No, es otro / Corregir');
+ await p.evaluate(()=>document.querySelector('.np-ov [data-npk="0"]').click()); await p.waitForTimeout(900);
  const c4=await p.evaluate(()=>(window.__tes.st().chq.find(c=>c.num==='990004')||{}).prov);
  ok(c4==='GRAFICA DEL ESTE','con «Sí» usa el nombre que ya existe: '+c4);
  await fill('GRAFICA DEL ESTE','990003','500000'); await p.waitForTimeout(700);
  ok(!(await ask()),'si ya existe, no pregunta nada');
+ // el caso de Ramón: «GRAMON PARAGUAY SA» no se parece a «RAMON»
+ await fill('RAMON','990010','100000'); await p.waitForTimeout(400); await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes]'); y&&y.click(); }); await p.waitForTimeout(800);
+ await fill('GRAMON PARAGUAY SA','990011','11397925'); await p.waitForTimeout(400);
+ const a5=await ask(); ok(/no está en tus proveedores/.test(a5)&&!/RAMON»/.test(a5.replace('GRAMON','')),'«GRAMON PARAGUAY SA» ya NO se confunde con «RAMON»: lo trata como nuevo');
+ await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes]').click()); await p.waitForTimeout(900);
+ ok(await p.evaluate(()=>(window.__tes.st().chq.find(c=>c.num==='990011')||{}).prov)==='GRAMON PARAGUAY SA','se guarda como «GRAMON PARAGUAY SA»');
+ // «No, es otro» funciona
+ await fill('GRAFICA DEL ESTA','990012','100000'); await p.waitForTimeout(400);
+ if(await p.evaluate(()=>!!document.querySelector('.np-ov'))){ await p.evaluate(()=>document.querySelector('.np-ov [data-npk="new"]').click()); await p.waitForTimeout(900); }
+ ok(await p.evaluate(()=>(window.__tes.st().chq.find(c=>c.num==='990012')||{}).prov)==='GRAFICA DEL ESTA','«🆕 No, es otro» lo registra con el nombre escrito');
  ok(!errs.length,'sin errores JS '+errs.join('|'));
  await b.close(); process.exit(fail?1:0); })();
