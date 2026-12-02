@@ -2,7 +2,7 @@
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
  await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vk={id:'vk',va:1,n:'Kitadol',u:1,bar:['7840199086491'],pvp:20000,cod:'1',neg:'pvp',prov:'Lasca'}; V.arts.vu={id:'vu',va:1,n:'Alcohol 70',u:1,bar:['7840199086492'],pvp:5000,cod:'2',neg:'pvp',prov:'Ditri'}; V.arts.vz={id:'vz',va:1,n:'Zinc',u:1,bar:['7840199086493'],pvp:5000,cod:'3',neg:'pvp',prov:'Ditri'}; V.stk={vk:10,vu:10,vz:10}; V.sold={}; V.lotes={}; V.inv=null; V.invH=[]; V.hist=[]; const t=Date.now(); V.sales=[{t:t,vend:'Ana',lines:[{aid:'vk',q:1,uq:1}]},{t:t,vend:'Beto',lines:[{aid:'vz',q:1,uq:1}]}]; V.smv=[{id:'m1',t:t,aid:'vu',k:'recep',q:5,by:'Ana'}]; V.tabs.forEach(t=>t.lines=[]); window.__vt.open(); });
- await p.waitForTimeout(1200); await p.click('#ventas [data-vt="inv"]'); await p.waitForTimeout(300);
+ await p.waitForTimeout(1200); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300);
  await p.fill('#invOv [data-ivp="func"]','Ana'); await p.selectOption('#invOv [data-ivp="per"]','hoy'); await p.click('#invOv [data-iv="pfunc"]'); await p.waitForTimeout(400);
  const sc=await p.evaluate(()=>{ const I=window.__inv.st(); return I&&I.scope.slice().sort().join()+'|'+I.desc; });
  ok(/^vk,vu\|/.test(sc||'')&&/Ana/.test(sc),'inventario de Ana: solo lo que vendió (Kitadol) y recibió (Alcohol): '+sc);
@@ -13,7 +13,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.evaluate(()=>{ const o=document.querySelector('[data-invc]'); o.querySelector('[data-ivf="v"]').value='2030-01-01'; o.querySelector('[data-ivf="c"]').value='8'; o.querySelector('[data-ivok]').click(); }); await p.waitForTimeout(300);
  await p.click('#invOv [data-iv="fin1"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(400);
  const tx=await p.innerText('#invOv'); ok(/No encontrados \/ no contados \(1\)/.test(tx)&&/Alcohol 70/.test(tx)&&!/Zinc/.test(tx),'no encontrados: solo lo de su alcance (Alcohol), nunca Zinc');
- await p.evaluate(()=>{ window.__vt.st().inv=null; }); await p.click('#invOv [data-x]'); await p.click('#ventas [data-vt="inv"]'); await p.waitForTimeout(300);
+ await p.evaluate(()=>{ window.__vt.st().inv=null; }); await p.click('#invOv [data-x]'); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300);
  await p.selectOption('#invOv [data-ivp="prov"]','Ditri'); await p.click('#invOv [data-iv="pprov"]'); await p.waitForTimeout(300);
  ok((await p.evaluate(()=>window.__inv.st().scope.slice().sort().join()))==='vu,vz','inventario por proveedor Ditri: Alcohol y Zinc');
  ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
