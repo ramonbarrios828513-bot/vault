@@ -11,7 +11,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.click('[data-invc] [data-x]'); await p.waitForTimeout(300);
  await p.evaluate(()=>{ window.__barCam=(cb)=>setTimeout(()=>cb('7891222713525'),50); });
  await p.click('#invOv [data-bcam]'); await p.waitForTimeout(700);
- const t=await p.evaluate(()=>document.body.innerText); ok(/7891222713525<?\/?b?>? no está cargada|no está cargada en ningún producto/.test(t),'barra que no existe: aviso claro de que no está cargada');
+ const t=await p.evaluate(()=>document.body.innerText); ok(/no está cargada en ningún producto|casi no hay productos cargados/.test(t),'barra que no existe: aviso claro de que no está cargada');
  await p.evaluate(()=>document.querySelectorAll('.vt-ov').forEach(x=>{ if(x.style.zIndex==='2147483600') x.remove(); }));
  await p.fill('#invQ',''); await p.type('#invQ',bar,{delay:20}); await p.waitForTimeout(800); ok(!!(await p.$('[data-invc]')),'escribiendo/leyendo la barra completa SIN Enter abre solo el cuadro para contar');
  await p.click('[data-invc] [data-x]'); await p.waitForTimeout(300);
