@@ -8,7 +8,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const box=()=>p.evaluate(()=>{ const ov=[...document.querySelectorAll('.vt-ov')].pop(); return ov?ov.querySelector('[data-vub]').innerText.replace(/\s+/g,' '):'(cerrado)'; });
  // 1) sugerencia por defecto
  await prep({GS:{10000:3,5000:2,1000:5}},85000,false);
- const vis=await p.evaluate(()=>{ const ov=[...document.querySelectorAll('.vt-ov')].pop(), bx=ov.querySelector('.ico-box').getBoundingClientRect(), io=ov.querySelector('.vt-io').getBoundingClientRect(); return io.top>=bx.top-2&&io.bottom<=bx.bottom+2; });
+ const vis=await p.evaluate(()=>{ const ov=[...document.querySelectorAll('.vt-ov')].pop(), bx=ov.querySelector('.ico-box').getBoundingClientRect(), io=ov.querySelector('.vt-io').getBoundingClientRect(); const g=[...ov.querySelectorAll('[data-rqn]')].filter(i=>+i.dataset.rqn>=50&&+i.dataset.rqn<=100000).map(i=>i.getBoundingClientRect()); return io.top>=bx.top-2&&g.every(r=>r.top>=bx.top-2&&r.bottom<=bx.bottom+2); }); /* v1435: con reales y dólares el cuadro es más alto que la pantalla: alcanza con que se vean enteros los billetes en guaraníes */
  ok(vis,'al tocar Cobrar, el cuadro de billetes queda entero a la vista');
  const y0=await p.evaluate(()=>[...document.querySelectorAll('.vt-ov')].pop().querySelector('.ico-box').scrollTop);
  await p.click('.vt-ov [data-rqn="50000"]'); await p.waitForTimeout(300); await p.click('.vt-ov [data-rqn="100000"]'); await p.waitForTimeout(300);
