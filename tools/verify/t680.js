@@ -43,7 +43,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300); await p.click('#invOv [data-iv="abrir"]'); await p.waitForTimeout(300);
  await p.fill('#invQ','kitadol prueba'); await p.press('#invQ','Enter'); await p.waitForTimeout(400);
  await p.click('#invOv [data-ivcp="dvA|caja"]'); await p.waitForTimeout(400);
- ok(/Barra leída: Caja/.test(await p.innerText('[data-invc]')),'inventario: copiar barra de la caja abre el conteo de CAJA');
+ ok((await p.getAttribute('[data-invc] [data-ivpres]','data-ivpres'))==='caja','inventario: copiar barra de la caja abre el conteo de CAJA');
  const d=(n)=>{ const x=new Date(); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); };
  await p.fill('[data-invc] [data-ivr="0"] [data-ivf="v"]',d(200)); await p.press('[data-invc] [data-ivr="0"] [data-ivf="v"]','Enter'); await p.waitForTimeout(150);
  ok((await p.evaluate(()=>document.activeElement&&document.activeElement.dataset.ivf))==='c','Enter en el vencimiento pasa a la cantidad');

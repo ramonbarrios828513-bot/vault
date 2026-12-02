@@ -12,7 +12,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const fill=async(rows)=>{ for(let k=await p.$$eval('[data-invc] [data-ivr]',x=>x.length);k<rows.length;k++){ await p.click('[data-invc] [data-ivadd]'); await p.waitForTimeout(100); } await p.evaluate((rows)=>{ const o=document.querySelector('[data-invc]'); const R=o.querySelectorAll('[data-ivr]'); rows.forEach((r,i)=>{ const tr=R[i]; if(r.v!=null) tr.querySelector('[data-ivf="v"]').value=r.v; tr.querySelector('[data-ivf="c"]').value=r.c; const s=tr.querySelector('[data-ivf="s"]'); if(s&&r.s!=null) s.value=r.s; }); },rows); await p.click('[data-invc] [data-ivok]'); await p.waitForTimeout(400); };
  await scan('7840199086491');
  const nrows=await p.$$eval('[data-invc] [data-ivr]',x=>x.length); const blind=await p.innerText('[data-invc]');
- ok(nrows===1&&!/60/.test(blind)&&/Barra leída/.test(blind)&&(await p.evaluate(()=>document.activeElement&&document.activeElement.dataset.ivf))==='v','al pasar el lector abre el conteo de esa presentación, sin fechas sugeridas, con el cursor en el VENCIMIENTO y SIN mostrar el stock del sistema');
+ ok(nrows===1&&!/60/.test(blind)&&/barra leída/i.test(blind)&&(await p.evaluate(()=>document.activeElement&&document.activeElement.dataset.ivf))==='v','al pasar el lector abre el conteo de esa presentación, sin fechas sugeridas, con el cursor en el VENCIMIENTO y SIN mostrar el stock del sistema');
  await fill([{v:V1,c:'1'},{v:V2,c:'1'}]);
  let s=await st(); ok(s.F===60&&s.vk===40&&s.dk===-20&&s.lots===V1+':20,'+V2+':20','congela el stock (60) y lo contado (40) es el vigente, por vencimiento: '+JSON.stringify(s));
  await p.evaluate(()=>{ const V=window.__vt.st(); V.sold.vk=(V.sold.vk||0)+20; }); s=await st();
