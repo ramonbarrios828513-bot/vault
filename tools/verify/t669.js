@@ -1,0 +1,36 @@
+// v1418 · negociación: paso a paso del costo (al lado del desc. contado), Pago más ancho y aviso si el desc. contado está en crédito
+const setup=require("./rvlib.js");
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:768}});
+ await p.evaluate(()=>{ window.__vt.open(); }); await p.waitForTimeout(300);
+ await p.evaluate(async()=>{ const wb=await (await fetch('/mig.json')).json(); window.__fichas.mig(wb); }); await p.waitForTimeout(1500);
+ await p.evaluate(()=>{ const g=document.querySelector('[data-impgo]'); g&&g.click(); }); await p.waitForTimeout(20000);
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov').forEach(o=>o.remove()); const v=document.getElementById('ventas'); if(v) v.hidden=true; window.__ar.open(); }); await p.waitForTimeout(2500);
+ await p.evaluate(async()=>{ const b=[...document.querySelectorAll('#articulos .cp-b')].find(x=>/PREPARAR ORDEN/.test(x.textContent)); b.click(); await new Promise(r=>setTimeout(r,900)); const q=document.getElementById('plQ'); q.value='policlinica sa sr'; q.dispatchEvent(new Event('input')); await new Promise(r=>setTimeout(r,300)); document.querySelector('#plL [data-plp]').click(); });
+ await p.waitForTimeout(5000);
+ await p.evaluate(()=>{ const b=document.querySelector('#articulos [data-ng="view"][data-v="tab3"]'); b&&b.click(); }); await p.waitForTimeout(1500);
+
+ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+ await p.setViewportSize({width:1366,height:768});
+ await p.evaluate(()=>{ const b=document.querySelector('#articulos [data-ng="view"][data-v="flt"]'); b&&b.click(); }); await p.waitForTimeout(1500);
+ const rid=await p.evaluate(()=>document.querySelectorAll('#articulos [data-ngfrow]')[0].dataset.ngfrow);
+ await p.evaluate(r=>document.querySelector('#articulos [data-ngfrow="'+r+'"] [data-ngflt="neg"]').click(),rid); await p.waitForTimeout(900);
+ const B='#articulos .ng-fbox ';
+ console.log('ERRS',JSON.stringify(errs).slice(0,600)); console.log('DBG', await p.evaluate(()=>[document.querySelectorAll('.ng-fbox').length, document.querySelectorAll('[data-ngflt]').length, (document.querySelector('.ng-fbox')||{}).className].join(' ')), 'KEYS', await p.evaluate(()=>[...document.querySelectorAll('#articulos .ng-fbox [data-k]')].map(x=>x.dataset.k).join(',')));
+ const setv=async(k,v)=>{ const el=await p.$(B+'[data-k="'+k+'"]'); await el.fill(String(v)); await el.dispatchEvent('change'); await p.waitForTimeout(400); };
+ await setv('pvp',70000); await setv('q',1); await setv('d1',30); await setv('br','1+1'); await p.evaluate(()=>{ const b=document.querySelector('.ng-brq [data-ngbrqa="si"]'); b&&!b.closest('[hidden]')&&b.click(); }); await p.waitForTimeout(300); await setv('nc',500);
+ const lad=async()=>p.evaluate(()=>{ const x=document.querySelector('#articulos [data-ngsteps]'); return x?x.innerText.replace(/\s+/g,' '):''; });
+ const l1=await lad(); console.log('   '+l1);
+ ok(/PVP 70\.000/.test(l1)&&/49\.000/.test(l1)&&/COSTO FINAL/.test(l1),'🪜 paso a paso: PVP 70.000 → desc. 1 = 49.000 → … → COSTO FINAL');
+ const g=await p.evaluate(()=>{ const a=document.querySelector('#articulos .ng-fc.lad'), c=document.querySelector('#articulos .ng-fbox [data-k="cd"]').closest('.ng-fc'), pg=document.querySelector('#articulos .ng-fbox select[data-k="pago"]'); return {lt:Math.round(a.getBoundingClientRect().top), ct:Math.round(c.getBoundingClientRect().top), pw:Math.round(pg.getBoundingClientRect().width)}; });
+ ok(Math.abs(g.lt-g.ct)<4,'el paso a paso va al lado de «Desc. contado» (no agranda el cuadro)');
+ ok(g.pw>=200,'el campo Pago es más ancho: '+g.pw+' px');
+ await setv('cd',2); await p.waitForTimeout(500);
+ const ask=await p.evaluate(()=>{ const a=document.querySelector('.ask-ov'); return a?a.innerText:''; });
+ ok(/SOLO si este producto se paga al contado/.test(ask),'al poner desc. contado en crédito, avisa y pregunta si lo paso a contado');
+ await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes]').click()); await p.waitForTimeout(900);
+ const pg=await p.evaluate(()=>document.querySelector('#articulos .ng-fbox select[data-k="pago"]').value);
+ ok(pg==='contado','tocando Sí queda en 💵 Contado');
+ const l2=await lad(); console.log('   '+l2); ok(/contado −/.test(l2)&&!/\(contado/.test(l2),'el desc. contado ya figura en el paso a paso');
+ await p.waitForTimeout(400); ok(!(await p.evaluate(()=>!!document.querySelector('.ask-ov'))),'pregunta una sola vez'); await p.screenshot({path:'/tmp/claude-0/lad.png'});
+ ok(!errs.length,'sin errores JS '+errs.join('|'));
+ await b.close(); process.exit(fail?1:0); })();
