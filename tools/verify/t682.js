@@ -1,7 +1,7 @@
 // v1447 · inventario en varias máquinas: la principal abre; otra máquina se une, cuenta y su conteo llega a la principal; la barra ya contada en otra máquina queda bloqueada con máquina, usuario y hora
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 const STORE={};
-const fake = ()=>{ const call=(op,a,b)=>window.__fs(op,a,b); window.__famFB=async()=>({ db:{}, F:{ doc:(db,...p)=>({path:p.join('/')}), collection:(db,...p)=>({cpath:p.join('/')}), setDoc:(r,d)=>call('set',r.path,d), getDoc:async(r)=>{ const d=await call('get',r.path); return {exists:()=>!!d, data:()=>d}; }, deleteDoc:(r)=>call('del',r.path), runTransaction:async(db,fn)=>fn({ get:async(r)=>{ const d=await call('get',r.path); return {exists:()=>!!d, data:()=>d}; }, set:(r,d)=>call('set',r.path,d) }), onSnapshot:(c,cb)=>{ let on=true; const tick=async()=>{ if(!on) return; const L=await call('list',c.cpath); cb({ forEach:(f)=>L.forEach(([id,d])=>f({id, data:()=>d})) }); setTimeout(tick,300); }; tick(); return ()=>{ on=false; }; } } }); };
+const fake = ()=>{ delete window.__invNetOK; const call=(op,a,b)=>window.__fsDown?Promise.reject(new Error('down')):window.__fs(op,a,b); window.__famFB=async()=>({ db:{}, F:{ doc:(db,...p)=>({path:p.join('/')}), collection:(db,...p)=>({cpath:p.join('/')}), setDoc:(r,d)=>call('set',r.path,d), getDoc:async(r)=>{ const d=await call('get',r.path); return {exists:()=>!!d, data:()=>d}; }, deleteDoc:(r)=>call('del',r.path), runTransaction:async(db,fn)=>fn({ get:async(r)=>{ const d=await call('get',r.path); return {exists:()=>!!d, data:()=>d}; }, set:(r,d)=>call('set',r.path,d) }), onSnapshot:(c,cb)=>{ let on=true; const tick=async()=>{ if(!on) return; const L=await window.__fs('list',c.cpath); cb({ forEach:(f)=>L.forEach(([id,d])=>f({id, data:()=>d})) }); setTimeout(tick,300); }; tick(); return ()=>{ on=false; }; } } }); };
 (async()=>{
  const A=await setup({vp:{width:1366,height:900}}), Bm=await setup({vp:{width:412,height:880}});
  for (const P of [A.p,Bm.p]) { await P.exposeFunction('__fs',(op,a,b)=>{ if(op==='set'){ STORE[a]=JSON.parse(JSON.stringify(b)); return null; } if(op==='get') return STORE[a]||null; if(op==='del'){ delete STORE[a]; return null; } if(op==='list') return Object.keys(STORE).filter(k=>k.startsWith(a+'/')).map(k=>[k.slice(a.length+1),STORE[k]]); }); await P.evaluate(fake); }
@@ -31,7 +31,7 @@ const fake = ()=>{ const call=(op,a,b)=>window.__fs(op,a,b); window.__famFB=asyn
  ok(/LO ESTÁ CONTANDO AHORA/.test(await Bm.p.evaluate(()=>document.body.innerText))&&/PC Caja 1/.test(await Bm.p.evaluate(()=>document.body.innerText)),'mientras la PC cuenta Kitadol, el celular no lo puede tomar');
  // la principal pasa a no encontrados → el celular se entera
  await A.p.evaluate(()=>document.querySelector('[data-invc] [data-x]').click()); await A.p.waitForTimeout(300);
- await A.p.click('#invOv [data-iv="fin1"]'); await A.p.waitForTimeout(250); await A.p.click('.ask-ov [data-ak=yes]'); await A.p.waitForTimeout(1200);
+ await A.p.click('#invOv [data-iv="fin1"]'); await A.p.waitForSelector('.ask-ov [data-ak=yes]'); await A.p.click('.ask-ov [data-ak=yes]'); await A.p.waitForTimeout(1200);
  ok(await Bm.p.evaluate(()=>window.__inv.st().fase)==='noenc','el celular pasa solo a «No encontrados» cuando la principal cierra el conteo');
  ok(!A.errs.length&&!Bm.errs.length,'sin errores '+A.errs.concat(Bm.errs).slice(0,3).join(' | '));
  await A.b.close(); await Bm.b.close(); process.exit(fail?1:0); })();
