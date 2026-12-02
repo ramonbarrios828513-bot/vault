@@ -1,0 +1,22 @@
+// v1423 · Compras → ➕ Nuevo artículo abre la ficha completa (presentaciones dinámicas, barra por presentación, fraccionar) · consulta rápida deja escribir
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ await p.evaluate(()=>{ window.__vt.open(); }); await p.waitForTimeout(300);
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov').forEach(o=>o.remove()); const v=document.getElementById('ventas'); if(v) v.hidden=true; window.__ar.open(); }); await p.waitForTimeout(2000);
+ await p.evaluate(()=>document.querySelector('#articulos [data-ar="nuevo"]').click()); await p.waitForTimeout(1200);
+ const t=await p.evaluate(()=>document.body.innerText);
+ ok(/Nueva ficha de artículo/.test(t)&&/Crear nueva presentación/.test(t)&&/Fraccionar producto/.test(t)&&/Código de barra/.test(t),'➕ Nuevo artículo abre la ficha completa: código padre, crear presentación, fraccionar, barra por presentación');
+ const dl=await p.evaluate(()=>['afLabL','afProvL','afPaL'].map(id=>{ const d=document.getElementById(id); return d?d.options.length:-1; }));
+ console.log('   listas lab/prov/pa: '+dl.join('/'));
+ ok(dl.every(n=>n>=0)&&await p.evaluate(()=>{ const i=document.querySelector('[data-ar="prov"]'); return i&&i.getAttribute('list')==='afProvL'; }),'laboratorio, proveedor y principio activo se autocompletan con lo que ya existe');
+ await p.evaluate(()=>document.querySelector('[data-afprov]').click()); await p.waitForTimeout(400);
+ await p.evaluate(()=>{ document.querySelector('.ask-in').value='LABORATORIO NUEVO SA'; document.querySelector('[data-ak=yes]').click(); }); await p.waitForTimeout(1500);
+ const pv=await p.evaluate(()=>[document.querySelector('[data-ar="prov"]').value, Object.values(window.__ar.st().pf||{}).some(f=>f.n==='LABORATORIO NUEVO SA')]);
+ ok(pv[0]==='LABORATORIO NUEVO SA'&&pv[1],'«➕ Nuevo» proveedor: lo pone en el producto y lo registra en las fichas de proveedores');
+ await p.evaluate(()=>{ const x=[...document.querySelectorAll('button')].find(b=>/Crear nueva presentación/.test(b.textContent)); x&&x.click(); }); await p.waitForTimeout(800);
+ const t2=await p.evaluate(()=>[...document.querySelectorAll('.ico-ov,.ask-ov')].map(o=>o.innerText).join(' ').slice(0,600));
+ console.log('   '+t2.replace(/\n+/g,' / ').slice(0,300));
+ ok(/blíster|Blíster|tira|Tira|paquete|Paquete|presentaci/i.test(t2),'«➕ Crear nueva presentación» abre las opciones (blíster, tira, paquete…)');
+ await p.screenshot({path:'/tmp/claude-0/t674.png'});
+ ok(!errs.length,'sin errores JS '+errs.join('|'));
+ await b.close(); process.exit(fail?1:0); })();
