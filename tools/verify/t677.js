@@ -2,7 +2,7 @@
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
  await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vk={id:'vk',va:1,n:'Kitadol',u:1,bar:['7840199086491'],pvp:20000,cod:'1',neg:'pvp',prov:'Lasca'}; V.arts.vu={id:'vu',va:1,n:'Alcohol 70',u:1,bar:['7840199086492'],pvp:5000,cod:'2',neg:'pvp',prov:'Ditri'}; V.arts.vz={id:'vz',va:1,n:'Zinc',u:1,bar:['7840199086493'],pvp:5000,cod:'3',neg:'pvp',prov:'Ditri'}; V.stk={vk:10,vu:10,vz:10}; V.sold={}; V.lotes={}; V.inv=null; V.invH=[]; V.hist=[]; const t=Date.now(); V.sales=[{t:t,vend:'Ana',lines:[{aid:'vk',q:1,uq:1}]},{t:t,vend:'Beto',lines:[{aid:'vz',q:1,uq:1}]}]; V.smv=[{id:'m1',t:t,aid:'vu',k:'recep',q:5,by:'Ana'}]; V.tabs.forEach(t=>t.lines=[]); window.__vt.open(); });
- await p.waitForTimeout(1200); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300);
+ await p.waitForTimeout(1200); await p.evaluate(()=>{ window.__vtAut=(w,d,cb)=>cb('Encargada prueba (encargado)'); }); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300);
  await p.fill('#invOv [data-ivp="func"]','Ana'); await p.selectOption('#invOv [data-ivp="per"]','hoy'); await p.click('#invOv [data-iv="pfunc"]'); await p.waitForTimeout(400);
  const sc=await p.evaluate(()=>{ const I=window.__inv.st(); return I&&I.scope.slice().sort().join()+'|'+I.desc; });
  ok(/^vk,vu\|/.test(sc||'')&&/Ana/.test(sc),'inventario de Ana: solo lo que vendió (Kitadol) y recibió (Alcohol): '+sc);

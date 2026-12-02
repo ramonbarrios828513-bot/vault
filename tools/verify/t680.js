@@ -26,7 +26,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok((lines.match(/dvA\/caja/g)||[]).length===2&&/dvAt.*⚠️/.test(lines)&&/dvAf\/-/.test(lines)&&/dvBc.*⚠️/.test(lines),'renglones por presentación y vencimiento; los saltos marcados ⚠️');
  await p.screenshot({path:SH+'4-venta.png'});
  // cobro
- await p.evaluate(()=>{ const V=window.__vt.st(); const tt=V.tabs.find(x=>x.id===V.cur); tt.cat='sd'; tt.fp='ef'; window.__vt.open(); }); await p.waitForTimeout(1200);
+ await p.evaluate(()=>{ const V=window.__vt.st(); const tt=V.tabs.find(x=>x.id===V.cur); tt.cat='sd'; tt.fp='ef'; window.__vt.open(); }); await p.waitForTimeout(1200); await p.evaluate(()=>{ window.__vtAut=(w,d,cb)=>cb('Encargada prueba (encargado)'); });
  await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(400); await p.evaluate(()=>{ const i=document.querySelector('.vt-ov [data-rqn="100000"]'); i.value='1'; i.dispatchEvent(new Event('input',{bubbles:true})); const j=document.querySelector('.vt-ov [data-rqn="50000"]'); j.value='1'; j.dispatchEvent(new Event('input',{bubbles:true})); }); await p.waitForTimeout(300);
  await p.click('.vt-ov [data-vp="ok"]'); await p.waitForTimeout(400); console.log('   OV:', await p.evaluate(()=>[...document.querySelectorAll('.vt-ov,.ask-ov,.vt-aut,.ss-ov')].map(o=>o.className+': '+o.innerText.replace(/\s+/g,' ').slice(-700)).join(' || '))); await p.evaluate(()=>{ const v=document.querySelector('[data-vok]'); if(v) v.click(); }); await p.waitForTimeout(600);
  const after=await p.evaluate(()=>({A:window.__ven.sum('dvA'),B:window.__ven.sum('dvB'),C:window.__ven.sum('dvC'),n:window.__vt.st().sales.length}));
