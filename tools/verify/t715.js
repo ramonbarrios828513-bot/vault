@@ -1,0 +1,22 @@
+// v1484 · vista previa: la barra de botones queda visible (por encima de la barra de arriba), se acerca con la ruedita y con ➕/➖, y «↔ Ajustar» vuelve; el detalle día por día no sale vacío
+const setup=require('./rvlib.js');
+let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:768},pla:1});
+ await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(800);
+ await p.evaluate(()=>{ const P=window.__pla.st(); P.cur.emp=P.emps[1].id; P.cur.mon='2026-11'; window.__pla.open(); }); await p.waitForTimeout(1200);
+ await p.evaluate(()=>document.querySelector('#planilla [data-plk3="prev"]').click()); await p.waitForTimeout(2000);
+ const bar=await p.evaluate(()=>{ const b=document.querySelector('.pl-prev .pv-bar'); const r=b.getBoundingClientRect(); const top=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2); return {top:r.top, mine:!!(top&&top.closest('.pv-bar'))}; });
+ ok(bar.mine,'la barra de botones de la vista previa se ve (no queda tapada)');
+ await p.screenshot({path:'/tmp/claude-0/pv1.png'});
+ const sc=()=>p.evaluate(()=>{ const f=document.getElementById('qpvF'); return +(f.style.transform.match(/scale\(([\d.]+)/)||[0,0])[1]; });
+ const k0=await sc(); await p.mouse.move(683,450); await p.mouse.wheel(0,-300); await p.waitForTimeout(400); await p.mouse.wheel(0,-300); await p.waitForTimeout(400);
+ const k1=await sc(); ok(k1>k0*1.2,'la ruedita acerca ('+k0+' → '+k1+')');
+ await p.screenshot({path:'/tmp/claude-0/pv2.png'});
+ await p.click('.pl-prev [data-qpv="zo"]'); await p.waitForTimeout(300); ok(await sc()<k1,'➖ aleja');
+ await p.click('.pl-prev [data-qpv="zf"]'); await p.waitForTimeout(300); ok(Math.abs(await sc()-k0)<0.01,'↔ Ajustar vuelve a la hoja entera');
+ await p.selectOption('#qpvC','dias'); await p.waitForTimeout(2500);
+ const d=await p.evaluate(()=>{ const f=document.getElementById('qpvF'); const r=f.getBoundingClientRect(); let txt=''; try{ txt=f.contentDocument.body.innerText.length; }catch(e){} return {w:Math.round(r.width), h:Math.round(r.height), txt}; });
+ ok(d.w>600&&d.txt>200,'detalle día por día se ve grande y con contenido '+JSON.stringify(d));
+ await p.screenshot({path:'/tmp/claude-0/pv3.png'});
+ ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
+ console.log(fail?'fallas '+fail:'OK t715'); await b.close(); process.exit(fail?1:0); })();
