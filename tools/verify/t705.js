@@ -17,7 +17,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(e=>e.id===P.cur.emp); E.days['2026-04']['2']={e:'06:30',s:'15:30'}; });
  ok(!/Feriado/.test(await fer('2026-04')),'feriado con horas pero sin aprobar: NO se paga como feriado');
  const st=p.locator('#planilla .pl-r[data-d="2"] select.pl-st'); await st.scrollIntoViewIfNeeded();
- const lab=await st.evaluate(s=>[...s.options].map(o=>o.value+':'+o.textContent).join(' ; ')); ok(/trab:🎌 Asistió · COBRA feriado/.test(lab) && /trabnp:✅ Asistió · NO se paga feriado/.test(lab),'el menú ofrece «Asistió · COBRA feriado» y «Asistió · NO se paga feriado»');
+ const lab=await st.evaluate(s=>[...s.options].map(o=>o.value+':'+o.textContent).join(' ; ')); ok(/trab:🎌 Feriado trabajó · COBRA APARTE/.test(lab) && /trabnp:✅ Feriado trabajó · NO cobra aparte/.test(lab),'el menú ofrece «Feriado trabajó · COBRA APARTE» y «Feriado trabajó · NO cobra aparte»');
  await st.selectOption('trab'); await p.waitForTimeout(800); if(await p.$('.ask-ov [data-ak=yes]')) { await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(500); }
  const fd=await fer('2026-04'); ok(/Feriado/.test(fd),'al elegir «Asistió · COBRA feriado» se paga: '+fd.slice(0,70));
  await st.selectOption('trabnp'); await p.waitForTimeout(800);

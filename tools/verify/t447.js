@@ -4,8 +4,8 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}, pla:true});
  await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[3]; P.cur.emp=E.id; P.cur.mon='2026-06'; delete E.aud; E.days['2026-06']={'1':{e:'08:30',s:'23:00'}}; });
  await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(1500); await p.evaluate(()=>document.querySelectorAll('.ico-ov,.k-party').forEach(x=>x.remove()));
- await p.evaluate(()=>{ window.__selA=document.querySelector('#planilla .pl-fsel[data-ferd="2"]'); window.__selA.scrollIntoView({block:'center'}); });
- await p.click('#planilla .pl-fsel[data-ferd="2"]'); await p.waitForTimeout(700);
+ await p.evaluate(()=>{ window.__selA=document.querySelector('#planilla .pl-fsel[data-ferd="12"]'); window.__selA.scrollIntoView({block:'center'}); });
+ await p.click('#planilla .pl-fsel[data-ferd="12"]'); await p.waitForTimeout(700);
  ok(await p.evaluate(()=>window.__selA.isConnected && document.activeElement===window.__selA),'el desplegable «Día común» no se redibuja ni salta al tocarlo');
  await p.keyboard.press('Escape');
  await p.evaluate(()=>document.querySelector('#planilla [data-plok="3"]').scrollIntoView({block:'center'}));
