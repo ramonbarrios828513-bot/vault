@@ -14,10 +14,10 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  await p.click('#planilla [data-plcol]'); await p.waitForTimeout(1200);
  const vis=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-rep'); const bb=r&&r.getBoundingClientRect(); return !!bb && bb.top<innerHeight && bb.bottom>0; }); ok(vis,'el botón «🧮 Columnas y 9 % IPS» lleva al cuadro de columnas');
  await p.selectOption('#planilla .pl-rep [data-rp="c:1"]','fac'); await p.waitForTimeout(1200);
- await p.check('#planilla .pl-rep [data-ri="dom"]'); await p.waitForTimeout(1200);
+ await p.selectOption('#planilla .pl-rep [data-ri="dom"]','1'); await p.waitForTimeout(1200);
  let s1=await st(); console.log(JSON.stringify(s1));
  ok(s1.chExt==='fac'&&s1.cols.fac>=2000000,'el trabajo extraordinario pasó a la columna factura legal (no entra en IPS)');
- ok(s1.iDom&&Math.abs(s1.ipsO-Math.round((s1.sal+s1.dom)*0.09))<=2,'tildar «integra IPS» en domingos suma los domingos a la base del 9 %');
+ ok(s1.iDom&&Math.abs(s1.ipsO-Math.round((s1.sal+s1.dom)*0.09))<=2,'elegir «Salario base (con 9 %)» en domingos suma los domingos a la base del 9 %');
  ok(s1.cuadra,'el cuadre sigue cerrando con el neto');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  console.log(fail?'fallas '+fail:'OK t711'); await b.close(); process.exit(fail?1:0); })();
