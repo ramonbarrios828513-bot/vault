@@ -1,0 +1,32 @@
+// v1475 · feriados manuales, domingo es domingo, trasladado desde domingo no se paga, desplegable de feriado solo en feriados, modo sin cargar fechas en el resumen
+const setup=require('./rvlib.js');
+let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900},pla:1});
+ await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(800);
+ const go=async(mon,solo)=>{ await p.evaluate(([mon,solo])=>{ const P=window.__pla.st(); const E=P.emps[0]; E.solo=solo; for(let k=0;k<7;k++) E.sch[k]={e:'06:30',s:'15:30',off:k===0}; E.days=E.days||{}; E.days[mon]={}; E.con=E.con||{}; E.con[mon]=[]; P.cur.emp=E.id; P.cur.mon=mon; window.__pla.open(); },[mon,solo]); await p.waitForTimeout(1500); };
+ const fer=(mon,d)=>p.evaluate(([mon,d])=>{ const P=window.__pla.st(); const E=P.emps.find(e=>e.id===P.cur.emp); const R=window.__pla.calc(E,mon,P.cfg); return (R.ferDet||[]).map(q=>q.n).join(' | '); },[mon,d]);
+ await go('2026-03',false);
+ ok(await p.evaluate(()=>!!window.__pla && true),'abre planilla');
+ const f2=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-r[data-d="2"]'); const s=r&&r.querySelector('.pl-fsel'); return {cls:r&&r.className, vis:!!(s&&s.offsetParent)}; });
+ ok(!/v14-fer/.test(f2.cls) && !f2.vis,'2 de marzo (Héroes, trasladado desde domingo 1/3) queda como día común, sin desplegable de feriado');
+ const f9=await p.evaluate(()=>{ const s=document.querySelector('#planilla .pl-r[data-d="9"] .pl-fsel'); return !!(s&&s.offsetParent); });
+ ok(!f9,'día normal (9 de marzo) no muestra el desplegable de feriado');
+ await go('2026-04',false);
+ const f2a=await p.evaluate(()=>{ const s=document.querySelector('#planilla .pl-r[data-d="2"] .pl-fsel'); return !!(s&&s.offsetParent); });
+ ok(f2a,'Jueves Santo (2 de abril) sí muestra el desplegable de feriado');
+ await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(e=>e.id===P.cur.emp); E.days['2026-04']['2']={e:'06:30',s:'15:30'}; });
+ ok(!/Feriado/.test(await fer('2026-04')),'feriado con horas pero sin aprobar: NO se paga como feriado');
+ const st=p.locator('#planilla .pl-r[data-d="2"] select.pl-st'); await st.scrollIntoViewIfNeeded();
+ const lab=await st.evaluate(s=>[...s.options].map(o=>o.value+':'+o.textContent).join(' ; ')); ok(/trab:🎌 Asistió · COBRA feriado/.test(lab) && /trabnp:✅ Asistió · NO se paga feriado/.test(lab),'el menú ofrece «Asistió · COBRA feriado» y «Asistió · NO se paga feriado»');
+ await st.selectOption('trab'); await p.waitForTimeout(800); if(await p.$('.ask-ov [data-ak=yes]')) { await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(500); }
+ const fd=await fer('2026-04'); ok(/Feriado/.test(fd),'al elegir «Asistió · COBRA feriado» se paga: '+fd.slice(0,70));
+ await st.selectOption('trabnp'); await p.waitForTimeout(800);
+ ok(!/Feriado/.test(await fer('2026-04')),'al elegir «Asistió · NO se paga feriado» deja de pagarse');
+ const dom=await p.evaluate(()=>{ const P=window.__pla.st(); P.cfg.ferX=P.cfg.ferX||{}; P.cfg.ferX['2026-11-15']='Feriado de prueba en domingo'; const E=P.emps.find(e=>e.id===P.cur.emp); E.days['2026-11']={'15':{trab:1,e:'07:00',s:'22:00'}}; E.valDom=200000; const R=window.__pla.calc(E,'2026-11',P.cfg); delete P.cfg.ferX['2026-11-15']; return {fer:(R.ferDet||[]).length, dom:JSON.stringify(R.domDet||'').slice(0,160)}; });
+ ok(dom.fer===0 && /200/.test(dom.dom),'feriado que cae domingo: se paga como domingo (200.000), no como feriado · '+dom.dom.slice(0,90));
+ await go('2026-11',true);
+ const R='#planilla .pl-tb > .pl-r[data-d="10"] '; await p.locator(R+'[data-v14res]').scrollIntoViewIfNeeded(); await p.click(R+'[data-v14res]'); await p.waitForTimeout(900);
+ const txt=await p.evaluate(()=>document.body.innerText); ok(!/No marcó este día/.test(txt) && /15:30/.test(txt),'modo sin cargar fechas: el resumen del día no dice «No marcó este día»');
+ const row=await p.evaluate(()=>document.querySelector('#planilla .pl-r[data-d="9"]').innerText); ok(!/Sin cargar/.test(row),'modo sin cargar fechas: la fila no dice «Sin cargar»');
+ ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
+ console.log(fail?'fallas '+fail:'OK t705'); await b.close(); process.exit(fail?1:0); })();
