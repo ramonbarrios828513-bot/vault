@@ -7,7 +7,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  await goCarga(); await p.waitForTimeout(600);
  ok(await p.evaluate(()=>!!document.getElementById('tesNFH')&&!!document.getElementById('tesNFD')),'dueño: aparece «⚡ pagado HASTA la factura N°» y su fecha');
  ok(await p.evaluate(()=>!!document.getElementById('tesNNC')&&!!document.getElementById('tesNNM')),'campos de nota de crédito: N° y monto');
- const save=(o)=>p.evaluate(o=>{ const v=(id,x)=>{ const e=document.getElementById(id); if(e){ e.value=x; e.dispatchEvent(new Event('input',{bubbles:true})); } }; Object.keys(o).forEach(k=>v(k,o[k])); document.querySelector('[data-tes="simSave"]').click(); for(let i=0;i<3;i++){ const y=document.querySelector('.ask-ov [data-ak=yes]'); if(y) y.click(); } },o);
+ const save=(o)=>p.evaluate(o=>{ const v=(id,x)=>{ const e=document.getElementById(id); if(e){ e.value=x; e.dispatchEvent(new Event('input',{bubbles:true})); } }; Object.keys(o).forEach(k=>v(k,o[k])); document.querySelector('[data-tes="simSave"]').click(); for(let i=0;i<3;i++){ const y=document.querySelector('.ask-ov [data-ak=yes], [data-cf=yes]'); if(y) y.click(); } },o);
  await save({tesNP:'DISTRIBUIDORA LA POLICLINICA SA',tesNN:'880101',tesNM:'19887003',tesNF:'2027-01-20',tesNE:'2026-12-01',tesNFH:'60010214502',tesNFD:'2026-11-23',tesNNC:'NC 001-0005',tesNNM:'103.350'}); await p.waitForTimeout(1200);
  const c=await p.evaluate(()=>window.__tes.st().chq.find(x=>x.num==='880101')||{});
  ok(c.fach==='60010214502'&&c.facd==='2026-11-23'&&c.ncn==='NC 001-0005'&&+c.ncm===103350,'dueño guarda sin cargar todas: hasta fact. 60010214502 del 23/11 · NC ₲ 103.350');

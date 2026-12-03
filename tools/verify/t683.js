@@ -27,7 +27,7 @@ const fake = ()=>{ delete window.__invNetOK; const call=(op,a,b)=>window.__fsDow
  al=await Bm.p.evaluate(()=>document.body.innerText); ok(/MÁQUINA SIN INTERNET/.test(al)&&!(await Bm.p.$('[data-invc]')),'sin conexión al servidor: no abre el conteo y avisa');
  // la principal sin internet no puede cerrar el conteo
  await A.p.evaluate(()=>{ window.__fsDown=true; });
- await A.p.click('#invOv [data-iv="fin1"]'); await A.p.waitForSelector('.ask-ov [data-ak=yes]'); await A.p.click('.ask-ov [data-ak=yes]'); await A.p.waitForTimeout(1500); await A.p.waitForTimeout(250); if (await A.p.$('.ask-ov [data-ak=yes]')) await A.p.click('.ask-ov [data-ak=yes]'); await A.p.waitForTimeout(300);
+ await A.p.click('#invOv [data-iv="fin1"]'); await A.p.waitForSelector('.ask-ov [data-ak=yes], [data-cf=yes]'); await A.p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await A.p.waitForTimeout(1500); await A.p.waitForTimeout(250); if (await A.p.$('.ask-ov [data-ak=yes], [data-cf=yes]')) await A.p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await A.p.waitForTimeout(300);
  al=await A.p.evaluate(()=>document.body.innerText); ok(/MÁQUINA SIN INTERNET/.test(al),'la principal sin internet no puede cerrar el conteo');
  ok(await A.p.evaluate(()=>window.__inv.st().fase)==='cont','sigue en conteo');
  ok(!A.errs.length&&!Bm.errs.length,'sin errores '+A.errs.concat(Bm.errs).slice(0,3).join(' | '));

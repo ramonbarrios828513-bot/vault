@@ -27,7 +27,7 @@ const setup=require("./rvlib.js");
  await setv('cd',2); await p.waitForTimeout(500);
  const ask=await p.evaluate(()=>{ const a=document.querySelector('.ask-ov'); return a?a.innerText:''; });
  ok(/SOLO si este producto se paga al contado/.test(ask),'al poner desc. contado en crédito, avisa y pregunta si lo paso a contado');
- await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes]').click()); await p.waitForTimeout(900);
+ await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes], [data-cf=yes]').click()); await p.waitForTimeout(900);
  const pg=await p.evaluate(()=>document.querySelector('#articulos .ng-fbox select[data-k="pago"]').value);
  ok(pg==='contado','tocando Sí queda en 💵 Contado');
  const l2=await lad(); console.log('   '+l2); ok(/contado −/.test(l2)&&!/\(contado/.test(l2),'el desc. contado ya figura en el paso a paso');

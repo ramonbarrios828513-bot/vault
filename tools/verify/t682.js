@@ -31,7 +31,7 @@ const fake = ()=>{ delete window.__invNetOK; const call=(op,a,b)=>window.__fsDow
  ok(/LO ESTÁ CONTANDO AHORA/.test(await Bm.p.evaluate(()=>document.body.innerText))&&/PC Caja 1/.test(await Bm.p.evaluate(()=>document.body.innerText)),'mientras la PC cuenta Kitadol, el celular no lo puede tomar');
  // la principal pasa a no encontrados → el celular se entera
  await A.p.evaluate(()=>document.querySelector('[data-invc] [data-x]').click()); await A.p.waitForTimeout(300);
- await A.p.click('#invOv [data-iv="fin1"]'); await A.p.waitForSelector('.ask-ov [data-ak=yes]'); await A.p.click('.ask-ov [data-ak=yes]'); await A.p.waitForTimeout(1200); await A.p.waitForTimeout(250); if (await A.p.$('.ask-ov [data-ak=yes]')) await A.p.click('.ask-ov [data-ak=yes]'); await A.p.waitForTimeout(300);
+ await A.p.click('#invOv [data-iv="fin1"]'); await A.p.waitForSelector('.ask-ov [data-ak=yes], [data-cf=yes]'); await A.p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await A.p.waitForTimeout(1200); await A.p.waitForTimeout(250); if (await A.p.$('.ask-ov [data-ak=yes], [data-cf=yes]')) await A.p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await A.p.waitForTimeout(300);
  ok(await Bm.p.evaluate(()=>window.__inv.st().fase)==='noenc','el celular pasa solo a «No encontrados» cuando la principal cierra el conteo');
  ok(!A.errs.length&&!Bm.errs.length,'sin errores '+A.errs.concat(Bm.errs).slice(0,3).join(' | '));
  await A.b.close(); await Bm.b.close(); process.exit(fail?1:0); })();

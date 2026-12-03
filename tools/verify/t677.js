@@ -11,7 +11,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.fill('#invQ','7840199086491'); await p.press('#invQ','Enter'); await p.waitForTimeout(300);
  ok(!!(await p.$('[data-invc]')),'Kitadol (lo vendió Ana) sí se puede contar');
  await p.evaluate(()=>{ const o=document.querySelector('[data-invc]'); o.querySelector('[data-ivf="v"]').value='2030-01-01'; o.querySelector('[data-ivf="c"]').value='8'; o.querySelector('[data-ivok]').click(); }); await p.waitForTimeout(300);
- await p.click('#invOv [data-iv="fin1"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(400); await p.waitForTimeout(250); if (await p.$('.ask-ov [data-ak=yes]')) await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
+ await p.click('#invOv [data-iv="fin1"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(400); await p.waitForTimeout(250); if (await p.$('.ask-ov [data-ak=yes], [data-cf=yes]')) await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(300);
  const tx=await p.innerText('#invOv'); ok(/No encontrados \/ no contados \(1\)/.test(tx)&&/Alcohol 70/.test(tx)&&!/Zinc/.test(tx),'no encontrados: solo lo de su alcance (Alcohol), nunca Zinc');
  await p.evaluate(()=>{ window.__vt.st().inv=null; }); await p.click('#invOv [data-x]'); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300);
  await p.selectOption('#invOv [data-ivp="prov"]','Ditri'); await p.click('#invOv [data-iv="pprov"]'); await p.waitForTimeout(300);

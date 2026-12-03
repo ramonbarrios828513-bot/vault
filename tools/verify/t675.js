@@ -14,7 +14,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  // elige el lejano → avisa
  let asked=''; await p.evaluate(()=>{ window.__askOld=window.__askBox; window.__askBox=function(m,i,d,cb){ window.__askMsg=m; cb(true); }; });
  await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V2); await p.waitForTimeout(400);
- asked=await p.evaluate(()=>{ const o=document.querySelector('.ask-ov'); return o?o.innerText:''; }); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(400);
+ asked=await p.evaluate(()=>{ const o=document.querySelector('.ask-ov'); return o?o.innerText:''; }); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(400);
  ok(/MÁS CERCANO/.test(asked)&&new RegExp(V2+':1:salto').test(await lines()),'elegir el que no es el más próximo avisa «hay un vencimiento más cercano» y queda marcado');
  // el más próximo: 1 caja; la segunda no alcanza → cascada
  await scan('7840199086491'); await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V1); await p.waitForTimeout(400);

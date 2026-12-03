@@ -14,10 +14,10 @@ const fake = ()=>{ delete window.__invNetOK; window.__famFB=undefined; window.__
  await Bm.p.click('#invOv [data-iv="unir"]'); await Bm.p.waitForTimeout(800);
   ok(await Bm.p.evaluate(()=>window.__inv.st()&&window.__inv.st().remote===true),'unido');
  ok(/sucursal KM 8/.test(await Bm.p.innerText('#invOv')),'muestra de qué sucursal es el inventario unido');
- await Bm.p.click('#invOv [data-iv="salir"]'); await Bm.p.waitForSelector('.ask-ov [data-ak=yes]'); await Bm.p.click('.ask-ov [data-ak=yes]'); await Bm.p.waitForTimeout(500);
+ await Bm.p.click('#invOv [data-iv="salir"]'); await Bm.p.waitForSelector('.ask-ov [data-ak=yes], [data-cf=yes]'); await Bm.p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await Bm.p.waitForTimeout(500);
  ok(await Bm.p.evaluate(()=>!window.__inv.st()),'🚪 Salir deja al celular sin inventario (no borra nada de la principal)');
  ok(await A.p.evaluate(()=>!!window.__inv.st()),'la principal sigue con su inventario');
- await Bm.p.click('#invOv [data-iv="sucpick"]'); await Bm.p.waitForSelector('.ask-ov .ask-in'); await Bm.p.fill('.ask-ov .ask-in','franco'); await Bm.p.click('.ask-ov [data-ak=yes]'); await Bm.p.waitForTimeout(400);
+ await Bm.p.click('#invOv [data-iv="sucpick"]'); await Bm.p.waitForSelector('.ask-ov .ask-in'); await Bm.p.fill('.ask-ov .ask-in','franco'); await Bm.p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await Bm.p.waitForTimeout(400);
  ok(await Bm.p.evaluate(()=>window.__vt.st().obj.suc)==='Franco','✏️ Cambiar sucursal deja la máquina en Franco');
  ok(!A.errs.length&&!Bm.errs.length,'sin errores '+A.errs.concat(Bm.errs).slice(0,3).join(' | '));
  await A.b.close(); await Bm.b.close(); process.exit(fail?1:0); })();

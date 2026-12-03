@@ -10,7 +10,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(/3 vencimientos/.test(tx)&&/se abre 1 Blíster/.test(tx),'la caja pide vencimiento entre sus cajas y ofrece abrir el blíster de otra fecha: '+tx.replace(/\s+/g,' ').slice(0,260));
  await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V1); await p.waitForTimeout(300);
  await scan('7840100000004'); ok(!(await p.$('[data-venpick]')),'la fracción suelta es libre: no pide vencimiento');
- await scan('7840100000002'); await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V3); await p.waitForTimeout(300); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
+ await scan('7840100000002'); await p.evaluate((v)=>document.querySelector('[data-venpick] [data-venv="'+v+'"]').click(),V3); await p.waitForTimeout(300); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(300);
  await p.evaluate(()=>{ const V=window.__vt.st(); const t=V.tabs.find(x=>x.id===V.cur); t.cat='sd'; t.fp='ef'; window.__vt.open(); }); await p.waitForTimeout(1200);
  await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(400); await p.evaluate(()=>{ const i=document.querySelector('.vt-ov [data-rqn="100000"]'); i.value='1'; i.dispatchEvent(new Event('input',{bubbles:true})); }); await p.waitForTimeout(300);
  await p.click('.vt-ov [data-vp="ok"]'); await p.waitForTimeout(400); await p.evaluate(()=>{ const v=document.querySelector('[data-vok]'); if(v) v.click(); }); await p.waitForTimeout(500);

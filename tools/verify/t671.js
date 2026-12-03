@@ -9,7 +9,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  const n0=await p.evaluate(()=>window.__tes.st().chq.length);
  await fill('GRAFICA DEL ESTE','990001','1500000'); await p.waitForTimeout(400);
  const a1=await ask(); ok(/no está en tus proveedores/.test(a1)&&/Alcanza con el nombre/.test(a1),'proveedor nuevo: pregunta si lo registro, solo con el nombre');
- await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes]').click()); await p.waitForTimeout(900);
+ await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes], [data-cf=yes]').click()); await p.waitForTimeout(900);
  const c1=await p.evaluate(()=>{ const T=window.__tes.st(); return T.chq.length+'|'+(T.chq.find(c=>c.num==='990001')||{}).prov; });
  ok(c1===(n0+1)+'|GRAFICA DEL ESTE','se guardó el cheque con el proveedor nuevo: '+c1);
  await fill('GRAFICA DEL ESTE SA','990002','800000'); await p.waitForTimeout(900);
@@ -23,10 +23,10 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  await fill('GRAFICA DEL ESTE','990003','500000'); await p.waitForTimeout(700);
  ok(!(await ask()),'si ya existe, no pregunta nada');
  // el caso de Ramón: «GRAMON PARAGUAY SA» no se parece a «RAMON»
- await fill('RAMON','990010','100000'); await p.waitForTimeout(400); await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes]'); y&&y.click(); }); await p.waitForTimeout(800);
+ await fill('RAMON','990010','100000'); await p.waitForTimeout(400); await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes], [data-cf=yes]'); y&&y.click(); }); await p.waitForTimeout(800);
  await fill('GRAMON PARAGUAY SA','990011','11397925'); await p.waitForTimeout(400);
  const a5=await ask(); ok(/no está en tus proveedores/.test(a5)&&!/RAMON»/.test(a5.replace('GRAMON','')),'«GRAMON PARAGUAY SA» ya NO se confunde con «RAMON»: lo trata como nuevo');
- await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes]').click()); await p.waitForTimeout(900);
+ await p.evaluate(()=>document.querySelector('.ask-ov [data-ak=yes], [data-cf=yes]').click()); await p.waitForTimeout(900);
  ok(await p.evaluate(()=>(window.__tes.st().chq.find(c=>c.num==='990011')||{}).prov)==='GRAMON PARAGUAY SA','se guarda como «GRAMON PARAGUAY SA»');
  // «No, es otro» funciona
  await fill('GRAFICA DEL ESTA','990012','100000'); await p.waitForTimeout(400);
