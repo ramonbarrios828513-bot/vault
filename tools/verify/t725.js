@@ -1,4 +1,4 @@
-// v1502 · Inventario: inicial 10 congelado; se cuenta 8, 7, 10 → vale el último (10−10=0) y al volver a contar se ve lo último cargado como «actual»
+// v1502 · Inventario (ejemplo del dueño): inicial 10 se congela al cargar 8 (−2) → vende 2 (6, −2) → recibe 4 (10, −2) → recuenta 12 → 0; al recontar el «actual» es el stock de hoy
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
  const d=(n)=>{ const x=new Date(); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }, V1=d(30), V2=d(400);
@@ -9,9 +9,12 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.click('#invOv [data-iv="abrir"]'); await p.waitForTimeout(300);
  await p.evaluate(()=>{ const V=window.__vt.st(); V.inv.ver='visible'; delete V.inv.room; });
  const scan=async(v)=>{ await p.fill('#invQ',v); await p.press('#invQ','Enter'); await p.waitForTimeout(350); };
- const cnt=async(c)=>{ await scan('7840199086492'); const shown=await p.evaluate(()=>{ const t=document.querySelector('[data-invc] [data-ivr] td[data-l="👁️ Stock actual"]'); return t?t.textContent:'?'; }); await p.evaluate((c)=>{ const tr=document.querySelector('[data-invc] [data-ivr]'); tr.querySelector('[data-ivf="v"]').value='2027-12-31'; tr.querySelector('[data-ivf="c"]').value=c; },c); await p.click('[data-invc] [data-ivok]'); await p.waitForTimeout(400); return shown; };
- const a1=await cnt('8'), a2=await cnt('7'), a3=await cnt('10'); await scan('7840199086492'); const a4=await p.evaluate(()=>{ const t=document.querySelector('[data-invc] [data-ivr] td[data-l="👁️ Stock actual"]'); return t?t.textContent:'?'; });
- ok(a1==='10','1ª vez muestra el stock que tenía (10): '+a1); ok(a2==='8'&&a3==='7'&&a4==='10','después muestra lo ÚLTIMO cargado (8, 7, 10), no el inicial: '+[a2,a3,a4]);
- const s=await p.evaluate(()=>{ const V=window.__vt.st(); return [V.inv.it.vu.F, V.stk.vu-(V.sold.vu||0), window.__inv.dif('vu')].join(); }); ok(s==='10,10,0','inicial 10 congelado, vale el último 10, diferencia 0: '+s);
+ const act=()=>p.evaluate(()=>{ const t=document.querySelector('[data-invc] [data-ivr] td[data-l="👁️ Stock actual"]'); return t?t.textContent:'?'; });
+ const cnt=async(c)=>{ await scan('7840199086492'); const sh=await act(); await p.evaluate((c)=>{ const tr=document.querySelector('[data-invc] [data-ivr]'); tr.querySelector('[data-ivf="v"]').value='2027-12-31'; tr.querySelector('[data-ivf="c"]').value=c; },c); await p.click('[data-invc] [data-ivok]'); await p.waitForTimeout(400); return sh; };
+ const st=()=>p.evaluate(()=>{ const V=window.__vt.st(); return [V.inv.it.vu.F, V.stk.vu-(V.sold.vu||0), window.__inv.dif('vu')].join(); });
+ const a1=await cnt('8'); let s=await st(); ok(s==='10,8,-2','inicial 10 se congela al cargar 8 → falta 2: '+a1+' / '+s);
+ await p.evaluate(()=>{ const V=window.__vt.st(); V.sold.vu=(V.sold.vu||0)+2; }); s=await st(); ok(s==='10,6,-2','se venden 2 → actual 6, sigue faltando 2: '+s);
+ await p.evaluate(()=>{ const V=window.__vt.st(); V.stk.vu+=4; }); s=await st(); ok(s==='10,10,-2','recepción de 4 → actual 10, sigue faltando 2: '+s);
+ const a2=await cnt('12'); s=await st(); ok(a2==='10'&&s==='10,12,0','al recontar muestra el actual (10) y encontrando 2 más → 12, ya no falta (0): '+a2+' / '+s);
  ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
  await b.close(); console.log(fail?'FALLÓ':'TODO OK'); process.exit(fail?1:0); })();
