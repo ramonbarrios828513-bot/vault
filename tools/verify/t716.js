@@ -14,5 +14,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  const r4=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.solo=true; const D={}; [1,15,29].forEach(d=>D[d]={trab:1,e:'15:00',s:'23:00'}); D[25]={mot:'psg'}; E.days['2026-11']=D; const R=window.__pla.calc(E,'2026-11',P.cfg); return {fh:Math.round((R.falta||0)/60*100)/100, txt:R.faltaTxt||''}; });
  console.log(JSON.stringify(r4));
  ok(r4.fh===8,'modo sin cargar fechas prendido (como Catalina): solo el día 25 → 8 h, no 16');
+ const r5=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.mod='ips'; E.opt=E.opt||{}; E.opt.ips=true; const R=window.__pla.calc(E,'2026-11',P.cfg); return {b:Math.round(R.ipsBase||0), sal:Math.round(R.L.sal), o:Math.round(R.ipsO||0)}; });
+ console.log(JSON.stringify(r5)); ok(r5.b===r5.sal,'el 9 % IPS va sobre el salario base completo aunque haya horas faltantes');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  console.log(fail?'fallas '+fail:'OK t716'); await b.close(); process.exit(fail?1:0); })();
