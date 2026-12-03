@@ -20,9 +20,9 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(await p.evaluate(()=>window.__AUT.some(w=>/CERRAR NO ENCONTRADOS/.test(w)))&&/COMPARATIVO N.º 1/.test(await p.innerText('#invOv')),'cerrar no encontrados pide clave y abre el COMPARATIVO N.º 1');
  await cnt(B.C,d(365),'13',6);
  ok(/modificaron 1/.test(await p.innerText('#invOv')),'corregir en el comparativo (error de tipeo) marca el comparativo como modificado');
- await p.click('#invOv [data-iv="cerrar"]'); await p.waitForTimeout(250); const q1=await p.innerText('.ask-ov'); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(600);
+ await p.click('#invOv [data-iv="cerrar"]'); await p.waitForTimeout(250); const q1=await p.evaluate(()=>{ const b=document.querySelector('[data-cf]'); return b?b.closest('.ico-box').innerText:(document.querySelector('.ask-ov')||{}).innerText||''; }); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(600);
  ok(/se abre el COMPARATIVO N.º 2/.test(q1)&&/COMPARATIVO N.º 2/.test(await p.innerText('#invOv'))&&/Comparativo N.º 1/.test(await p.evaluate(()=>window.__invLastPrint||'')),'cerrar un comparativo con cambios: se imprime y se abre el N.º 2 para revisar en limpio');
- await p.click('#invOv [data-iv="cerrar"]'); await p.waitForTimeout(250); const q2=await p.innerText('.ask-ov'); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(600);
+ await p.click('#invOv [data-iv="cerrar"]'); await p.waitForTimeout(250); const q2=await p.evaluate(()=>{ const b=document.querySelector('[data-cf]'); return b?b.closest('.ico-box').innerText:(document.querySelector('.ask-ov')||{}).innerText||''; }); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(600);
  const H=await p.evaluate(()=>{ const z=window.__inv.hist()[0]; return z&&{r:z.rounds.length, inv:!!window.__inv.st()}; });
  ok(/CIERRE FINAL/.test(q2)&&H&&H.r===2&&!H.inv&&/Resultado final/.test(await p.evaluate(()=>window.__invLastPrint||'')),'el comparativo N.º 2 sin cambios es el CIERRE FINAL e imprime el resultado');
  // ajuste post inventario
