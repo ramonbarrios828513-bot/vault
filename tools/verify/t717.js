@@ -11,5 +11,8 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  let s1=await st(); ok(s1.n===1&&/^0:m$/.test(s1.foc)&&s1.vis,'agrega la fila y el cursor queda en su Monto, a la vista '+JSON.stringify(s1));
  await p.evaluate((i)=>{ const b=document.querySelector('#planilla [data-plcat="'+i+'"]'); b.scrollIntoView({block:'center'}); },idx); await p.click('#planilla [data-plcat="'+idx+'"]'); await p.waitForTimeout(800);
  let s2=await st(); ok(s2.n===1&&s2.foc==='0:m'&&s2.vis,'tocarlo otra vez sin monto no duplica: te lleva a la misma fila '+JSON.stringify(s2));
+ await p.evaluate(()=>document.querySelector('#planilla .pl-tb > .pl-r[data-d="20"]').scrollIntoView({block:'center'})); await p.waitForTimeout(300); await p.click('#planilla .pl-tb > .pl-r[data-d="20"] input[data-k="e"]'); await p.waitForTimeout(200);
+ await p.evaluate((i)=>{ document.querySelector('#planilla [data-plcat="'+i+'"]').scrollIntoView({block:'center'}); },idx); await p.waitForTimeout(200); await p.click('#planilla [data-plcat="'+idx+'"]'); await p.waitForTimeout(2600);
+ const s3=await st(); ok(/:m$/.test(s3.foc)&&s3.vis,'tocar una fecha y enseguida un concepto: queda en el concepto, no vuelve a la fecha '+JSON.stringify(s3));
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  console.log(fail?'fallas '+fail:'OK t717'); await b.close(); process.exit(fail?1:0); })();

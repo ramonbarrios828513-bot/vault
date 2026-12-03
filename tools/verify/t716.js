@@ -20,7 +20,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  console.log(r6); ok(/SIN HORAS: día 21 \(fila marcada/.test(r6)&&!/día 10 /.test(r6),'avisa qué día de lunes a sábado quedó sin horas y por qué (el 10 marcado «Bien» cuenta como trabajado)');
  const r7=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.solo=true; const D={}; [1,15,29].forEach(d=>D[d]={trab:1,e:'15:00',s:'23:00'}); D[25]={mot:'psg'}; D[10]={trab:1}; E.days['2026-11']=D; const R=window.__pla.calc(E,'2026-11',P.cfg); return {fh:Math.round((R.falta||0)/60*100)/100, noc:Math.round((R.nocTN||0)/60)}; });
  console.log(JSON.stringify(r7)); ok(r7.fh===8,'día marcado «Bien» sin horas en modo sin cargar fechas: cuenta como trabajado (solo se descuenta el 25)');
- const r8=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.solo=true; const D={}; [1,15,29].forEach(d=>D[d]={trab:1,e:'15:00',s:'23:00'}); D[25]={mot:'psg'}; D[18]={e:'15:00',s:'15:00'}; E.days['2026-11']=D; const R=window.__pla.calc(E,'2026-11',P.cfg); return R.faltaTxt||''; });
- console.log(r8); ok(/día 18 \(cargado 15:00 a 15:00/.test(r8),'avisa el día con horas cargadas que cuentan de menos');
+ const r9=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.solo=true; const D={}; [1,15,29].forEach(d=>D[d]={trab:1,e:'15:00',s:'23:00'}); D[25]={mot:'psg'}; D[26]={trab:1,e:'15:00'}; E.days['2026-11']=D; const R=window.__pla.calc(E,'2026-11',P.cfg); return {fh:Math.round((R.falta||0)/60*100)/100, noc:Math.round((R.nocTN||0)/60)}; });
+ console.log('r9',JSON.stringify(r9)); ok(r9.fh===8&&r9.noc===72,'como Catalina: el 26 con «Trabajó» y solo entrada 15:00 cuenta el día completo (descuento 8 h, nocturnas 72 h)');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  console.log(fail?'fallas '+fail:'OK t716'); await b.close(); process.exit(fail?1:0); })();
