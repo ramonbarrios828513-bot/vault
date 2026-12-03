@@ -1,0 +1,23 @@
+// v1480 · columnas y 9 % IPS (sobre el cuadro que ya existía): por defecto el 9 % solo sobre el sueldo base; otros pagos (domingos, regalo) en la columna IPS sin 9 %; tildar «integra IPS» lo suma; un pago extraordinario se manda a factura legal y sale de IPS; el cuadre por columnas cierra con el neto
+const setup=require('./rvlib.js');
+let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900},pla:1});
+ await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(800);
+ await p.evaluate(()=>{ const P=window.__pla.st(); delete P.cfg.ipsSoloBase; delete P.cfg.ipsRule; const E=P.emps[1]; E.mod='ips'; E.opt=E.opt||{}; E.opt.ips=true; E.solo=true; E.valDom=200000; for(let k=0;k<7;k++) E.sch[k]={e:'06:30',s:'15:30',off:k===0}; E.days=E.days||{}; E.days['2026-11']={'1':{trab:1},'15':{trab:1}}; delete E.dest; delete E.ipsI; P.cur.emp=E.id; P.cur.mon='2026-11'; window.__pla.open(); }); await p.waitForTimeout(1500);
+ await p.evaluate(()=>{ const P=window.__pla.st(),E=P.emps.find(e=>e.id===P.cur.emp); E.con=E.con||{}; E.con['2026-11']=[{n:'Regalo',t:'+',m:100000,dst:'rec'},{n:'Trabajo extraordinario',t:'+',m:2000000,dst:'rec'}]; window.__pla.save&&window.__pla.save(); window.__pla.open(); }); await p.waitForTimeout(1500);
+ console.log('con tras abrir', await p.evaluate(()=>{ const P=window.__pla.st(),E=P.emps.find(e=>e.id===P.cur.emp); return (E.con['2026-11']||[]).length; }));
+ const st=()=>p.evaluate(()=>{ const P=window.__pla.st(),E=P.emps.find(e=>e.id===P.cur.emp); const R=window.__pla.calc(E,'2026-11',P.cfg); const H=R.X.H; const g=k=>(H.find(h=>h.k===k)||{}); const ipsLine=R.X.D.find(d=>d.k==='ipsO')||{}; return {sal:Math.round(g('sal').m-((R.X.D.find(d=>d.k==='falta')||{}).m||0)), dom:Math.round(g('dom').m||0), chDom:g('dom').ch, iDom:!!g('dom').ipsI, chReg:g('c:0').ch, chExt:g('c:1').ch, iReg:!!g('c:0').ipsI, ipsx:ipsLine.x||'', ipsO:Math.round(ipsLine.m||0), cuadra:R.cuadra, neto:Math.round(R.neto), cols:Object.fromEntries(Object.entries(R.cols).map(([k,v])=>[k,Math.round(v.h)]))}; });
+ let s0=await st(); console.log(JSON.stringify(s0));
+ ok(s0.chDom==='ips'&&!s0.iDom&&s0.chReg==='ips'&&!s0.iReg,'domingos y regalo van en la columna IPS (otros pagos) y por defecto NO integran el 9 %');
+ ok(Math.abs(s0.ipsO-Math.round(s0.sal*0.09))<=2,'el 9 % va solo sobre el sueldo base ('+s0.ipsx+')');
+ ok(s0.cuadra,'el cuadre por columnas cierra con el neto');
+ await p.click('#planilla [data-plcol]'); await p.waitForTimeout(1200);
+ const vis=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-rep'); const bb=r&&r.getBoundingClientRect(); return !!bb && bb.top<innerHeight && bb.bottom>0; }); ok(vis,'el botón «🧮 Columnas y 9 % IPS» lleva al cuadro de columnas');
+ await p.selectOption('#planilla .pl-rep [data-rp="c:1"]','fac'); await p.waitForTimeout(1200);
+ await p.check('#planilla .pl-rep [data-ri="dom"]'); await p.waitForTimeout(1200);
+ let s1=await st(); console.log(JSON.stringify(s1));
+ ok(s1.chExt==='fac'&&s1.cols.fac>=2000000,'el trabajo extraordinario pasó a la columna factura legal (no entra en IPS)');
+ ok(s1.iDom&&Math.abs(s1.ipsO-Math.round((s1.sal+s1.dom)*0.09))<=2,'tildar «integra IPS» en domingos suma los domingos a la base del 9 %');
+ ok(s1.cuadra,'el cuadre sigue cerrando con el neto');
+ ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
+ console.log(fail?'fallas '+fail:'OK t711'); await b.close(); process.exit(fail?1:0); })();
