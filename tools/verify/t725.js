@@ -1,0 +1,17 @@
+// v1502 · Inventario: inicial 10 congelado; se cuenta 8, 7, 10 → vale el último (10−10=0) y al volver a contar se ve lo último cargado como «actual»
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
+ const d=(n)=>{ const x=new Date(); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }, V1=d(30), V2=d(400);
+ await p.evaluate(([V1,V2])=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.obj=Object.assign(V.obj||{}, {suc:'KM 7 Central'}); Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vk={id:'vk',va:1,n:'Kitadol Forte caja x20',u:20,frac:true,bar:['7840199086491'],pvp:20000,costo:7000,cod:'1',neg:'pvp',prov:'Lasca',lab:'Lasca'}; V.arts.vu={id:'vu',va:1,n:'Alcohol 70',u:1,bar:['7840199086492'],pvp:5000,cod:'2',neg:'pvp',prov:'Ditri',lab:'X'}; V.arts.vz={id:'vz',va:1,n:'Zinc perdido',u:1,bar:['7840199086493'],pvp:5000,cod:'3',neg:'pvp',prov:'Ditri',lab:'Y'}; V.stk={vk:60,vu:10,vz:5}; V.sold={}; V.lotes={vk:[{id:'a',lote:'A',vence:V1,q:20},{id:'b',lote:'B',vence:V2,q:40}]}; V.inv=null; V.invH=[]; V.sales=[]; V.tabs.forEach(t=>t.lines=[]); window.__vt.open(); },[V1,V2]);
+ await p.waitForTimeout(1200); await p.evaluate(()=>{ window.__vtAut=(w,d,cb)=>cb('Encargada prueba (encargado)'); });
+ ok(await p.isVisible('#ventas [data-vt="inv"]'),'botón 📋 Inventario en la pantalla de ventas');
+ await p.click('#ventas [data-vt="inv"]'); await p.waitForTimeout(300); ok(/se habilita desde el ícono/.test(await p.innerText('#invOv'))&&!(await p.$('#invOv [data-iv="abrir"]')),'desde la caja no se abre: se habilita desde el ícono principal (encargado o dueño)'); await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300);
+ await p.click('#invOv [data-iv="abrir"]'); await p.waitForTimeout(300);
+ await p.evaluate(()=>{ const V=window.__vt.st(); V.inv.ver='visible'; delete V.inv.room; });
+ const scan=async(v)=>{ await p.fill('#invQ',v); await p.press('#invQ','Enter'); await p.waitForTimeout(350); };
+ const cnt=async(c)=>{ await scan('7840199086492'); const shown=await p.evaluate(()=>{ const t=document.querySelector('[data-invc] [data-ivr] td[data-l="👁️ Stock actual"]'); return t?t.textContent:'?'; }); await p.evaluate((c)=>{ const tr=document.querySelector('[data-invc] [data-ivr]'); tr.querySelector('[data-ivf="v"]').value='2027-12-31'; tr.querySelector('[data-ivf="c"]').value=c; },c); await p.click('[data-invc] [data-ivok]'); await p.waitForTimeout(400); return shown; };
+ const a1=await cnt('8'), a2=await cnt('7'), a3=await cnt('10'); await scan('7840199086492'); const a4=await p.evaluate(()=>{ const t=document.querySelector('[data-invc] [data-ivr] td[data-l="👁️ Stock actual"]'); return t?t.textContent:'?'; });
+ ok(a1==='10','1ª vez muestra el stock que tenía (10): '+a1); ok(a2==='8'&&a3==='7'&&a4==='10','después muestra lo ÚLTIMO cargado (8, 7, 10), no el inicial: '+[a2,a3,a4]);
+ const s=await p.evaluate(()=>{ const V=window.__vt.st(); return [V.inv.it.vu.F, V.stk.vu-(V.sold.vu||0), window.__inv.dif('vu')].join(); }); ok(s==='10,10,0','inicial 10 congelado, vale el último 10, diferencia 0: '+s);
+ ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
+ await b.close(); console.log(fail?'FALLÓ':'TODO OK'); process.exit(fail?1:0); })();
