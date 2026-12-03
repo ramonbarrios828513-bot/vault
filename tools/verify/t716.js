@@ -16,5 +16,9 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  ok(r4.fh===8,'modo sin cargar fechas prendido (como Catalina): solo el día 25 → 8 h, no 16');
  const r5=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.mod='ips'; E.opt=E.opt||{}; E.opt.ips=true; const R=window.__pla.calc(E,'2026-11',P.cfg); return {b:Math.round(R.ipsBase||0), sal:Math.round(R.L.sal), o:Math.round(R.ipsO||0)}; });
  console.log(JSON.stringify(r5)); ok(r5.b===r5.sal,'el 9 % IPS va sobre el salario base completo aunque haya horas faltantes');
+ const r6=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.solo=true; const D={}; [1,15,29].forEach(d=>D[d]={trab:1,e:'15:00',s:'23:00'}); D[25]={mot:'psg'}; D[21]={noAuto:1}; D[10]={trab:1}; E.days['2026-11']=D; const R=window.__pla.calc(E,'2026-11',P.cfg); return R.faltaTxt||''; });
+ console.log(r6); ok(/SIN HORAS: día 21 \(fila marcada/.test(r6)&&!/día 10 /.test(r6),'avisa qué día de lunes a sábado quedó sin horas y por qué (el 10 marcado «Bien» cuenta como trabajado)');
+ const r7=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[2]; E.solo=true; const D={}; [1,15,29].forEach(d=>D[d]={trab:1,e:'15:00',s:'23:00'}); D[25]={mot:'psg'}; D[10]={trab:1}; E.days['2026-11']=D; const R=window.__pla.calc(E,'2026-11',P.cfg); return {fh:Math.round((R.falta||0)/60*100)/100, noc:Math.round((R.nocTN||0)/60)}; });
+ console.log(JSON.stringify(r7)); ok(r7.fh===8,'día marcado «Bien» sin horas en modo sin cargar fechas: cuenta como trabajado (solo se descuenta el 25)');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  console.log(fail?'fallas '+fail:'OK t716'); await b.close(); process.exit(fail?1:0); })();
