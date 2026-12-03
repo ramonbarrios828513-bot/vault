@@ -1,0 +1,24 @@
+// v1479 · cierre de caja DESCONECTADO de la planilla por defecto: no trae ni descuenta faltantes/adelantos/créditos del cierre; lo ya traído se aparta (no se borra); meses procesados no se tocan; se puede volver a conectar
+const setup=require('./rvlib.js');
+let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900},pla:1});
+ await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(800);
+ const has=await p.evaluate(()=>!!(window.__cz&&window.__cz.st)); ok(has,'existe el módulo de cierres');
+ await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[1]; const T=window.__cz.st(); T.t=T.t||[]; T.t.push({id:'T709',f:'2026-11-01',suc:'KM11',caja:'Caja 1',n:'3457',caj:E.n,calc:{dif:-8700},just:[]});
+   E.con=E.con||{}; E.con['2026-11']=[{n:'Faltante de caja · 01/11 · KM11 Caja 1 · turno N.º 3457',t:'-',m:8700,m0:8700,src:'cz',key:'cz:T709:fal',via:'ips'},{n:'Merma a mano',t:'-',m:5000}];
+   E.con['2026-10']=[{n:'Faltante viejo pagado',t:'-',m:1000,m0:1000,src:'cz',key:'cz:OLD:fal'}]; E.proc=E.proc||{}; E.proc['2026-10']={t:Date.now(),by:'x'};
+   delete P.cfg.czUse; P.cur.emp=E.id; P.cur.mon='2026-11'; window.__pla.open(); });
+ await p.waitForTimeout(1500);
+ const st=()=>p.evaluate(()=>{ const P=window.__pla.st(),E=P.emps.find(e=>e.id===P.cur.emp); const R=window.__pla.calc(E,'2026-11',P.cfg); return {con:(E.con['2026-11']||[]).map(c=>c.n+'|'+(c.src||'')), ap:((E.czApart||{})['2026-11']||[]).length, oct:(E.con['2026-10']||[]).length, neto:Math.round(R.neto||0), box:(document.querySelector('#planilla .pl-czbox')||{}).innerText||''}; });
+ let s1=await st(); console.log(JSON.stringify(s1).slice(0,300));
+ ok(!s1.con.some(x=>/\|cz$/.test(x)),'noviembre: el faltante del cierre (8.700) ya NO está en los conceptos');
+ ok(s1.con.some(x=>/Merma a mano/.test(x)),'lo cargado a mano sigue');
+ ok(s1.ap===1,'lo del cierre quedó apartado, no borrado');
+ ok(s1.oct===1,'octubre (ya procesado) no se tocó');
+ ok(/DESCONECTADO/.test(s1.box)&&/8\.700/.test(s1.box),'el cuadro dice «Cierre de caja DESCONECTADO» y muestra lo apartado');
+ ok(!(await p.$('#planilla [data-plczuse="1"]')),'no hay botón para volver a conectar (solo carga manual)'); await p.evaluate(()=>{ const P=window.__pla.st(); P.cfg.czUse=true; window.__pla.open(); }); await p.waitForTimeout(1500);
+ let s2=await st(); ok(s2.con.some(x=>/\|cz$/.test(x)) && s2.ap===0 && s2.neto===s1.neto-8700,'al volver a conectar: vuelve y descuenta 8.700 ('+s1.neto+' → '+s2.neto+')');
+ await p.evaluate(()=>{ const P=window.__pla.st(); delete P.cfg.czUse; window.__pla.open(); }); await p.waitForTimeout(1500);
+ let s3=await st(); ok(!s3.con.some(x=>/\|cz$/.test(x)) && s3.neto===s1.neto,'desconectar de nuevo: deja de descontar');
+ ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
+ console.log(fail?'fallas '+fail:'OK t709'); await b.close(); process.exit(fail?1:0); })();
