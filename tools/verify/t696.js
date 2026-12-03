@@ -12,7 +12,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(Math.round(g(22))===Math.round(200000*13/15),'domingo 22 con incidencia (07:00–20:00, 13 h) → proporcional Gs '+Math.round(g(22)));
  ok(Math.round(r.dom)===Math.round(200000+200000+200000*13/15),'el total de domingos del mes suma los tres: Gs '+Math.round(r.dom));
  await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(1000);
- const t15=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-r[data-d="15"] .sp'); return r?r.textContent:''; }); ok(/domingo/.test(t15)&&/200\.000/.test(t15),'la fila del domingo 15 (solo «Asistió») muestra: '+t15);
+ const t15=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-r[data-d="15"] .sp'); return r?r.textContent:''; }); ok(/CARGADO AUTOMÁTICO/.test(t15)&&/domingo/.test(t15)&&/200\.000/.test(t15),'la fila del domingo 15 (solo «Asistió») muestra: '+t15);
  const off=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(e=>e.id===P.cur.emp); E.solo=false; const R=window.__pla.calc(E,'2026-11',P.cfg); const z=(R.domDet||[]).find(q=>q.d===15); E.solo=true; return z?z.pay:0; });
  ok(off===0,'con el modo APAGADO, el domingo marcado «Asistió» sin horas no se paga hasta cargar horas');
  const ph=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-r[data-d="15"]'); const e=r&&r.querySelector('input[data-k="e"]'), s=r&&r.querySelector('input[data-k="s"]'); return [e&&e.placeholder,s&&s.placeholder,e&&!e.disabled&&!e.readOnly]; });
