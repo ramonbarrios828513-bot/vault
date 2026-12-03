@@ -1,0 +1,24 @@
+// v1472 · Planilla: prueba de las reglas de pago de Ramón con un funcionario real (tarde-noche 15–23) y uno de mañana-tarde
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900},pla:1});
+ await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(800);
+ const r=await p.evaluate(()=>{ const P=window.__pla.st(), C=P.cfg; const E=P.emps.find(e=>/ENRIQUETA/i.test(e.n))||P.emps[0]; const out={};
+  const set=(sch,days,mon)=>{ E.solo=true; E.sal=3044000; E.valDom=200000; for(let k=0;k<7;k++) E.sch[k]=Object.assign({},sch,{off:k===0}); E.days=E.days||{}; E.days[mon]=days; return window.__pla.calc(E,mon,C); };
+  const TN={e:'15:00',s:'23:00'};
+  let R=set(TN,{},'2026-11'); out.tn_full={falta:R.falta,Lf:Math.round(R.L.falta||0),difn:Math.round(R.L.difn||0),sal:Math.round(R.L.sal||0)};
+  R=set(TN,{'12':{e:'16:00',s:'23:00'}},'2026-11'); out.tn_tarde={falta:R.falta,Lf:Math.round(R.L.falta||0)};
+  R=set(TN,{'8':{trab:1},'22':{e:'09:00',s:'22:00'}},'2026-11'); out.tn_dom={dom:Math.round(R.L.dom||0)};
+  R=set(TN,{},'2026-10'); out.tn_dic={falta:R.falta,Lf:Math.round(R.L.falta||0)};
+  const MT={e:'06:30',s:'15:30'}; R=set(MT,{},'2026-11'); out.mt_full={falta:R.falta,Lf:Math.round(R.L.falta||0)};
+  R=set(MT,{'12':{trab:1,mot:'aus'}},'2026-11'); out.mt_aus={falta:R.falta,Lf:Math.round(R.L.falta||0)};
+  return out; });
+ console.log(JSON.stringify(r));
+ const h=3044000/30/8;
+ ok(r.tn_full.Lf===0,'tarde-noche, noviembre (5 domingos), vino todos sus días: no se descuenta nada');
+ ok(r.tn_full.difn===Math.round(75*h*0.30),'diferencia nocturna 20–23: 25 días × 3 h = 75 h × 30 % = Gs '+r.tn_full.difn);
+ ok(r.tn_tarde.falta===60&&r.tn_tarde.Lf===Math.round(h),'llegó 1 h tarde un día: se descuenta solo 1 h (Gs '+r.tn_tarde.Lf+')');
+ ok(r.tn_dom.dom===Math.round(200000+200000*13/15),'domingos: uno «Asistió» = 200.000 y otro de 09 a 22 (13 de 15 h) = proporcional · total Gs '+r.tn_dom.dom);
+ ok(r.tn_dic.Lf===0,'tarde-noche, octubre (31 días): vino todos sus días → sin descuento');
+ ok(r.mt_full.Lf===0,'mañana-tarde 06:30–15:30 con 1 h de almuerzo, noviembre: vino todos sus días → sin descuento');
+ ok(r.mt_aus.Lf>0,'mañana-tarde que faltó un día (no vino): ese día sí se descuenta (Gs '+r.mt_aus.Lf+')');
+ ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | ')); await b.close(); process.exit(fail?1:0); })();
