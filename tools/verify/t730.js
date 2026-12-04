@@ -24,5 +24,5 @@ const setup=require('./rvlib.js');
  const got=await p.evaluate(()=>{ const P=window.__pla.st(), E=P.emps.find(e=>e.id===P.cur.emp); return E.days['2026-11']||{}; });
  for (const d of Object.keys(exp)) { const g=got[d]||{}, v=[g.e,g.sd,g.vd,g.s]; exp[d].forEach((x,i)=>{ if(v[i]!==x) issues.push('día '+d+' '+['e','sd','vd','s'][i]+': quedó «'+(v[i]||'vacío')+'» y debía ser «'+x+'»'); }); }
  console.log('días:',days.length,'| teclas:',nKey,'| ms por tecla prom:',Math.round(sumKey/nKey),'máx:',maxKey);
- console.log(issues.length?issues.slice(0,40).join('\n'):'SIN PROBLEMAS'); console.log('errores JS:',errs.slice(0,3).join(' | ')||'ninguno');
+ console.log(issues.length?issues.slice(0,80).join('\n'):'SIN PROBLEMAS'); console.log('errores JS:',errs.slice(0,3).join(' | ')||'ninguno');
  await b.close(); process.exit(issues.length?1:0); })();
