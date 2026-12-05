@@ -14,7 +14,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(1000);
  const t15=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-r[data-d="15"] .sp'); return r?r.textContent:''; }); ok(/CARGADO AUTOMÁTICO/.test(t15)&&/domingo/.test(t15)&&/200\.000/.test(t15),'la fila del domingo 15 (solo «Asistió») muestra: '+t15);
  const off=await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(e=>e.id===P.cur.emp); E.solo=false; const R=window.__pla.calc(E,'2026-11',P.cfg); const z=(R.domDet||[]).find(q=>q.d===15); E.solo=true; return z?z.pay:0; });
- ok(off===0,'con el modo APAGADO, el domingo marcado «Asistió» sin horas no se paga hasta cargar horas');
+ ok(off===200000,'(regla del dueño 5-dic) domingo marcado «Asistió» sin cargar horas = cumplió las 15 h → Gs 200.000 también con el modo apagado ('+off+')');
  const ph=await p.evaluate(()=>{ const r=document.querySelector('#planilla .pl-r[data-d="15"]'); const e=r&&r.querySelector('input[data-k="e"]'), s=r&&r.querySelector('input[data-k="s"]'); return [e&&e.placeholder,s&&s.placeholder,e&&!e.disabled&&!e.readOnly]; });
  ok(ph[0]==='07:00'&&ph[1]==='22:00'&&ph[2],'modo PRENDIDO: la fila muestra 07:00 y 22:00 y se puede editar ('+ph.join(' · ')+')');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | ')); await b.close(); process.exit(fail?1:0); })();

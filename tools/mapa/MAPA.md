@@ -24,7 +24,8 @@
 - **Noche-madrugada:** horas **más 30 %**.
 - **Mañana-tarde:** no tiene nocturnas ni diferencia en su turno. Si se queda en horario nocturno, cobra horas extra diurnas y, **desde las 20:00, horas nocturnas** (no diferencia nocturna). Así calcula hoy la planilla (probado 5-dic: 06:30–23:00 → 3:30 h diurnas + 3 h nocturnas con 30 %).
 - **Horario propio de cada funcionario:** se programa en la planilla según lo que negoció con el patrón (ej. 08:00–17:00, o 13:00–23:00 como tarde-noche). Ya funciona y se probó el 4-dic-2026.
-- **Domingo:** 15 h trabajadas = ₲ 200.000; menos horas → proporcional a los minutos trabajados.
+- **Descanso (mañana-tarde):** el turno mañana-tarde son 9 h de presencia con **1 h de descanso que se descuenta sola** (ej. 08:00–17:00). Si se cargó el descanso real, se respeta lo cargado. Tarde-noche y noche-madrugada no llevan corte. (Prueba t449.)
+- **Domingo:** marcado «Asistió» **sin cargar horas** = cumplió las 15 h → ₲ 200.000. **Con horas cargadas** = no cumplió las 15 h → proporcional a los minutos trabajados. (Prueba t696.)
 - **Feriado: decide el dueño en cada caso.** **Sin tocar = día normal**: no se descuenta y no se paga aparte (v1545). Si se toca: «trabajó · cobra aparte» paga; «trabajó · no cobra» día normal; «no vino» se descuenta (o «con permiso» no). Probado 5-dic con el 28-sep (Boquerón), prueba t749.
 - **Modo «sin cargar fechas»:** la fecha en blanco cuenta como que vino; la falta se marca a mano.
 - **Híbrido y extendido: no existen más** (v1383).

@@ -9,5 +9,5 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
   return {bloques:run(A), seguido:run(B), turno:run(Cc), exD:X.opt.exD, exN:X.opt.exN, hora:Math.round(3044000/240)}; });
  const H=r.hora; ok(!r.turno.falta && !r.turno.exD,'15:00–23:00 = 8 h justas, sin descuento ni extra');
  ok(!r.bloques.falta && Math.abs(r.bloques.exD-4*H)<3,'08–12 + 15–23 = 4 h extras sumando por bloques: '+r.bloques.exD);
- ok(!r.seguido.falta && Math.abs(r.seguido.exD-7.5*H)<3,'06:30–23 sin descanso → resta 1 h obligatoria, 7:30 extras: '+r.seguido.exD);
+ ok(!r.seguido.falta && Math.abs(r.seguido.exD-8.5*H)<3,'(regla del dueño 5-dic) el descanso de 1 h automático es del turno mañana-tarde; tarde-noche 06:30–23 sin descanso → 8:30 extras: '+r.seguido.exD);
  ok(!errs.length,'sin errores: '+errs.slice(0,3).join(' | ')); await b.close(); process.exit(fail?1:0); })();
