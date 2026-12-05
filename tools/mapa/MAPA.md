@@ -29,6 +29,7 @@
 - **Estado en la lista (v1547):** si un funcionario procesado se edita, dice «✏️ Editado · falta guardar firme»; al guardar firme de nuevo dice «✅ Procesado · ✏️ editado» (verde). Guardar o procesar no cuenta como edición. (Prueba t751.)
 - **Lista de todos (v1548):** un clic en el nombre cierra la lista y lleva directo a las fechas de ese funcionario para cargar. (Prueba t752.)
 - **Avisos del Control (v1549):** van ocultos para no ocupar lugar; botón «👁 Visualizar todo» / «🙈 Ocultar», igual que el resumen. (Prueba t753.)
+- **Botón «📅 Ir a las fechas para cargar» (v1550):** fijo abajo a la derecha; lleva al botón «Modo sin cargar fechas» (encender/apagar) y a la tabla de fechas. Se esconde cuando ya estás ahí. (Prueba t754.)
 - **Domingo:** marcado «Asistió» **sin cargar horas** = cumplió las 15 h → ₲ 200.000. **Con horas cargadas** = no cumplió las 15 h → proporcional a los minutos trabajados. (Prueba t696.)
 - **Feriado: decide el dueño en cada caso.** **Sin tocar = día normal**: no se descuenta y no se paga aparte (v1545). Si se toca: «trabajó · cobra aparte» paga; «trabajó · no cobra» día normal; «no vino» se descuenta (o «con permiso» no). Probado 5-dic con el 28-sep (Boquerón), prueba t749.
 - **Modo «sin cargar fechas»:** la fecha en blanco cuenta como que vino; la falta se marca a mano.
