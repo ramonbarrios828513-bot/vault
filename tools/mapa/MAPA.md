@@ -23,6 +23,7 @@
 - **Tarde-noche:** cobra **solo la diferencia nocturna** (las 3 h nocturnas ya están en su sueldo base).
 - **Noche-madrugada:** horas **más 30 %**.
 - **Mañana-tarde:** no tiene nocturnas ni diferencia en su turno. Si se queda en horario nocturno, cobra horas extra diurnas y, **desde las 20:00, horas nocturnas** (no diferencia nocturna). Así calcula hoy la planilla (probado 5-dic: 06:30–23:00 → 3:30 h diurnas + 3 h nocturnas con 30 %).
+- **Horario propio de cada funcionario:** se programa en la planilla según lo que negoció con el patrón (ej. 08:00–17:00, o 13:00–23:00 como tarde-noche). Ya funciona y se probó el 4-dic-2026.
 - **Híbrido y extendido: no existen más** (v1383).
 - **Las configuraciones de la planilla quedan como están programadas.** Ante una duda, primero se busca acá y en las notas `/* vNNNN */`; recién si no está, se pregunta.
 
