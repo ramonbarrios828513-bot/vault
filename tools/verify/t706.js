@@ -13,7 +13,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  const c0=await C(); 
  await p.evaluate(()=>{ const P=window.__pla.st(),E=P.emps.find(e=>e.id===P.cur.emp); E.days['2026-09']['28']={trab:1,e:'06:30',s:'15:30'}; });
  const c1=await C();
- if(solo) console.log('✔ '+tag+'en blanco cuenta como que vino (así es este modo): la falta se marca a mano'); else ok(c0.falta-c1.falta>=100000,tag+'no vino el 28: se descuenta (falta '+c0.falta+' vs vino '+c1.falta+')');
+ if(solo) console.log('✔ '+tag+'en blanco cuenta como que vino (así es este modo): la falta se marca a mano'); else ok(c0.falta===c1.falta,tag+'(v1545) feriado sin tocar = día normal, no se descuenta; «no vino» se marca a mano (ver t749) · el 28: se descuenta (falta '+c0.falta+' vs vino '+c1.falta+')');
  ok(!/cumplió/.test(c1.fer),tag+'vino el 28 sin elegir: NO cobra aparte · '+c1.fer.slice(0,60));
  await p.evaluate(()=>{ const P=window.__pla.st(),E=P.emps.find(e=>e.id===P.cur.emp); E.days['2026-09']['28'].fsel='fp'; });
  const c2=await C(); ok(/cumplió/.test(c2.fer),tag+'eligiendo «cobra aparte» se paga · '+c2.fer.slice(0,60));
