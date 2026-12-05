@@ -10,7 +10,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
    return { nada:run(null), fd:run({fsel:'fd'}), fl:run({fsel:'fl'}), h8:run({e:'07:00',s:'15:00',fsel:'fp'}), h4:run({e:'07:00',s:'11:00',fsel:'fp'}), h4p:run({e:'07:00',s:'11:00',fsel:'fpp'}), fab:run({e:'07:00',s:'11:00',fsel:'fab'}), h10n:run({e:'18:00',s:'04:00',fsel:'fp'}) }; });
  for (const k in r) console.log('   '+k+' '+JSON.stringify(r[k]).slice(0,240));
  const H=3044000/30/8;
- ok(r.nada.falta===r.fd.falta && r.fd.plus===0 && r.nada.falta>r.h8.falta,'feriado sin nada cargado = no vino, se descuenta igual que elegir «No vino»');
+ ok(r.fd.plus===0 && r.fd.falta>r.nada.falta,'(v1545, regla del dueño) feriado sin tocar = día normal, NO se descuenta; solo «No vino» descuenta ('+r.nada.falta+' / '+r.fd.falta+')');
  ok(r.fl.plus===0 && r.fl.falta<r.fd.falta,'no vino con permiso: se devuelven las 8 h (no se descuenta)');
  ok(Math.abs(r.h4.plus-4*H)<2 && r.h4.falta>r.h8.falta && Math.abs(r.h8.plus-7*H)<2,'trabajó 4 h: cobra 4 h de feriado y del salario se descuentan las horas que faltó (8 h con 1 h de almuerzo = 7 h)');
  ok(Math.abs(r.h4p.plus-4*H)<2 && r.h4p.falta<r.h4.falta,'trabajó 4 h con permiso: cobra 4 h y no se descuentan las otras 4');

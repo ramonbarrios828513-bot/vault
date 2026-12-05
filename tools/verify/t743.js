@@ -6,7 +6,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const f=()=>p.evaluate(()=>{ const a=document.activeElement; return (a.tagName==='SELECT'?'sel':a.dataset.k)+'@'+(a.closest('.pl-r')||{dataset:{}}).dataset.d; });
  const dom=await p.evaluate(()=>{ const r=[...document.querySelectorAll('#planilla .pl-tb > .pl-r.pl-lk[data-esp="dom"]')].find(x=>+x.dataset.d>1); return r&&r.dataset.d; }); ok(!!dom,'hay domingo libre ('+dom+')');
  const sat=String(+dom-1), mon=String(+dom+1);
- await p.focus('#planilla .pl-r[data-d="'+sat+'"] input[data-k="s"]'); await p.keyboard.type('1700'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+ /* v1546: la fila necesita entrada y salida (fila incompleta no deja pasar) */ await p.evaluate(sat=>{ const P=window.__pla.st(); const E=P.emps.find(e=>e.id===P.cur.emp); E.days['2026-11'][sat]={e:'08:00'}; window.__pla.open(); },sat); await p.waitForTimeout(1200); await p.focus('#planilla .pl-r[data-d="'+sat+'"] input[data-k="s"]'); await p.keyboard.type('1700'); await p.waitForTimeout(300); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
  ok(await f()==='sel@'+dom,'Enter en la salida del sábado → desplegable del domingo ('+await f()+')');
  await p.keyboard.press('Enter'); await p.waitForTimeout(500);
  ok(await f()==='e@'+mon,'Enter → entrada del lunes ('+await f()+')');
