@@ -16,6 +16,16 @@
 6. **Nunca se borra solo** un dato guardado. Para borrar, decide el dueño.
 7. **Privacidad:** en este repositorio no van nombres de la familia, RUC, cédulas, cuentas, claves ni fotos de tickets.
 
+## 1b. Reglas vigentes de la planilla (decididas por el dueño · NO volver a preguntar)
+
+- **Hora extra diurna: sin recargo.** Se paga la hora normal. Es una consideración del dueño, no una obligación. (Confirmado varias veces; el 5-dic-2026: «deja así como está programado».)
+- **Turnos (nombres y horarios del dueño):** mañana-tarde 06:30–15:30 · tarde-noche 15:00–23:00 · noche-madrugada 23:00–06:30.
+- **Tarde-noche:** cobra **solo la diferencia nocturna** (las 3 h nocturnas ya están en su sueldo base).
+- **Noche-madrugada:** horas **más 30 %**.
+- **Mañana-tarde:** no tiene nocturnas ni diferencia en su turno. Si se queda en horario nocturno, cobra horas extra diurnas y nocturnas completas (no diferencia).
+- **Híbrido y extendido: no existen más** (v1383).
+- **Las configuraciones de la planilla quedan como están programadas.** Ante una duda, primero se busca acá y en las notas `/* vNNNN */`; recién si no está, se pregunta.
+
 ## 2. Indispensables (no se pueden romper)
 
 Antes de publicar se prueban siempre:
