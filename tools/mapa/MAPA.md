@@ -22,7 +22,7 @@
 - **Turnos (nombres y horarios del dueño):** mañana-tarde 06:30–15:30 · tarde-noche 15:00–23:00 · noche-madrugada 23:00–06:30.
 - **Tarde-noche:** cobra **solo la diferencia nocturna** (las 3 h nocturnas ya están en su sueldo base).
 - **Noche-madrugada:** horas **más 30 %**.
-- **Mañana-tarde:** no tiene nocturnas ni diferencia en su turno. Si se queda en horario nocturno, cobra horas extra diurnas y nocturnas completas (no diferencia).
+- **Mañana-tarde:** no tiene nocturnas ni diferencia en su turno. Si se queda en horario nocturno, cobra horas extra diurnas y, **desde las 20:00, horas nocturnas** (no diferencia nocturna). Así calcula hoy la planilla (probado 5-dic: 06:30–23:00 → 3:30 h diurnas + 3 h nocturnas con 30 %).
 - **Híbrido y extendido: no existen más** (v1383).
 - **Las configuraciones de la planilla quedan como están programadas.** Ante una duda, primero se busca acá y en las notas `/* vNNNN */`; recién si no está, se pregunta.
 
