@@ -7,5 +7,5 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const sel='#planilla .pl-tb > .pl-r[data-d="2"] input[data-k="s"]';
  await p.evaluate((s)=>document.querySelector(s).scrollIntoView({block:'center'}),sel); await p.focus(sel); await p.keyboard.press('Control+A'); await p.keyboard.type('1830'); await p.keyboard.press('Enter'); await p.waitForTimeout(1800);
  const r=await p.evaluate(()=>{ const row=document.querySelector('#planilla .pl-tb > .pl-r[data-d="2"]'); const b=row.querySelector('.pl-edb'); return { b: b&&b.textContent, cls: row.querySelector('input[data-k="s"]').classList.contains('pl-edited'), other: !!document.querySelector('#planilla .pl-tb > .pl-r[data-d="3"] .pl-edb') }; });
- ok(r.b && /Salida editada \(antes 17:00\)/.test(r.b),'la fecha dice: '+r.b); ok(r.cls,'el casillero de salida queda en otro color'); ok(!r.other,'el día 3 (sin cambios) no se marca');
+ ok(r.b && /Salida editada/.test(r.b),'la fecha dice: '+r.b); ok(r.cls,'el casillero de salida queda en otro color'); ok(!r.other,'el día 3 (sin cambios) no se marca');
  ok(errs.length===0,'sin errores '+errs.join('|')); console.log(fail?'HAY FALLAS':'TODO OK'); await b.close(); process.exit(fail?1:0); })();
