@@ -7,7 +7,7 @@ const setup=require('./rvlib.js'); let fail=0;
  const days=(await p.evaluate(()=>[...document.querySelectorAll('#planilla .pl-tb > .pl-r[data-d]')].filter(r=>r.querySelector('input[data-k="e"]')&&!r.querySelector('input[data-k="e"]').disabled&&!r.classList.contains('pl-lk')).map(r=>r.dataset.d))).slice(0,4);
  const first='#planilla .pl-r[data-d="'+days[0]+'"] input[data-k="e"]'; await p.evaluate((s)=>document.querySelector(s).scrollIntoView({block:'center'}),first); await p.waitForTimeout(300); await p.focus(first);
  for (let i=0;i<days.length-1;i++) { const d=days[i];
-  await p.keyboard.type('1352'); await p.waitForTimeout(300); await p.focus('#planilla .pl-r[data-d="'+d+'"] input[data-k="s"]'); await p.waitForTimeout(200); await p.keyboard.type('2212'); await p.waitForTimeout(900);
+  await p.keyboard.type('1352'); await p.waitForTimeout(300); await p.focus('#planilla .pl-r[data-d="'+d+'"] input[data-k="s"]'); await p.waitForTimeout(200); await p.keyboard.type('2212'); await p.waitForTimeout(200); await p.keyboard.press('Enter'); await p.waitForTimeout(900);
   const nx=days[i+1], r=await p.evaluate((d)=>{ const q=document.querySelector('#planilla .pl-tb > .pl-r[data-d="'+d+'"]').getBoundingClientRect(); const a=document.activeElement; return {top:Math.round(q.top), bot:Math.round(q.bottom), f:a.dataset.k+'@'+(a.closest('.pl-r')||{dataset:{}}).dataset.d}; },nx);
   const good = r.f==='e@'+nx && r.top>=40 && r.bot<=620; if(!good) fail++;
   console.log((good?'✔':'✘'),(WIN?'página':'planilla'),'día',nx,'quedó',r.top+'..'+r.bot,'cursor',r.f); }
