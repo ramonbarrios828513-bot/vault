@@ -1,3 +1,4 @@
+// v1206 (pendiente de autorización): primero la versión y después el espejo, cargar sin internet y juntar cambios, verificador antes de publicar (anotado en v1545 desde el historial)
 const setup=require('./rvlib.js');
 let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});

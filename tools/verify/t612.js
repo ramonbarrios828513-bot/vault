@@ -1,3 +1,4 @@
+// cuadro flotante de negociación del trato especial; t608/t414 cierran el cuadro (anotado en v1545 desde el historial)
 const setup=require("./rvlib.js");
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:768}});
  await p.evaluate(()=>{ window.__vt.open(); }); await p.waitForTimeout(300);

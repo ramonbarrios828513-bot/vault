@@ -1,3 +1,4 @@
+// regla de bonificación (1 solo no cuenta, 1+07, «N cj» fijas); t412/t416/t596 con «cj» (anotado en v1545 desde el historial)
 const setup=require("./rvlib.js");
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:768}});
  await p.evaluate(()=>{ window.__vt.open(); }); await p.waitForTimeout(300);

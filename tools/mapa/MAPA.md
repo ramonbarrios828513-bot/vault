@@ -1,0 +1,54 @@
+# 🗺️ Mapa del Baúl — la varilla principal
+
+> «Todas las calles conducen a Roma.» Todo lo que forma parte del Baúl cuelga de este mapa.
+> Lo que no está en el mapa **no es parte del sistema**: está aislado o hay que colgarlo.
+> Este archivo lo revisa solo `tools/mapa/revisar.js` antes de cada publicación.
+
+## 1. Criterios principales (los decidió el dueño)
+
+1. **Todo debe ser aprobado por el dueño.** Nada fijo, todo editable. No se aplican reglas que él no pidió.
+2. **Excel = solo de ejemplo y de una vez.** Del Excel se sacaron una sola vez los **datos fijos** (código, nombre, cédula, sucursal, cargo, ingreso). El Baúl **ya no se alimenta de Excel** y **ningún dato de Excel tiene poder de regla**.
+3. **Datos fijos vs datos del mes.**
+   - Fijos: los que necesita un funcionario (o un proveedor) para operar: código, nombre, cédula, sucursal, cargo, ingreso, código de vendedor, cuenta.
+   - Del mes: sueldo del mes, horas, adelantos, conceptos, montos de cheques y gastos → **se cargan a mano** en el Baúl.
+4. **Las reglas las decide el Baúl**, con lo aprobado por el dueño (cómo se calcula, qué se descuenta, cómo se paga la hora).
+5. **Un solo lugar por cosa** («no duplicar herramientas ni módulos»).
+6. **Nunca se borra solo** un dato guardado. Para borrar, decide el dueño.
+7. **Privacidad:** en este repositorio no van nombres de la familia, RUC, cédulas, cuentas, claves ni fotos de tickets.
+
+## 2. Indispensables (no se pueden romper)
+
+Antes de publicar se prueban siempre:
+- Carga de **cierres de caja**, **cheques**, **gastos**, **programar pagos** y **extracto**.
+- **Planilla de sueldos**: cargar horas, guardar firme, procesados, lista de todos.
+- **Central** (`functions/api/db.js`): que los aparatos guarden y traigan datos sin pisar días.
+
+## 3. Módulos integrados
+
+La lista viva está en `mapa.json` → `modulos`. El revisor compara esa lista con los módulos que existen en la app:
+si aparece uno nuevo que no está en el mapa, avisa.
+
+## 4. Herramientas en uso
+
+| Herramienta | Para qué |
+|---|---|
+| `tools/verify/pc.js` | revisa que el código de la app no tenga errores de escritura |
+| `tools/build.py` | arma `index.html` (anonimiza datos) |
+| `tools/verify/t*.js` + `rvlib*.js` | pruebas automáticas: cada una vigila una regla vigente |
+| `tools/mapa/revisar.js` | este control: que todo cuelgue del mapa |
+| GitHub → Cloudflare Pages | publicación |
+| `functions/api/db.js` | la central (MIN_APP = versión mínima que puede guardar) |
+
+## 5. Aislado (ya no es parte del sistema)
+
+La lista con fecha y versión está en `mapa.json` → `aislado`. Lo aislado no se vuelve a conectar sin decisión del dueño,
+y ninguna prueba vigente puede depender de algo aislado.
+
+## 6. Bitácora de decisiones
+
+Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la app, y las decisiones grandes se anotan acá:
+
+- **v1340** — Cheques y gastos: «cortar de raíz el Excel». Los informes leen solo lo cargado en los módulos.
+- **v1383** — Híbrido y extendido eliminados en todos los meses.
+- **v1509** — Modo auditoría desconectado.
+- **v1545** — Planilla: «sacá nomás el Excel». Fuera el botón Importar Excel de RRHH y la auditoría con Excel. Las pruebas cargan datos en formato propio del Baúl.

@@ -1,0 +1,16 @@
+{
+  "nota": "Varilla principal del Baúl. Lo que no está acá no es parte del sistema. Lo revisa tools/mapa/revisar.js.",
+  "modulos": ["ap","baul","bkf","borr","cbl","cfgHub","chz","city","cp","cq","cz","deposito","drh","drl","esc","ex","fa","fc","fcEmp","gc","gisele","greet","hsa","inf","ld","lg","mdf","nis","plCalc","pla","pnl","proc","puerta","pz","qc","rd","rep","rev","rg","saber","skl","tpro","vt","xl","yt"],
+  "aislado": [
+    {"que": "Excel CHEQUES Y GASTOS como fuente de cheques e informes", "desde": "v1340", "marcas": []},
+    {"que": "Turno híbrido y extendido", "desde": "v1383", "marcas": []},
+    {"que": "Modo auditoría de la planilla", "desde": "v1509", "marcas": [], "nota": "el código quedó dormido; v1509 lo desconecta al abrir"},
+    {"que": "Importar Excel de RRHH en la planilla", "desde": "v1545", "marcas": ["data-plxl=\"1\"", "data-plxlf=\"1\""]},
+    {"que": "Auditar pagos anteriores con Excel", "desde": "v1545", "marcas": ["data-plaud=\"1\""]}
+  ],
+  "pruebasRetiradas": {
+    "t462": "probaba el modo auditoría (aislado v1509)",
+    "t581": "Enter en la salida cambió en v1515/v1533; lo cubren t730/t737/t741/t742"
+  },
+  "pruebasSinExcel": "Las pruebas no leen Excel: cargan /tmp/claude-0/rh/pla.json (formato propio del Baúl, fuera del repositorio)."
+}
