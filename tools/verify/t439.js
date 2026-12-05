@@ -8,9 +8,9 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  ok(await p.evaluate((id)=>window.__pla.st().cur.emp===id,id),'con un filtro que no lo incluye, sigue el mismo funcionario elegido');
  const r=await p.evaluate(()=>{ const M=window.__memcMerge; const L={__mt:{pla:1}, pla:{emps:[{id:'a',n:'A'}], cur:{emp:'a'}}}, R={__mt:{pla:9}, pla:{emps:[{id:'a',n:'A'},{id:'b',n:'B'}], cur:{emp:'b'}}}; return M(L,R).pla.cur.emp; });
  ok(r==='a','al sincronizar con otro equipo NO cambia el funcionario que estás mirando');
- await p.evaluate(()=>document.querySelector('#planilla .pl-modebar [data-plaudm="on"]').click()); await p.waitForTimeout(900);
- await p.evaluate(()=>document.querySelectorAll('.ico-ov,.k-party').forEach(x=>x.remove()));
- const t=await p.evaluate(()=>document.getElementById('planilla').innerText);
- ok(/AUDITOR/.test(t) && !/sin cargar y sin motivo/.test(t),'en modo auditoría no aparecen «Día X sin cargar y sin motivo»');
+
+
+
+ /* v1509: el modo auditoría se desconectó; la parte «en auditoría no salen avisos» ya no aplica */
  ok(!errs.length,'sin errores: '+errs.slice(0,3).join(' | '));
  await b.close(); process.exit(fail?1:0); })();

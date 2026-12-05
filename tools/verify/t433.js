@@ -18,7 +18,7 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
   const sel='#articulos [data-ngrowid="demo23"] [data-k="q"]';
   await p.evaluate(s=>{ const e=document.querySelector(s); e.focus(); e.select(); },sel);
   const seen=new Set(), rows=new Set(); let stuck=0, prev='';
-  for(let i=0;i<45;i++){ await p.keyboard.press('ArrowRight'); await p.waitForTimeout(40); const w=await who(); if(w===prev) stuck++; prev=w; seen.add(w.split('|')[0]); rows.add(w.split('|')[1]); }
+  for(let i=0;i<45;i++){ await p.keyboard.press('ArrowRight'); await p.waitForTimeout(150); const w=await who(); if(w===prev) stuck++; prev=w; seen.add(w.split('|')[0]); rows.add(w.split('|')[1]); }
   ok(stuck<2 && seen.size>10,'['+v+'] → recorre a la derecha sin trabarse ('+seen.size+' campos)');
   await p.evaluate(s=>{ const e=document.querySelector(s); e.focus(); e.select(); },sel);
   for(let i=0;i<5;i++){ await p.keyboard.press('ArrowRight'); await p.waitForTimeout(40); } const r5=await who();

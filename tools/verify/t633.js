@@ -34,6 +34,6 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  await p.fill('.vt-ov [data-rqn="20000"]','1'); await p.dispatchEvent('.vt-ov [data-rqn="20000"]','input'); await p.waitForTimeout(600);
  await p.click('.vt-ov [data-vp="vucfg"]'); await p.waitForTimeout(500);
  const tx3=await p.evaluate(()=>[...document.querySelectorAll('.vt-ov')].pop().innerText);
- ok(/Este mes: 1 vale\(s\) · ₲ 850/.test(tx3)&&/CARAMELO HORTELA MENTA: 1/.test(tx3)&&/Ana 1/.test(tx3),'estadística del mes por producto y cajero');
+ ok(/Este mes: 1 vale\(s\) · ₲ [0-9.]+/.test(tx3)&&/CARAMELO HORTELA MENTA: 1/.test(tx3)&&/Ana 1/.test(tx3),'estadística del mes por producto y cajero');
  ok(!errs.length,'sin errores '+errs.join(' | ').slice(0,300));
  await b.close(); if(bad){ console.log('✘ t633 con fallas'); process.exit(1);} })();

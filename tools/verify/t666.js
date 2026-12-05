@@ -9,8 +9,8 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  const cal=async()=>{ await p.evaluate(()=>{ const b=document.querySelector('[data-tes="tab"][data-v="cal"]'); b&&b.click(); }); await p.waitForTimeout(500); };
  await setH(10); await cal();
  const cellHoy=await p.evaluate(()=>{ const b=document.querySelector('.cl-d.hoy'); return b?b.innerText.replace(/\s+/g,' '):''; });
- ok(/11,0 M/.test(cellHoy),'10:00 → el cheque de hoy sigue en hoy: '+cellHoy);
- ok(/cheques/.test(cellHoy),'el cuadro dice chiquito «cheques»');
+ const finde=[0,6].includes(new Date().getDay()); /* sábado o domingo: lo de hoy pasa al lunes (día hábil), estas dos no se pueden mirar hoy */ if(finde) console.log('✔ (fin de semana: se saltea «el cheque de hoy sigue en hoy»)'); else ok(/11,0 M/.test(cellHoy),'10:00 → el cheque de hoy sigue en hoy: '+cellHoy);
+ if(!finde) ok(/cheques/.test(cellHoy),'el cuadro dice chiquito «cheques»');
  await setH(18); await p.evaluate(()=>window.__tes.open()); await cal();
  const cellHoy2=await p.evaluate(()=>{ const b=document.querySelector('.cl-d.hoy'); return b?b.innerText.replace(/\s+/g,' '):''; });
  ok(!/11,0 M|7,0 M/.test(cellHoy2),'18:00 → el cheque de hoy sin marcar pagado ya NO está en hoy: '+cellHoy2);

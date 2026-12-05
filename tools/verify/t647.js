@@ -23,7 +23,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  await p.fill('.ico-ov:last-of-type [data-mf="obs"]','vencido 10/2026'); await p.click('.ico-ov:last-of-type [data-mf="ok"]'); await p.waitForTimeout(500);
  ok(await p.evaluate(id=>window.__vt.stk(id),id)===64,'⌛ merma 5 → stock 64');
  // entrada compra 1 caja (20)
- await p.click('.smv [data-mvn="in"]'); await p.waitForTimeout(300); await p.selectOption('.ico-ov:last-of-type [data-mf="k"]','compra'); await p.fill('.ico-ov:last-of-type [data-mf="q"]','1');
+ await p.click('.smv [data-mvn="in"]'); await p.waitForTimeout(300); await p.selectOption('.ico-ov:last-of-type [data-mf="k"]','compra'); await p.fill('.ico-ov:last-of-type [data-mf="q"]','1'); /* v15xx: la compra pide fecha de vencimiento */ await p.evaluate(()=>{ const v=document.querySelector('.ico-ov:last-of-type [data-mf="ven"]'); if(v){ v.value=v.type==='month'?'2028-06':'2028-06-30'; v.dispatchEvent(new Event('input',{bubbles:true})); v.dispatchEvent(new Event('change',{bubbles:true})); } });
  const eq=await p.evaluate(()=>document.querySelector('.ico-ov:last-of-type [data-mf="eq"]').textContent); await p.click('.ico-ov:last-of-type [data-mf="ok"]'); await p.waitForTimeout(500);
  const s2=await p.evaluate(id=>window.__vt.stk(id),id); ok(s2===65||s2===84,'🛒 compra de 1 (primera presentación) → stock '+s2+' · '+eq);
  // posible entrada

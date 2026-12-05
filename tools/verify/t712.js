@@ -19,6 +19,6 @@ let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) f
  await p.evaluate(()=>{ window.__plKeepOff=false; const P=window.__pla.st(); P.cur.mon='2026-12'; }); await p.evaluate(()=>window.__pla.open()); await p.waitForTimeout(2500);
  ok(await cur()===mine,'después de actualizar sigue en el mismo funcionario y en noviembre');
  // cambio a mano a otro funcionario: eso sí se respeta
- await p.click('#plEmp'); await p.keyboard.press('Escape'); await p.selectOption('#plEmp',ids[4]); await p.waitForTimeout(1500); ok((await cur()).startsWith(ids[4]+'|'),'cuando lo cambio yo, cambia');
+ await p.keyboard.press('Shift'); await p.selectOption('#plEmp',ids[4]); await p.waitForTimeout(1500); ok((await cur()).startsWith(ids[4]+'|'),'cuando lo cambio yo, cambia');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  console.log(fail?'fallas '+fail:'OK t712'); await b.close(); process.exit(fail?1:0); })();
