@@ -8,7 +8,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(/Nepotismo/.test(r.txt)&&/de tres a cinco años/.test(r.txt)&&/Rubén Rubín/.test(r.txt),'el contenido está (nepotismo, corrección de la pena, caso de estudio)');
  ok(!/Ramón Barrios/.test(r.txt),'sin nombres de la familia en el texto');
  await p.evaluate(()=>{ document.querySelector('#atS-politica details.pol-cap').open=true; }); await p.waitForTimeout(300);
- ok(await p.evaluate(()=>!!document.querySelector('#atS-politica details.pol-cap [data-read]')&&!!document.querySelector('#atS-politica details.pol-cap [data-study]')),'cada capítulo tiene 🔊 Escuchar y 📖 Estudiar en el Lector');
+ ok(await p.evaluate(()=>!!document.querySelector('#atS-politica details.pol-cap [data-mesa]')&&!!document.querySelector('#atS-politica details.pol-cap [data-study]')),'cada capítulo tiene 🎓 Mesa de estudio y 📖 Abrir en el Lector');
  await p.click('#atS-politica [data-polsem="1"]'); await p.waitForTimeout(400);
  const av=await p.evaluate(()=>({ls:localStorage.getItem('at-pol-av'), h:document.querySelector('#atS-politica .pol-av > b').textContent}));
  ok(/"1"/.test(av.ls)&&/1 de 12/.test(av.h),'marcar la semana 1 queda guardado: '+av.h);
