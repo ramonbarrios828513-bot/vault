@@ -66,6 +66,10 @@ si aparece uno nuevo que no está en el mapa, avisa.
 La lista con fecha y versión está en `mapa.json` → `aislado`. Lo aislado no se vuelve a conectar sin decisión del dueño,
 y ninguna prueba vigente puede depender de algo aislado.
 
+## 5b. Ciudad · Ateneo
+
+- **🗳️ Política (v1553):** sala del Ateneo con el «Manual del político paso a paso» y el libro «Cómo estudiar política paso a paso» (12 semanas). Cada capítulo: 🔊 Escuchar y 📖 Estudiar en el Lector. «Mi avance» por semana queda en el aparato. Sin nombres de la familia en el texto. (Prueba t757.)
+
 ## 6. Bitácora de decisiones
 
 Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la app, y las decisiones grandes se anotan acá:
