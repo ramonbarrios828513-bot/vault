@@ -79,3 +79,5 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - **v1383** — Híbrido y extendido eliminados en todos los meses.
 - **v1509** — Modo auditoría desconectado.
 - **v1545** — Planilla: «sacá nomás el Excel». Fuera el botón Importar Excel de RRHH y la auditoría con Excel. Las pruebas cargan datos en formato propio del Baúl.
+
+- **v1556 · Colores vivos de la planilla (tema oscuro):** día común azul, alterno celeste, sábado dorado, domingo rosa fuerte, «ESTÁS ACÁ» azul brillante con franja naranja; barra del funcionario y «Estás cargando» en rojo vivo. Sin sombras que empañan la letra. Los temas claro y celeste no se tocan. (Pendiente conocido: t587 «4 fechas por pantalla» ya fallaba antes.)
