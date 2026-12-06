@@ -43,5 +43,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(await p.evaluate(()=>document.getElementById('atMesa').hidden),'✕ cierra la Mesa');
  await p.evaluate(()=>document.querySelector('#atS-politica [data-mesa="all-m"]').click()); await p.waitForTimeout(400);
  ok(await p.evaluate(()=>document.querySelectorAll('#atMeGuion .me-l').length>40),'🎧 «Escuchar todo el libro» carga el Manual completo');
+ await p.mouse.click(8,400); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>document.getElementById('atMesa').hidden),'v1555 · tocar afuera de la Mesa la cierra (antes quedaba como «pantalla tapada»)');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t758 FALLA'); process.exit(1); } })();
