@@ -1,0 +1,20 @@
+// v1580 · 🗓️ Todos los meses en calendario: un bloque por mes, filtros y resumen del día al final de cada mes
+const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1300,height:900}});
+ await p.evaluate(()=>{ const T=window.__tes.st(); const ds=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); const f=d=>{const x=new Date(); x.setDate(x.getDate()+d); return ds(x);};
+  T.chq=[{id:'a1',st:'pend',tipo:'cheque',cta:'Basa-G',num:'11',prov:'Prov Uno',monto:2000000,fdeb:f(2)},{id:'a2',st:'pend',tipo:'cheque',cta:'Basa-G',num:'13',prov:'Prov Dos',monto:3000000,fdeb:f(70)}]; T.ag=[]; T.cos=[]; window.__tes.open(); });
+ await p.waitForTimeout(600); await p.evaluate(()=>{ document.querySelector('[data-tes="tab"][data-v="cal"]').click(); }); await p.waitForTimeout(500);
+ ok(await p.evaluate(()=>!!document.querySelector('[data-calm="cals"]')),'botón 🗓️ Todos los meses en calendario');
+ ok(await p.evaluate(()=>!!document.querySelector('[data-calm="mes"]')),'sigue el 📚 Todos los meses (tabla)');
+ await p.evaluate(()=>document.querySelector('[data-calm="cals"]').click()); await p.waitForTimeout(700);
+ const n=await p.evaluate(()=>document.querySelectorAll('.cls-mes').length); ok(n>=3,'hay un bloque por mes ('+n+')');
+ ok(await p.evaluate(()=>[...document.querySelectorAll('.cls-mes')].every(x=>x.querySelector('.cl-g')&&x.querySelector('.cls-det'))),'cada mes tiene calendario y resumen al final');
+ ok(await p.evaluate(()=>[...document.querySelectorAll('.cls-mes')].every(x=>x.querySelectorAll('[data-pcf]').length>=4&&x.querySelector('[data-calm="cals"].on'))),'cada mes tiene sus filtros');
+ const t=await p.evaluate(()=>document.querySelector('#tesoreria').innerText); ok(/Prov Uno/.test(t)&&/Prov Dos/.test(t),'detalle del próximo día con pagos en cada mes');
+ await p.evaluate(()=>document.querySelector('[data-pcf="chq"]').click()); await p.waitForTimeout(500); ok(await p.evaluate(()=>document.querySelectorAll('.cls-mes').length>=3&&document.querySelector('[data-calm="cals"].on')),'el filtro mantiene todos los meses');
+ const y=await p.evaluate(()=>{ const bs=document.querySelectorAll('.cls-mes')[1].querySelectorAll('[data-tes="day"]:not(.out)'); const x=bs[10]; window.__v=x.dataset.v; const r=x.getBoundingClientRect().top; x.click(); return r; }); await p.waitForTimeout(600);
+ const y2=await p.evaluate(()=>document.querySelector('[data-tes="day"][data-v="'+window.__v+'"]').getBoundingClientRect().top); ok(Math.abs(y2-y)<3,'al tocar un día la pantalla no salta ('+Math.round(y)+'→'+Math.round(y2)+')');
+ const y3=await p.evaluate(()=>{ const x=document.querySelectorAll('.cls-mes')[2].querySelector('[data-pcf="all"]'); x.scrollIntoView({block:'center'}); return x.getBoundingClientRect().top; }); await p.waitForTimeout(200); const y3b=await p.evaluate(()=>{ const B=document.querySelectorAll('.cls-mes')[2], x=B.querySelector('[data-pcf="all"]'); const r=B.querySelector('.cl-g').getBoundingClientRect().top; x.click(); return r; }); await p.waitForTimeout(600);
+ const y4=await p.evaluate(()=>{ const B=document.querySelectorAll('.cls-mes')[2], x=B.querySelector('[data-pcf="all"]'); return [B.querySelector('.cl-g').getBoundingClientRect().top, x.classList.contains('on')]; }); ok(Math.abs(y4[0]-y3b)<3&&y4[1],'filtro en el 3er mes: se aplica y la pantalla no salta ('+Math.round(y3b)+'→'+Math.round(y4[0])+')');
+ await p.screenshot({path:'/tmp/claude-0/-home-claude/35b1ce44-d35c-5596-924f-bd3f45a2f74d/scratchpad/cals.png'});
+ ok(!errs.length,'sin errores '+errs.join(' | ')); console.log(bad?'✘ con fallas':'✅ todo bien'); await b.close(); process.exit(bad?1:0); })();
