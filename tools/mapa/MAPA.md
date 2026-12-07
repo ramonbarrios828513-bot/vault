@@ -19,7 +19,8 @@
 ## 1b. Reglas vigentes de la planilla (decididas por el dueño · NO volver a preguntar)
 
 - **Hora extra diurna: sin recargo.** Se paga la hora normal. Es una consideración del dueño, no una obligación. (Confirmado varias veces; el 5-dic-2026: «deja así como está programado».)
-- **Turnos (nombres y horarios del dueño):** mañana-tarde 06:30–15:30 · tarde-noche 15:00–23:00 · noche-madrugada 23:00–06:30.
+- **Turnos (nombres y horarios del dueño):** mañana-tarde 06:30–15:30 · tarde-noche 15:00–23:00 (configurable: ej. Celia 16:00–00:00) · noche-madrugada 23:00–06:30.
+- **Tarde-noche = 8 h sin corte, configurable (v1570, corrige v1565):** las horas programadas mandan. Si su horario tiene más de 8 h, el sueldo base cubre las ÚLTIMAS 8 h (13–23 → base 15–23; 13–00 → base 16–00; 16–00 → base 16–00) y lo de antes es hora extra diurna (valor base, sin recargo); lo trabajado después de su salida, extra nocturna +30 %. (Prueba t762.)
 - **Tarde-noche:** cobra **solo la diferencia nocturna** (las 3 h nocturnas ya están en su sueldo base).
 - **Noche-madrugada:** horas **más 30 %**.
 - **Mañana-tarde:** no tiene nocturnas ni diferencia en su turno. Si se queda en horario nocturno, cobra horas extra diurnas y, **desde las 20:00, horas nocturnas** (no diferencia nocturna). Así calcula hoy la planilla (probado 5-dic: 06:30–23:00 → 3:30 h diurnas + 3 h nocturnas con 30 %).

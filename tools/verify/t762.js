@@ -26,5 +26,9 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(x=>/F012/.test(x.cod||'')); E.opt.acEnt='13:00'; window.__pla.open(); }); await p.waitForTimeout(2500);
  const hint=await p.evaluate(()=>((document.querySelector('#planilla .pl-acent small')||{}).textContent)||'');
  ok(/tarde-noche 15:00 a 23:00/.test(hint)&&/de 13:00 a 15:00 = HORA EXTRA/.test(hint),'el cartel dice: '+hint);
+ // v1570 · tarde-noche configurable: la base son las ÚLTIMAS 8 h de su horario (16–00 → base 16–00 sin extra; 13–00 → base 16–00 y 13 a 16 = 3 h extra diurnas por día)
+ const c=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps.find(x=>/F013/.test(x.cod||'')))); const run=(e,s2)=>{ for (let i=1;i<=6;i++) E.sch[i]={e:e,s:s2,off:false}; E.solo=1; delete E.opt.acEnt; E.days={'2026-11':{}}; const R=window.__pla.calc(E,'2026-11',P.cfg); return {neto:Math.round(R.neto),exD:R.exD,exN:R.turnoEst&&R.turnoEst.exN,falta:R.falta}; }; return {c16:run('16:00','00:00'), c13:run('13:00','00:00')}; });
+ ok(c.c16.exD===0&&c.c16.falta===0,'16:00–00:00 (como Celia): son sus 8 h, sin extra ni descuento');
+ ok(c.c13.exD===25*180&&c.c13.neto>c.c16.neto,'13:00–00:00: base 16–00 y 13 a 16 = 3 h extra diurnas por día ('+c.c13.exD/60+' h en el mes)');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
