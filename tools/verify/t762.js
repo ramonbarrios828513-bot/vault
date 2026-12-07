@@ -48,5 +48,8 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(/Horas extra ANTES de su turno \(de 13:00 a 15:00\)/.test(det)&&/Horas extra DESPUÉS de su turno \(de 23:00 a 00:00\)/.test(det)&&/8 h sin corte/.test(det)&&!/\+50%/.test(det),'el detalle dice antes/después de su turno con horas y valor, y su turno de 8 h');
  // v1573 · el cuadro del funcionario no se deforma (el renglón «⏰ Entra a las» ocupa todo el ancho)
  ok(await p.evaluate(()=>{ const w=document.querySelector('#planilla .who-bar'); return w&&w.getBoundingClientRect().height<600; }),'el cuadro del funcionario mantiene su tamaño normal');
+ // v1575 · Celia ENCENDIDA con «Entra a las 16:00» (la misma hora de su turno): sigue la carga automática, sin descontar el mes
+ const ce=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps.find(x=>/F013/.test(x.cod||'')))); E.solo=1; E.opt.acEnt='16:00'; E.opt.acSal='00:00'; E.days={'2026-11':{}}; const R=window.__pla.calc(E,'2026-11',P.cfg); return {falta:R.falta, neto:Math.round(R.neto), noc:R.nocTN}; });
+ ok(ce.falta===0&&ce.noc===25*240,'Celia encendida con entrada 16:00 y salida 00:00: no descuenta nada y cobra sus 4 h de diferencia por día (neto '+ce.neto+')');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
