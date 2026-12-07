@@ -13,5 +13,9 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  // aunque quedaran horas viejas guardadas, el motivo elegido a mano manda
  const n2=await p.evaluate(()=>{ const P=window.__pla.st(); const E=Object.assign({},P.emps.find(x=>x.id===P.cur.emp)); E.days={'2026-11':{28:{e:'15:00',s:'23:00',mot:'falta'}}}; const a=window.__pla.calc(E,'2026-11',P.cfg).neto; E.days={'2026-11':{28:{mot:'falta'}}}; const b=window.__pla.calc(E,'2026-11',P.cfg).neto; return Math.round(a)===Math.round(b); });
  ok(n2,'con horas viejas guardadas y motivo «No vino», el cálculo es el mismo que sin horas');
+ // v1560 · aunque en «Cómo se le paga» esté «No descontar faltas», el «No vino … se descuenta» elegido a mano se descuenta igual (las horas sueltas siguen sin descontarse)
+ const q=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps[10])); E.solo=1; E.opt=Object.assign({},E.opt,{falta:false}); const c=D=>{ E.days={'2026-11':D}; return Math.round(window.__pla.calc(E,'2026-11',P.cfg).neto); }; return {base:c({}), sab:c({7:{mot:'falta'},14:{mot:'falta'},21:{mot:'falta'},28:{mot:'falta'}}), tarde:c({3:{e:'08:00',s:'15:30'}}), vac:c({7:{mot:'vac'}}) }; });
+ ok(q.sab<q.base,'con «No descontar faltas», los 4 sábados «No vino» se descuentan igual ('+q.base+' → '+q.sab+')');
+ ok(q.tarde===q.base&&q.vac===q.base,'y lo que él eligió no descontar (horas sueltas, vacaciones) sigue sin descontarse');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t760 FALLA'); process.exit(1); } })();
