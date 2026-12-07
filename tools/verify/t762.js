@@ -11,5 +11,10 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(r.manualNo.falta===960&&r.autoNo.neto===r.manualNo.neto,'«No vino» en tarde-noche se descuenta (2 días = 16 h), a mano y en automático');
  await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[0]; E.solo=1; P.cur.emp=E.id; P.cur.mon='2026-11'; window.__pla.open(); }); await p.waitForTimeout(2500);
  ok(await p.evaluate(()=>!!document.querySelector('#planilla .who-bar .pl-acent input[data-placent]')),'con ENCENDIDO aparece «⏰ Entra por acuerdo desde» al lado del funcionario');
+ // v1565 · regla: tarde-noche es SIEMPRE 15–23; si su horario programado es 13–23, lo de 13 a 15 es hora extra diurna (valor base) — automático y a mano dan lo mismo que programar 15–23 y cargar 13–23
+ const t=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps.find(x=>/F012/.test(x.cod||'')))); const all=()=>{ const D={}; for(let d=1;d<=30;d++){ if(new Date(2026,10,d).getDay()) D[d]={e:'13:00',s:'23:00'}; } return D; };
+  const run=(sch,solo,D)=>{ for (let i=1;i<=6;i++) E.sch[i]={e:sch,s:'23:00',off:false}; E.solo=solo; delete E.opt.acEnt; E.days={'2026-11':D}; const R=window.__pla.calc(E,'2026-11',P.cfg); return {neto:Math.round(R.neto),exD:R.exD}; };
+  return {ref:run('15:00',0,all()), auto13:run('13:00',1,{}), man13:run('13:00',0,all())}; });
+ ok(t.auto13.neto===t.ref.neto&&t.man13.neto===t.ref.neto&&t.ref.exD===3000,'horario 13–23 en tarde-noche: 13 a 15 = '+t.ref.exD/60+' h extra diurna, igual en automático y a mano (neto '+t.ref.neto+')');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
