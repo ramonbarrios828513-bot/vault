@@ -22,5 +22,9 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(/Horas de su turno 15:00–23:00 que no trabajó/.test(cc)&&/Horas extra fuera de su turno 15:00–23:00/.test(cc)&&/miércoles 4/.test(cc),'«Cómo se calcula» dice: horas de su turno 15–23 que no trabajó (con el día) y horas extra fuera de su turno');
  await p.evaluate(()=>{ const b=[...document.querySelectorAll('#planilla button')].find(x=>/FICHA Y CAMBIOS/i.test(x.textContent)); if(b) b.click(); }); await p.waitForTimeout(1500);
  ok(await p.evaluate(()=>/Acuerdo de entrada/.test((document.querySelector('.pl-acf')||{}).innerText||'')&&/Turno que tiene que cumplir/.test(document.querySelector('.pl-acf').innerText)),'la ficha muestra el turno que tiene que cumplir y el «⏰ Acuerdo de entrada»');
+ // v1568 · el cartel de arriba explica bien: «Su turno: tarde-noche 15:00 a 23:00 · de 13:00 a 15:00 = HORA EXTRA diurna»
+ await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(x=>/F012/.test(x.cod||'')); E.opt.acEnt='13:00'; window.__pla.open(); }); await p.waitForTimeout(2500);
+ const hint=await p.evaluate(()=>((document.querySelector('#planilla .pl-acent small')||{}).textContent)||'');
+ ok(/tarde-noche 15:00 a 23:00/.test(hint)&&/de 13:00 a 15:00 = HORA EXTRA/.test(hint),'el cartel dice: '+hint);
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
