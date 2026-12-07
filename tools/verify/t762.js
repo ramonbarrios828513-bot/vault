@@ -37,5 +37,16 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
   E.solo=1; E.opt.acEnt='13:00'; E.opt.acSal='00:00'; E.days={'2026-11':{}}; const R2=window.__pla.calc(E,'2026-11',P.cfg);
   return {m:Math.round(R1.neto), a:Math.round(R2.neto), exD:R2.exD, exN:R2.turnoEst&&R2.turnoEst.exN}; });
  ok(v.a===v.m&&v.exD===25*120&&v.exN===25*60,'entra 13 y sale 00 (turno 15–23): '+v.exD/60+' h extra diurnas + '+v.exN/60+' h extra nocturnas, igual que a mano (neto '+v.a+')');
+ // v1572 · Celia 16–00 cobra sus 4 h de diferencia nocturna por día; y quien sale después de su turno no cobra esa hora dos veces (solo extra nocturna +30 %, no además diferencia)
+ const n=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps.find(x=>/F013/.test(x.cod||'')))); E.solo=1; delete E.opt.acEnt; delete E.opt.acSal; E.days={'2026-11':{}}; const C1=window.__pla.calc(E,'2026-11',P.cfg); for (let i=1;i<=6;i++) E.sch[i]={e:'15:00',s:'23:00',off:false}; E.opt.acSal='00:00'; const C2=window.__pla.calc(E,'2026-11',P.cfg); return {celia:C1.nocTN, tn:C2.nocTN, exN:C2.turnoEst&&C2.turnoEst.exN}; });
+ ok(n.celia===25*240,'Celia 16–00: '+n.celia/60+' h de diferencia nocturna (4 h × 25 días)');
+ ok(n.tn===25*180&&n.exN===25*60,'turno 15–23 que sale a las 00: 3 h/día de diferencia + 1 h/día extra nocturna, sin pagar dos veces');
+ // v1573 · el resumen detallado dice: antes de su turno (13 a 15) tantas h × valor; después de su turno (23 a 00) tantas h × valor +30 %; y que cumplió su turno de 8 h
+ await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(x=>/F012/.test(x.cod||'')); for (let i=1;i<=6;i++) E.sch[i]={e:'15:00',s:'23:00',off:false}; E.solo=1; E.opt.acEnt='13:00'; E.opt.acSal='00:00'; P.cur.emp=E.id; P.cur.mon='2026-11'; E.days['2026-11']={}; window.__pla.open(); }); await p.waitForTimeout(3000);
+ await p.evaluate(()=>{ const b=[...document.querySelectorAll('#planilla .pl-msum button')].find(x=>/Visualizar/.test(x.textContent)); if(b) b.click(); }); await p.waitForTimeout(800);
+ const det=await p.evaluate(()=>document.querySelector('#planilla .pl-msum').innerText);
+ ok(/Horas extra ANTES de su turno \(de 13:00 a 15:00\)/.test(det)&&/Horas extra DESPUÉS de su turno \(de 23:00 a 00:00\)/.test(det)&&/8 h sin corte/.test(det)&&!/\+50%/.test(det),'el detalle dice antes/después de su turno con horas y valor, y su turno de 8 h');
+ // v1573 · el cuadro del funcionario no se deforma (el renglón «⏰ Entra a las» ocupa todo el ancho)
+ ok(await p.evaluate(()=>{ const w=document.querySelector('#planilla .who-bar'); return w&&w.getBoundingClientRect().height<600; }),'el cuadro del funcionario mantiene su tamaño normal');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
