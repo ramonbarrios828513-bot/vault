@@ -30,5 +30,12 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const c=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps.find(x=>/F013/.test(x.cod||'')))); const run=(e,s2)=>{ for (let i=1;i<=6;i++) E.sch[i]={e:e,s:s2,off:false}; E.solo=1; delete E.opt.acEnt; E.days={'2026-11':{}}; const R=window.__pla.calc(E,'2026-11',P.cfg); return {neto:Math.round(R.neto),exD:R.exD,exN:R.turnoEst&&R.turnoEst.exN,falta:R.falta}; }; return {c16:run('16:00','00:00'), c13:run('13:00','00:00')}; });
  ok(c.c16.exD===0&&c.c16.falta===0,'16:00–00:00 (como Celia): son sus 8 h, sin extra ni descuento');
  ok(c.c13.exD===25*180&&c.c13.neto>c.c16.neto,'13:00–00:00: base 16–00 y 13 a 16 = 3 h extra diurnas por día ('+c.c13.exD/60+' h en el mes)');
+ // v1571 · turno 15–23 + entra 13:00 y sale 00:00 → 2 h extra diurna antes y 1 h extra nocturna +30 % después, cada día, en automático (igual que cargarlo a mano)
+ const v=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps.find(x=>/F012/.test(x.cod||'')))); for (let i=1;i<=6;i++) E.sch[i]={e:'15:00',s:'23:00',off:false};
+  const all=()=>{ const D={}; for(let d=1;d<=30;d++){ if(new Date(2026,10,d).getDay()) D[d]={e:'13:00',s:'00:00'}; } return D; };
+  E.solo=0; delete E.opt.acEnt; delete E.opt.acSal; E.days={'2026-11':all()}; const R1=window.__pla.calc(E,'2026-11',P.cfg);
+  E.solo=1; E.opt.acEnt='13:00'; E.opt.acSal='00:00'; E.days={'2026-11':{}}; const R2=window.__pla.calc(E,'2026-11',P.cfg);
+  return {m:Math.round(R1.neto), a:Math.round(R2.neto), exD:R2.exD, exN:R2.turnoEst&&R2.turnoEst.exN}; });
+ ok(v.a===v.m&&v.exD===25*120&&v.exN===25*60,'entra 13 y sale 00 (turno 15–23): '+v.exD/60+' h extra diurnas + '+v.exN/60+' h extra nocturnas, igual que a mano (neto '+v.a+')');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
