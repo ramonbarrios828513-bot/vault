@@ -16,5 +16,11 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
   const run=(sch,solo,D)=>{ for (let i=1;i<=6;i++) E.sch[i]={e:sch,s:'23:00',off:false}; E.solo=solo; delete E.opt.acEnt; E.days={'2026-11':D}; const R=window.__pla.calc(E,'2026-11',P.cfg); return {neto:Math.round(R.neto),exD:R.exD}; };
   return {ref:run('15:00',0,all()), auto13:run('13:00',1,{}), man13:run('13:00',0,all())}; });
  ok(t.auto13.neto===t.ref.neto&&t.man13.neto===t.ref.neto&&t.ref.exD===3000,'horario 13–23 en tarde-noche: 13 a 15 = '+t.ref.exD/60+' h extra diurna, igual en automático y a mano (neto '+t.ref.neto+')');
+ // v1567 · en «Cómo se calcula» los renglones de tarde-noche dicen lo real, y en la ficha está «⏰ Acuerdo de entrada» con el turno que tiene que cumplir
+ await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps.find(x=>/F012/.test(x.cod||'')); for (let i=1;i<=6;i++) E.sch[i]={e:'13:00',s:'23:00',off:false}; E.solo=1; P.cur.emp=E.id; P.cur.mon='2026-11'; E.days['2026-11']={4:{mot:'falta'}}; window.__pla.open(); }); await p.waitForTimeout(3500);
+ const cc=await p.evaluate(()=>{ const x=document.querySelector('#planilla .pl-extbox'); return x?x.innerText:''; });
+ ok(/Horas de su turno 15:00–23:00 que no trabajó/.test(cc)&&/Horas extra fuera de su turno 15:00–23:00/.test(cc)&&/miércoles 4/.test(cc),'«Cómo se calcula» dice: horas de su turno 15–23 que no trabajó (con el día) y horas extra fuera de su turno');
+ await p.evaluate(()=>{ const b=[...document.querySelectorAll('#planilla button')].find(x=>/FICHA Y CAMBIOS/i.test(x.textContent)); if(b) b.click(); }); await p.waitForTimeout(1500);
+ ok(await p.evaluate(()=>/Acuerdo de entrada/.test((document.querySelector('.pl-acf')||{}).innerText||'')&&/Turno que tiene que cumplir/.test(document.querySelector('.pl-acf').innerText)),'la ficha muestra el turno que tiene que cumplir y el «⏰ Acuerdo de entrada»');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t762 FALLA'); process.exit(1); } })();
