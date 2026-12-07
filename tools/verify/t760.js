@@ -20,5 +20,12 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  // v1561 · en el resumen se ve QUÉ DÍAS se descuentan
  const lin=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps[10])); E.solo=1; E.days={'2026-11':{7:{mot:'falta'},14:{mot:'falta'},21:{mot:'falta'},28:{mot:'falta'}}}; const R=window.__pla.calc(E,'2026-11',P.cfg); return R.faltaTxt; });
  ok(/sábados 7, 14, 21 y 28 · 4 días/.test(lin),'el descuento dice qué días: '+lin);
+ // v1562 · cada fecha con «No vino» muestra cuánto se descuenta, y el detalle del resumen lista día por día con monto
+ await p.evaluate(()=>{ const P=window.__pla.st(); const E=P.emps[10]; E.solo=1; P.cur.emp=E.id; P.cur.mon='2026-11'; E.days['2026-11']={7:{mot:'falta'},14:{mot:'falta'}}; window.__pla.open(); }); await p.waitForTimeout(3000);
+ const bd=await p.evaluate(()=>[...document.querySelectorAll('#planilla .pl-motm')].map(x=>x.closest('.pl-r').dataset.d+'='+x.textContent).join(' | '));
+ ok(/7=💸 Se descuenta ₲ [\d.]+ \(08:00 h\)/.test(bd)&&/14=/.test(bd),'en la fecha se ve el monto que se descuenta: '+bd);
+ await p.evaluate(()=>{ const b=[...document.querySelectorAll('#planilla .pl-msum button')].find(x=>/Visualizar/.test(x.textContent)); if(b) b.click(); }); await p.waitForTimeout(800);
+ const sm=await p.evaluate(()=>document.querySelector('#planilla .pl-msum').innerText);
+ ok(/• sábado 7 · 08:00 h · ₲ [\d.]+/.test(sm)&&/• sábado 14/.test(sm),'en «Visualizar todo» se listan los días que no trabajó con su monto');
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t760 FALLA'); process.exit(1); } })();
