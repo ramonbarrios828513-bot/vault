@@ -17,5 +17,8 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const q=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps[10])); E.solo=1; E.opt=Object.assign({},E.opt,{falta:false}); const c=D=>{ E.days={'2026-11':D}; return Math.round(window.__pla.calc(E,'2026-11',P.cfg).neto); }; return {base:c({}), sab:c({7:{mot:'falta'},14:{mot:'falta'},21:{mot:'falta'},28:{mot:'falta'}}), tarde:c({3:{e:'08:00',s:'15:30'}}), vac:c({7:{mot:'vac'}}) }; });
  ok(q.sab<q.base,'con «No descontar faltas», los 4 sábados «No vino» se descuentan igual ('+q.base+' → '+q.sab+')');
  ok(q.tarde===q.base&&q.vac===q.base,'y lo que él eligió no descontar (horas sueltas, vacaciones) sigue sin descontarse');
+ // v1561 · en el resumen se ve QUÉ DÍAS se descuentan
+ const lin=await p.evaluate(()=>{ const P=window.__pla.st(); const E=JSON.parse(JSON.stringify(P.emps[10])); E.solo=1; E.days={'2026-11':{7:{mot:'falta'},14:{mot:'falta'},21:{mot:'falta'},28:{mot:'falta'}}}; const R=window.__pla.calc(E,'2026-11',P.cfg); return R.faltaTxt; });
+ ok(/sábados 7, 14, 21 y 28 · 4 días/.test(lin),'el descuento dice qué días: '+lin);
  ok(!errs.length,'sin errores '+errs.slice(0,2).join(' | '));
  await b.close(); if(fail){ console.log('t760 FALLA'); process.exit(1); } })();
