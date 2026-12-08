@@ -1,0 +1,24 @@
+// v1591 · 💵 marcar pagado por funcionario (doble confirmación), totales que bajan, marca en la lista y hoja para marcar a mano
+const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:1300,height:900}});
+ await p.evaluate(()=>{ const P=window.__pla.st(); P.emps=[{id:'e1',cod:'F001',n:'PRUEBA UNO',sal:3044000,suc:'KM7',mod:'externo',sinHor:true,extVia:'efe',opt:{},days:{},con:{}},{id:'e2',cod:'F002',n:'PRUEBA DOS',sal:2000000,suc:'KM8',mod:'externo',sinHor:true,extVia:'efe',opt:{},days:{},con:{}}]; P.cur=P.cur||{}; P.cur.emp='e1'; P.cur.mon='2026-11'; window.__pla.open(); });
+ await p.waitForTimeout(1500);
+ const yes=async()=>{ await p.waitForSelector('.ask-ov [data-ak=yes]'); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(250); };
+ await p.evaluate(()=>{ const x=document.querySelector('[data-plh="pag"]'); x.click(); }); await p.waitForTimeout(700);
+ const t0=await p.evaluate(()=>{ const t=document.querySelector('.pl-pgtot'); return t?t.innerText:''; }); console.log(t0.replace(/\n/g,' | '));
+ ok(/Falta pagar/.test(t0)&&/Ya pagado/.test(t0),'totales arriba: total, pagado y falta');
+ const n=await p.evaluate(()=>document.querySelectorAll('[data-pgm="1"]').length); ok(n===2,'botón «Marcar pagado» en cada funcionario ('+n+')');
+ await p.click('[data-pgm="1"][data-id="e1"]'); await yes(); await yes(); await p.waitForTimeout(600);
+ const t1=await p.evaluate(()=>{ const t=document.querySelector('.pl-pgtot'); return t?t.innerText:''; }); console.log(t1.replace(/\n/g,' | '));
+ const st=await p.evaluate(()=>{ const E=window.__pla.st().emps[0]; return JSON.stringify(E.pay); }); console.log(st);
+ ok(/Pagado/.test(await p.evaluate(()=>document.querySelector('tr[data-pgid="e1"] .pl-pgc').innerText)),'la fila queda 💵 Pagado');
+ ok(/Falta pagar\s*₲ 2\.000\.000/.test(t1),'lo que falta pagar baja');
+ await p.click('[data-pgm="0"][data-id="e1"]'); await yes(); await yes(); await p.waitForTimeout(600);
+ ok(await p.evaluate(()=>document.querySelectorAll('[data-pgm="1"]').length)===2,'se puede quitar el pagado');
+ await p.click('[data-pgm="1"][data-id="e2"]'); await p.waitForSelector('.ask-ov [data-ak=no]'); await p.click('.ask-ov [data-ak=no]'); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>!window.__pla.st().emps[1].pay||!JSON.stringify(window.__pla.st().emps[1].pay).includes('true')),'si cancelás, no se marca');
+ const h=await p.evaluate(()=>{ document.querySelector('[data-pgh]').click(); const fr=[...document.querySelectorAll('iframe')].pop(); return fr?(fr.srcdoc||(fr.contentDocument&&fr.contentDocument.documentElement.outerHTML)||''):''; });
+ ok(/Falta pagar/.test(h)&&/Firma/.test(h),'hoja para marcar a mano con total, pagado, falta y firma'+(h.length<50?' ['+h+']':''));
+ await p.evaluate(()=>document.querySelectorAll('.ico-ov').forEach(o=>o.remove())); await p.evaluate(()=>{ const x=[...document.querySelectorAll('#planilla button')].find(b=>/Lista de todos/.test(b.innerText)); x&&x.click(); }); await p.waitForTimeout(800);
+ const lst=await p.evaluate(()=>{ const x=document.querySelector('.pl-pglst'); return x?x.innerText:''; }); ok(/Falta pagar/.test(lst),'en la lista de todos: pagado y falta pagar ['+lst.replace(/\n/g,' ')+']');
+ ok(!errs.filter(e=>!/ServiceWorker/.test(e)).length,'sin errores '+errs.join(' | ')); console.log(bad?'✘ con fallas':'✅ todo bien'); await b.close(); process.exit(bad?1:0); })();
