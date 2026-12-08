@@ -34,6 +34,25 @@ w = re.sub(r'(?<=[{,] )(ramon|joshua|naomi|paloma|luna)(?=: )', lambda m: NEW[m.
 w = re.sub(r'\b(%s)\b' % '|'.join(SHOW), lambda m: SHOW[m.group(1)], w)
 w = re.sub(r'\b(%s)\b' % '|'.join(k.upper() for k in SHOW), lambda m: {k.upper(): v.upper() for k, v in SHOW.items()}[m.group(1)], w)
 m = re.search(r'var VBUILD = (\d+)', w); build = int(m.group(1)) if m else 0
+# 1c) v1587 · GUARDIA (pedido del dueño): los tres números de versión tienen que ser iguales, y nunca se publica una versión
+#     más vieja que la que ya está en el repositorio (así un chat que trabajó sobre una copia vieja no pisa lo nuevo)
+_ap = re.search(r'window\.__APPB = (\d+);', w); _lv = re.search(r"LECTOR_VER = 'v(\d+) ", w)
+_nums = {'__APPB': int(_ap.group(1)) if _ap else -1, 'LECTOR_VER': int(_lv.group(1)) if _lv else -1, 'VBUILD': build}
+if len(set(_nums.values())) != 1:
+    sys.exit('⛔ NO SE ARMÓ: los números de versión no coinciden ' + str(_nums) + '. Subí los tres al mismo número.')
+try:
+    _prev = json.load(open(os.path.join(root, 'version.json'))).get('build', 0)
+except Exception:
+    _prev = 0
+if build < _prev:
+    sys.exit('⛔ NO SE ARMÓ: esta es la v%d y en el repositorio ya está la v%d. Traé la última versión (git pull) y hacé los cambios sobre esa.' % (build, _prev))
+AVISO = ('<!-- ⚠️ PARA CUALQUIER CHAT DE CLAUDE QUE VAYA A CAMBIAR ESTE PROGRAMA (pedido del dueño, 8-dic-2026): '
+         '1) ANTES de cambiar nada, traer la última versión del repositorio GitHub ramonbarrios828513-bot/vault (rama main) y trabajar sobre esa, no sobre una copia de esta página. '
+         '2) Subir el número de versión en los TRES lugares: window.__APPB, LECTOR_VER y VBUILD (iguales). '
+         '3) Al terminar: python3 tools/build.py, git commit + push a main y correr el workflow «Baúl → Cloudflare Pages»; recién después publicar esta página en Claude. '
+         'Publicar solo en Claude deja la app instalada en la versión vieja y el dueño no ve los cambios. Detalle: hoja «Cómo publicar el Baúl» del Proyecto. -->')
+w = re.sub(r'<!-- ⚠️ PARA CUALQUIER CHAT DE CLAUDE.*?-->', '', w, flags=re.S)
+w = w.replace('<meta charset=utf8>', '<meta charset=utf8>' + AVISO, 1)
 # 2) instalable en el celular + funciona sin internet + se actualiza solo desde GitHub
 head = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7c3aed">'
         '<link rel="apple-touch-icon" href="icons/apple-touch-icon-3d.png"><link rel="icon" type="image/png" href="icons/favicon-3d.png"><meta name="mobile-web-app-capable" content="yes">'
