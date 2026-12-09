@@ -22,6 +22,15 @@ const setup=require('./rvlib.js');
  // IA con claude simulado
  await p.evaluate(()=>{ window.claude={use:async(n)=>n==='sample'?(async(q,o)=>{ window.__q=q; return {text:'<h1>MEJORADO POR IA</h1><p>ok</p>'}; }):null}; }); await p.click('[data-esia]'); await p.waitForTimeout(600); console.log(await p.evaluate(()=>JSON.stringify({c:typeof window.claude, u:typeof (window.claude&&window.claude.use), q:(window.__q||'').length, d:document.querySelector('.pl-escov .ed-doc').innerText.slice(0,80), b:document.querySelector('[data-esia]').textContent})));
  t=await p.evaluate(()=>({d:document.querySelector('.pl-escov .ed-doc').innerText, q:window.__q||''})); chk(/MEJORADO POR IA/.test(t.d)&&/comisión/.test(t.q)&&/EDITADO A MANO/.test(t.q),'IA mejora con reglas');
+ // v1613: conversación: consultar no cambia la hoja, usar respuesta sí, se guarda
+ await p.evaluate(()=>{ window.claude={use:async(n)=>n==='sample'?(async(q,o)=>{ window.__q2=q; return {text:/Incorporá/.test(q)?'<h1>CON IDEA</h1><p>idea aplicada</p>':'Tres ideas: 1) tarjetas 2) sorteo 3) visitas'}; }):null}; });
+ const antes=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerHTML);
+ await p.fill('[data-esq]','dame ideas de referidos'); await p.click('[data-esc1]'); await p.waitForTimeout(500);
+ let c=await p.evaluate(()=>({l:document.querySelector('.es-ch-l').innerText, d:document.querySelector('.pl-escov .ed-doc').innerHTML, q:window.__q2||''}));
+ chk(/Tres ideas/.test(c.l)&&c.d===antes&&/PREGUNTA DEL DUEÑO: dame ideas/.test(c.q)&&/salario base/.test(c.q),'consultar responde sin tocar la hoja');
+ await p.click('[data-esuse]'); await p.waitForTimeout(500); c=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText); chk(/CON IDEA/.test(c),'usar respuesta en la hoja');
+ await p.click('[data-ess]'); await p.waitForTimeout(200); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
+ c=await p.evaluate(()=>window.__pla.st().cfg.escritos[0].chat.length); chk(c>=2,'conversación guardada '+c);
  // imprimir
- const html=await p.evaluate(()=>{ let got=null; const d=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'srcdoc'); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',{set(v){got=v;},configurable:true}); document.querySelector('[data-espp]').click(); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',d); return got; }); chk(html&&/MEJORADO POR IA/.test(html),'imprime');
+ const html=await p.evaluate(()=>{ let got=null; const d=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'srcdoc'); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',{set(v){got=v;},configurable:true}); document.querySelector('[data-espp]').click(); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',d); return got; }); chk(html&&/CON IDEA/.test(html),'imprime');
  console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();
