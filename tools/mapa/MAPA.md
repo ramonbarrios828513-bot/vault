@@ -124,3 +124,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1602 · 8 dic · Pagos: cuadro «🏥 IPS a pagar» (obrero + patronal) por empresa/titular y sucursal, con total e impresión; nombres con relieve en «por conceptos».
 - v1603 · 8 dic · La limpieza de marcas «Editado» que dejó programar la fecha de pago corre en cada dibujo (llegaban datos de la nube después); solo borra marcas de pago, las ediciones reales quedan. Test t780.
 - v1604 · 8 dic · Pagos como Excel: un clic selecciona la celda (no navega), flechas/Enter/Tab recorren, doble clic abre al funcionario; rayas marcadas y nombres con relieve también en la vista resumida. Test t781.
+- v1605 · 9 dic · IPS a pagar: una fila por funcionario con su nombre, subtotal por sucursal, y «🔁 Prestado» explicado cuando trabaja en una sucursal de la otra empresa pero su IPS va por otra patronal; título sin nombre repetido. Test t782.
