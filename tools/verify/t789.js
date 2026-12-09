@@ -14,4 +14,7 @@ const setup=require('./rvlib.js'); const FILE='/tmp/claude-0/-home-claude/35b1ce
  // txt
  require('fs').writeFileSync('/tmp/claude-0/nota.txt','Hola\n\nEsto es una nota.'); await p.click('[data-esl]'); await p.waitForTimeout(300); await p.setInputFiles('.pl-escov [data-esfile]','/tmp/claude-0/nota.txt'); await p.waitForTimeout(600);
  r=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerHTML); chk(/Esto es una nota/.test(r),'importa txt');
+ // v1619: pegar el texto (sin archivo)
+ const J=require('fs').readFileSync(FILE,'utf8'); await p.click('[data-esl]'); await p.waitForTimeout(300); await p.click('[data-espaste]'); await p.waitForTimeout(200); await p.fill('.ask-ov .ask-in', 'Copiado del chat: '+J.replace(/\n\s*/g,' ')); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(600);
+ r=await p.evaluate(()=>{ const o=document.querySelector('.pl-escov'); return {t:o.querySelector('.ed-doc').innerText, sel:o.querySelector('[data-esf="emp"]').value}; }); chk(r.sel==='x18'&&/35 clientes por día/.test(r.t),'pegar texto importa');
  console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();

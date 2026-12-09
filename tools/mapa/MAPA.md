@@ -138,3 +138,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1616 · 9 dic · Arreglo: el botón «📝 Escritos de RRHH» usaba el mismo nombre interno (data-escopen) que el de ESCUDO NISSI y abría las dos pantallas; ahora es data-rhesc. Revisados los demás nombres nuevos: sin choques.
 - v1617 · 9 dic · Escritos: si empresa y titular de la patronal son el mismo nombre, el membrete y la franja lo muestran una sola vez.
 - v1618 · 9 dic · Escritos: «📥 Importar archivo» (.json del Baúl: busca al funcionario por código/nombre y arma la hoja con su sucursal y patronal; .html/.txt como escrito libre, limpiando scripts) y «📤 Exportar archivo» (.json). Test t789.
+- v1619 · 9 dic · Escritos: «📋 Pegar escrito» (pegar el texto que Claude deja en el chat; mismo importador que el archivo, busca al funcionario y arma con su sucursal y patronal). t789 ampliado.
