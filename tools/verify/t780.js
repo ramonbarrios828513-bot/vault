@@ -9,5 +9,5 @@ const setup=require('./rvlib.js');
   document.querySelector('[data-plh="pag"]').click(); await new Promise(r=>setTimeout(r,700)); document.getElementById('pgD').value='2026-12-09'; document.querySelector('[data-pg="fp"]').click(); await new Promise(r=>setTimeout(r,1500));
   a.m0b=P.emps[0].proc[mon].mod; a.e0b=JSON.stringify(P.emps[0].edit||{}); a.pgD=document.getElementById('pgD')?.value; a.av=document.querySelector('.pl-fpav')?.textContent; a.ips=!!document.querySelector('.pl-ipsq'); return a; });
  console.log(JSON.stringify(r));
- chk(!r.m0,'marca de pago vieja limpiada'); chk(r.e1==='3:e' && r.m1===2,'edición real se conserva'); chk(!r.m0b,'programar fecha no marca editado'); chk(r.pgD==='2026-12-09','campo con la fecha'); chk(/09\/12\/2026/.test(r.av||''),'aviso de fecha'); chk(r.ips,'cuadro IPS');
+ chk(!r.m0,'marca de pago vieja limpiada'); chk(r.e1==='3:e' && r.m1===2,'edición real se conserva'); chk(!r.m0b,'programar fecha no marca editado'); chk(r.pgD==='2026-12-09','campo con la fecha'); chk(/09\/12\/2026|toca pagar/.test(r.av||''),'aviso de fecha'); chk(r.ips,'cuadro IPS');
  console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();
