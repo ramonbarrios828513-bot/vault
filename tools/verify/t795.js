@@ -5,5 +5,6 @@ const setup=require('./rvlib.js');
  for (const tipo of ['ORIGINAL','BORRADOR']) { await p.click('[data-plk3="prrec"]'); await p.waitForTimeout(300); await p.click('[data-pp="all"]'); await p.waitForTimeout(150); await p.click('[data-pp="go"]'); await p.waitForTimeout(400); await p.click('text=Imprimir '+tipo); await p.waitForTimeout(4000); }
  const r=await p.evaluate(()=>window.__pla.st().emps.map(E=>({m:(E.proc['2026-11']||{}).mod||0, e:Object.keys((E.edit||{})['2026-11']||{}).join(','), prn:JSON.stringify(E.prn||{})})));
  console.log(JSON.stringify(r)); chk(r.every(x=>!x.m && !x.e),'nadie queda editado'); chk(/2026-11\|nor\|rec/.test(r[0].prn),'igual se anota la impresión');
- const st=await p.evaluate(()=>document.querySelector('#planilla').innerText); chk(!/falta guardar firme/.test(st),'la lista no dice falta guardar firme');
+ await p.evaluate(()=>{ window.__pla.open(); }); await p.waitForTimeout(700); await p.evaluate(()=>{ const b=document.querySelector('[data-plg="lst"]'); if(b) b.click(); }); await p.waitForTimeout(900); const st=await p.evaluate(()=>[...document.querySelectorAll('.plk-std')].map(x=>x.innerText).join(' / ')+' #'+document.querySelectorAll('.plk-std').length); console.log(st); chk(!/falta guardar firme/.test(st)&&/#3/.test(st),'la lista no dice falta guardar firme');
+ chk(/recibo impreso 1 vez/.test(st),'contador de impresiones: '+((st.match(/recibo impreso[^\n]*/)||[''])[0]));
  console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();
