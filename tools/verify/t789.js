@@ -20,4 +20,7 @@ const setup=require('./rvlib.js'); const FILE='/tmp/claude-0/-home-claude/35b1ce
  // v1619: pegar el texto (sin archivo)
  const J=require('fs').readFileSync(FILE,'utf8'); await p.click('[data-esl]'); await p.waitForTimeout(300); await p.click('[data-espaste]'); await p.waitForTimeout(200); await p.fill('.ask-ov .ask-in', 'Copiado del chat: '+J.replace(/\n\s*/g,' ')); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(600);
  r=await p.evaluate(()=>{ const o=document.querySelector('.pl-escov'); return {t:o.querySelector('.ed-doc').innerText, sel:o.querySelector('[data-esf="emp"]').value}; }); chk(r.sel==='x18'&&/35 clientes por día/.test(r.t),'pegar texto importa');
+ // v1621: imprimir objetivos de cada funcionario (uno por hoja)
+ const ph=await p.evaluate(async()=>{ const P=window.__pla.st(); P.cfg.escritos.push({id:'z2',tipo:'obj',tit:'otro',t:Date.now(),f:{emp:'x1',mes:(P.cfg.escritos[0]||{f:{}}).f.mes},html:'<h1>OBJETIVO DE OTRA</h1>'}); window.__plEscOpen(); await new Promise(r=>setTimeout(r,200)); let got=null; const d=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'srcdoc'); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',{set(v){got=v;},configurable:true}); document.querySelector('[data-espall]').click(); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',d); P.cfg.escritos.pop(); return got||''; });
+ chk((ph.match(/class="pgb"/g)||[]).length===2&&/OBJETIVO DE OTRA/.test(ph)&&/EMILCE/.test(ph),'imprime todos, uno por hoja');
  console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();

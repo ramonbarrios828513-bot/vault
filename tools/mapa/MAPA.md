@@ -140,3 +140,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1618 · 9 dic · Escritos: «📥 Importar archivo» (.json del Baúl: busca al funcionario por código/nombre y arma la hoja con su sucursal y patronal; .html/.txt como escrito libre, limpiando scripts) y «📤 Exportar archivo» (.json). Test t789.
 - v1619 · 9 dic · Escritos: «📋 Pegar escrito» (pegar el texto que Claude deja en el chat; mismo importador que el archivo, busca al funcionario y arma con su sucursal y patronal). t789 ampliado.
 - v1620 · 9 dic · Escritos: al cambiar el mes del objetivo, «Se liquida en» pasa solo al mes siguiente y los días de trabajo se recalculan (si no se cambiaron a mano), y la hoja se rearma. t789 ampliado.
+- v1621 · 9 dic · Escritos: «🖨️ Imprimir objetivos de cada funcionario» (elige el mes; el último objetivo guardado de cada uno, una hoja por funcionario, ordenado por sucursal). t789 ampliado.
