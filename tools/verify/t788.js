@@ -2,8 +2,8 @@
 const setup=require('./rvlib.js');
 (async()=>{ const {b,p}=await setup({vp:{width:1366,height:900}}); let ok=true; const chk=(c,m)=>{ if(!c){ok=false;console.log('❌',m);} };
  await p.evaluate(async()=>{ const P=window.__pla.st(), mon='2026-11'; P.emps=[{id:'F018',cod:'F018',n:'PRUEBA UNO DOS',sal:3044000,suc:'FRCO',cargo:'VENDEDORA',mod:'fac',opt:{},days:{},con:{},proc:{[mon]:{t:Date.now(),modOk:1}}}]; P.cfg.sucs=[{s:'FRCO',emp:'EMPRESA X',tit:'TITULAR X'}]; delete P.cfg.escritos; P.cur=P.cur||{}; P.cur.emp='F018'; P.cur.mon=mon; window.__pla.open(); await new Promise(r=>setTimeout(r,1200)); });
- chk(!!(await p.$('#planilla [data-escopen]')),'botón en planilla');
- await p.click('#planilla [data-escopen]'); await p.waitForTimeout(300); await p.click('[data-esn="obj"]'); await p.waitForTimeout(500);
+ chk(!!(await p.$('#planilla [data-rhesc]')),'botón en planilla');
+ await p.click('#planilla [data-rhesc]'); await p.waitForTimeout(300); chk(!(await p.$('#escudo:not([hidden])')) && !(await p.evaluate(()=>/ESCUDO NISSI/.test(document.body.innerText))),'no abre ESCUDO NISSI'); await p.click('[data-esn="obj"]'); await p.waitForTimeout(500);
  let t=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText);
  chk(/OBJETIVO DE INCENTIVO — DICIEMBRE 2026/.test(t),'mes siguiente'); chk(/35 clientes por día/.test(t)&&/1\.200\.000 por día/.test(t),'meta 35 clientes 1.200.000'); chk(/27 días de trabajo/.test(t)&&/32\.400\.000/.test(t),'mes = 27 días: '+(t.match(/En .{0,60}/)||[''])[0]);
  chk(/CAPTAR CLIENTES NUEVOS/.test(t)&&/RECUPERAR A LOS CLIENTES QUE NO VIENEN MÁS/.test(t)&&/Qué preguntar/.test(t)&&/INFORME DE CADA CLIENTE CONTACTADO/.test(t),'secciones captar/recuperar/informe');
