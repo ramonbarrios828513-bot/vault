@@ -6,6 +6,7 @@ const setup=require('./rvlib.js');
  await p.click('#planilla [data-escopen]'); await p.waitForTimeout(300); await p.click('[data-esn="obj"]'); await p.waitForTimeout(500);
  let t=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText);
  chk(/OBJETIVO DE INCENTIVO — DICIEMBRE 2026/.test(t),'mes siguiente'); chk(/35 clientes por día/.test(t)&&/1\.200\.000 por día/.test(t),'meta 35 clientes 1.200.000'); chk(/27 días de trabajo/.test(t)&&/32\.400\.000/.test(t),'mes = 27 días: '+(t.match(/En .{0,60}/)||[''])[0]);
+ chk(/CAPTAR CLIENTES NUEVOS/.test(t)&&/RECUPERAR A LOS CLIENTES QUE NO VIENEN MÁS/.test(t)&&/Qué preguntar/.test(t)&&/INFORME DE CADA CLIENTE CONTACTADO/.test(t),'secciones captar/recuperar/informe');
  chk(/100 clientes por día/.test(t)&&/Pedir referidos|Escribir al referido/.test(t)&&/equivalente de otro laboratorio/.test(t),'plan y mensajes'); chk(/EMPRESA X — TITULAR X/.test(t),'membrete de su patronal'); chk(!/comisi[oó]n/i.test(t),'sin la palabra comisión');
  // escala + armar
  await p.fill('[data-ese="m0"]','26000000'); await p.fill('[data-ese="i0"]','200000'); await p.fill('[data-ese="m1"]','30000000'); await p.fill('[data-ese="i1"]','350000'); await p.fill('[data-esf="ref"]','30'); await p.click('[data-esa]'); await p.waitForTimeout(300);
