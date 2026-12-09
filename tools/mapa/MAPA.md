@@ -141,3 +141,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1619 · 9 dic · Escritos: «📋 Pegar escrito» (pegar el texto que Claude deja en el chat; mismo importador que el archivo, busca al funcionario y arma con su sucursal y patronal). t789 ampliado.
 - v1620 · 9 dic · Escritos: al cambiar el mes del objetivo, «Se liquida en» pasa solo al mes siguiente y los días de trabajo se recalculan (si no se cambiaron a mano), y la hoja se rearma. t789 ampliado.
 - v1621 · 9 dic · Escritos: «🖨️ Imprimir objetivos de cada funcionario» (elige el mes; el último objetivo guardado de cada uno, una hoja por funcionario, ordenado por sucursal). t789 ampliado.
+- v1622 · 9 dic · Escritos: la hoja se actualiza sola al cambiar cualquier dato del formulario (si tiene correcciones a mano, avisa); «Guardar» arma con los datos últimos antes de guardar (o pregunta si hay correcciones a mano). t789 ampliado.
