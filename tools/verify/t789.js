@@ -7,6 +7,9 @@ const setup=require('./rvlib.js'); const FILE='/tmp/claude-0/-home-claude/35b1ce
  let r=await p.evaluate(()=>{ const o=document.querySelector('.pl-escov'); return {t:o.querySelector('.ed-doc').innerText, sel:o.querySelector('[data-esf="emp"]').value, i:o.querySelector('[data-esinfo]').textContent}; });
  chk(r.sel==='x18','encuentra al funcionario por código'); chk(/EMPRESA X — TITULAR X — RUC 000-0/.test(r.t)&&/Sucursal FRCO/.test(r.t)&&/EMILCE CONTRERA LESME/.test(r.t),'membrete y sucursal de su patronal');
  chk(/DICIEMBRE 2026/.test(r.t)&&/35 clientes por día/.test(r.t)&&/32\.400\.000/.test(r.t)&&/₲ 30\.000\.000 por mes/.test(r.t)&&/enero de 2027/.test(r.t)&&/RECUPERAR/.test(r.t)&&/horario de caja/.test(r.t),'contenido del objetivo');
+ // v1620: cambiar el mes actualiza la liquidación y los días, y rearma
+ const mm=await p.evaluate(async()=>{ const o=document.querySelector('.pl-escov'), m=o.querySelector('[data-esf="mes"]'); m.dispatchEvent(new FocusEvent('focusin',{bubbles:true})); m.value='2027-01'; m.dispatchEvent(new Event('change',{bubbles:true})); await new Promise(r=>setTimeout(r,300)); return {liq:o.querySelector('[data-esf="liq"]').value, t:o.querySelector('.ed-doc').innerText}; });
+ chk(mm.liq==='febrero de 2027'&&/ENERO 2027/.test(mm.t)&&/Se liquida en febrero de 2027/.test(mm.t)&&/26 días de trabajo/.test(mm.t),'cambio de mes: '+mm.liq+' '+(mm.t.match(/En \d+ días/)||[''])[0]);
  await p.click('[data-ess]'); await p.waitForTimeout(200); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
  chk(await p.evaluate(()=>window.__pla.st().cfg.escritos.length===1),'guardado');
  // exportar
