@@ -126,3 +126,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1604 · 8 dic · Pagos como Excel: un clic selecciona la celda (no navega), flechas/Enter/Tab recorren, doble clic abre al funcionario; rayas marcadas y nombres con relieve también en la vista resumida. Test t781.
 - v1605 · 9 dic · IPS a pagar: una fila por funcionario con su nombre, subtotal por sucursal, y «🔁 Prestado» explicado cuando trabaja en una sucursal de la otra empresa pero su IPS va por otra patronal; título sin nombre repetido. Test t782.
 - v1606 · 9 dic · Impresión de «IPS a pagar» completa: A4 con márgenes, letra más compacta, filas que no se parten, encabezado repetido y «fin del informe». Test t783.
+- v1607 · 9 dic · «🏢 Sucursales y patronal»: la parte «Cada sucursal y su dueño (patronal)» va primero (antes quedaba al final y no se veía).
