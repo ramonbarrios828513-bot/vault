@@ -13,7 +13,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  ok(/No alcanza/.test(k1)&&/faltan ₲ 1\.044\.000/.test(k1),'capital 4.000.000 para 5.044.000: no alcanza, faltan 1.044.000');
  const cov=await p.evaluate(()=>[...document.querySelectorAll('tr[data-pgid]')].map(t=>t.dataset.pgid+':'+(t.querySelector('.pl-capok')?'si':t.querySelector('.pl-capno')?'no':'-'))); console.log(cov.join(' '));
  ok(cov.includes('e1:si')&&cov.includes('e2:no'),'dice a quién le alcanza (orden de la lista)');
- await p.click('[data-pgm="1"][data-id="e1"]'); await yes(); await yes(); await p.waitForTimeout(700);
+ await p.evaluate(()=>{ const P=window.__pla.st(), mon=P.cur.mon; P.cfg.ctlPago={[mon]:{}}; (P.emps||[]).forEach(E=>{ const su=String(E.suc||'SIN SUCURSAL').toUpperCase(); const S=P.cfg.ctlPago[mon][su]=P.cfg.ctlPago[mon][su]||{}; ['inv','caja','adel','cred','merma','canje','tarde','proc','gest','csr','cest','crec','fact'].forEach(k=>S[k]={st:'na'}); }); }); /* v1611: control completo */ await p.click('[data-pgm="1"][data-id="e1"]'); await yes(); await yes(); await p.waitForTimeout(700);
  const k2=await p.evaluate(()=>document.querySelector('.pl-capk').innerText.replace(/\n/g,' | ')); console.log(k2);
  ok(/Queda del capital \| ₲ 956\.000/.test(k2)&&/Pagado desde entonces \| ₲ 3\.044\.000/.test(k2),'al pagar, el capital baja (queda 956.000)');
  const h=await p.evaluate(()=>{ document.querySelector('[data-pgh]').click(); const fr=[...document.querySelectorAll('iframe')].pop(); return fr?(fr.srcdoc||fr.contentDocument.documentElement.outerHTML):''; });

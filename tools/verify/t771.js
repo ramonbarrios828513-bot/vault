@@ -8,7 +8,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  const t0=await p.evaluate(()=>{ const t=document.querySelector('.pl-pgtot'); return t?t.innerText:''; }); console.log(t0.replace(/\n/g,' | '));
  ok(/Falta pagar/.test(t0)&&/Ya pagado/.test(t0),'totales arriba: total, pagado y falta');
  const n=await p.evaluate(()=>document.querySelectorAll('[data-pgm="1"]').length); ok(n===2,'botón «Marcar pagado» en cada funcionario ('+n+')');
- await p.click('[data-pgm="1"][data-id="e1"]'); await yes(); await yes(); await p.waitForTimeout(600);
+ await p.evaluate(()=>{ const P=window.__pla.st(), mon=P.cur.mon; P.cfg.ctlPago={[mon]:{}}; (P.emps||[]).forEach(E=>{ const su=String(E.suc||'SIN SUCURSAL').toUpperCase(); const S=P.cfg.ctlPago[mon][su]=P.cfg.ctlPago[mon][su]||{}; ['inv','caja','adel','cred','merma','canje','tarde','proc','gest','csr','cest','crec','fact'].forEach(k=>S[k]={st:'na'}); }); }); /* v1611: control completo */ await p.click('[data-pgm="1"][data-id="e1"]'); await yes(); await yes(); await p.waitForTimeout(600);
  const t1=await p.evaluate(()=>{ const t=document.querySelector('.pl-pgtot'); return t?t.innerText:''; }); console.log(t1.replace(/\n/g,' | '));
  const st=await p.evaluate(()=>{ const E=window.__pla.st().emps[0]; return JSON.stringify(E.pay); }); console.log(st);
  ok(/Pagado/.test(await p.evaluate(()=>document.querySelector('tr[data-pgid="e1"] .pl-pgc').innerText)),'la fila queda 💵 Pagado');
