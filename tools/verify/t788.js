@@ -1,0 +1,27 @@
+// v1612: Escritos de RRHH: botón en planilla, objetivo de incentivo armado con datos, editar, guardar en el Baúl, reabrir, imprimir; IA avisa si no está
+const setup=require('./rvlib.js');
+(async()=>{ const {b,p}=await setup({vp:{width:1366,height:900}}); let ok=true; const chk=(c,m)=>{ if(!c){ok=false;console.log('❌',m);} };
+ await p.evaluate(async()=>{ const P=window.__pla.st(), mon='2026-11'; P.emps=[{id:'F018',cod:'F018',n:'PRUEBA UNO DOS',sal:3044000,suc:'FRCO',cargo:'VENDEDORA',mod:'fac',opt:{},days:{},con:{},proc:{[mon]:{t:Date.now(),modOk:1}}}]; P.cfg.sucs=[{s:'FRCO',emp:'EMPRESA X',tit:'TITULAR X'}]; delete P.cfg.escritos; P.cur=P.cur||{}; P.cur.emp='F018'; P.cur.mon=mon; window.__pla.open(); await new Promise(r=>setTimeout(r,1200)); });
+ chk(!!(await p.$('#planilla [data-escopen]')),'botón en planilla');
+ await p.click('#planilla [data-escopen]'); await p.waitForTimeout(300); await p.click('[data-esn="obj"]'); await p.waitForTimeout(500);
+ let t=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText);
+ chk(/OBJETIVO DE INCENTIVO — DICIEMBRE 2026/.test(t),'mes siguiente'); chk(/35 clientes por día/.test(t)&&/1\.200\.000 por día/.test(t),'meta 35 clientes 1.200.000'); chk(/27 días de trabajo/.test(t)&&/32\.400\.000/.test(t),'mes = 27 días: '+(t.match(/En .{0,60}/)||[''])[0]);
+ chk(/100 clientes por día/.test(t)&&/Pedir referidos|Escribir al referido/.test(t)&&/equivalente de otro laboratorio/.test(t),'plan y mensajes'); chk(/EMPRESA X — TITULAR X/.test(t),'membrete de su patronal'); chk(!/comisi[oó]n/i.test(t),'sin la palabra comisión');
+ // escala + armar
+ await p.fill('[data-ese="m0"]','26000000'); await p.fill('[data-ese="i0"]','200000'); await p.fill('[data-ese="m1"]','30000000'); await p.fill('[data-ese="i1"]','350000'); await p.fill('[data-esf="ref"]','30'); await p.click('[data-esa]'); await p.waitForTimeout(300);
+ t=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText); chk(/INCENTIVO DE DICIEMBRE 2026/.test(t)&&/350\.000/.test(t)&&/mínimo 30 referidos/.test(t),'escala y referidos');
+ // editar a mano y guardar
+ await p.evaluate(()=>{ const d=document.querySelector('.pl-escov .ed-doc'); d.querySelector('h1').textContent='OBJETIVO EDITADO A MANO'; d.dispatchEvent(new Event('input',{bubbles:true})); });
+ await p.click('[data-ess]'); await p.waitForTimeout(200); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300);
+ const L=await p.evaluate(()=>window.__pla.st().cfg.escritos.map(d=>({tit:d.tit, h:/EDITADO A MANO/.test(d.html), m:d.f.mes})));
+ chk(L.length===1&&L[0].h&&L[0].m==='2026-12'&&/Objetivo de incentivo · diciembre 2026 · PRUEBA UNO DOS/.test(L[0].tit),'guardado '+JSON.stringify(L));
+ // reabrir desde la lista
+ await p.click('[data-esl]'); await p.waitForTimeout(300); await p.click('[data-eso]'); await p.waitForTimeout(300); t=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText); chk(/EDITADO A MANO/.test(t),'reabre con lo editado');
+ // IA sin claude: avisa
+ await p.click('[data-esia]'); await p.waitForTimeout(300); const ts=await p.evaluate(()=>[...document.querySelectorAll('.toast,#toast,[class*=toast]')].map(x=>x.textContent).join(' ')); chk(/dentro de Claude/.test(ts),'IA avisa fuera de Claude');
+ // IA con claude simulado
+ await p.evaluate(()=>{ window.claude={use:async(n)=>n==='sample'?(async(q,o)=>{ window.__q=q; return {text:'<h1>MEJORADO POR IA</h1><p>ok</p>'}; }):null}; }); await p.click('[data-esia]'); await p.waitForTimeout(600); console.log(await p.evaluate(()=>JSON.stringify({c:typeof window.claude, u:typeof (window.claude&&window.claude.use), q:(window.__q||'').length, d:document.querySelector('.pl-escov .ed-doc').innerText.slice(0,80), b:document.querySelector('[data-esia]').textContent})));
+ t=await p.evaluate(()=>({d:document.querySelector('.pl-escov .ed-doc').innerText, q:window.__q||''})); chk(/MEJORADO POR IA/.test(t.d)&&/comisión/.test(t.q)&&/EDITADO A MANO/.test(t.q),'IA mejora con reglas');
+ // imprimir
+ const html=await p.evaluate(()=>{ let got=null; const d=Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype,'srcdoc'); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',{set(v){got=v;},configurable:true}); document.querySelector('[data-espp]').click(); Object.defineProperty(HTMLIFrameElement.prototype,'srcdoc',d); return got; }); chk(html&&/MEJORADO POR IA/.test(html),'imprime');
+ console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();
