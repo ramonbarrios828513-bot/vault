@@ -144,3 +144,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1622 · 9 dic · Escritos: la hoja se actualiza sola al cambiar cualquier dato del formulario (si tiene correcciones a mano, avisa); «Guardar» arma con los datos últimos antes de guardar (o pregunta si hay correcciones a mano). t789 ampliado.
 - v1623 · 9 dic · Escritos: un escrito nuevo arranca con el último funcionario y mes usados; borrador automático en el equipo mientras se carga, con «↩️ Seguir donde quedaste» (o descartar) al volver a entrar; Guardar lo pasa al Baúl/nube y borra el borrador. Test t790.
 - v1624 · 9 dic · Imprimir recibos: «procesado» usa la misma regla que la lista (también «Aplicar y guardar firme»); antes salía ⛔ a los guardados firme. El que falta dice «⏳ falta procesar». Test t791.
+- v1625 · 9 dic · Imprimir recibos/detalle: al marcar funcionarios uno por uno la lista ya no vuelve arriba (parecía trabada). Test t792.
