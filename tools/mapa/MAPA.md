@@ -127,3 +127,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1605 · 9 dic · IPS a pagar: una fila por funcionario con su nombre, subtotal por sucursal, y «🔁 Prestado» explicado cuando trabaja en una sucursal de la otra empresa pero su IPS va por otra patronal; título sin nombre repetido. Test t782.
 - v1606 · 9 dic · Impresión de «IPS a pagar» completa: A4 con márgenes, letra más compacta, filas que no se parten, encabezado repetido y «fin del informe». Test t783.
 - v1607 · 9 dic · «🏢 Sucursales y patronal»: la parte «Cada sucursal y su dueño (patronal)» va primero (antes quedaba al final y no se veía).
+- v1608 · 9 dic · Sucursales y patronal: opción «👥 Ambos (compartida)» (ADMIN: cada funcionario elige su patronal; en IPS avisa si falta elegir) y botón «🗑️ Quitar esta sucursal» para repetidas sin funcionarios (doble confirmación). Tests t784, t785.
