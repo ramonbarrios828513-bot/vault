@@ -1,7 +1,7 @@
 // v1368 · 🔎 búsqueda de productos en la venta: filas intercaladas por producto, presentación grande, stock, 📍 ubicación y 📋 copiar barra = validar
 const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1300,height:900}});
- await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.iniAt=Date.now(); V.finAt=0; V.stock={GS:{1000:10},BRL:{},USD:{}}; V.vendAct='Ana';
+ await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.pr=V.pr||{}; V.pr.barLock=1; V.open=true; V.iniAt=Date.now(); V.finAt=0; V.stock={GS:{1000:10},BRL:{},USD:{}}; V.vendAct='Ana';
   Object.assign(V.arts,{ k1:{id:'k1',n:'KITADOL FORTE COMP',pvp:19600,u:1,bar:['7840199086491'],ubiPas:'2',ubiEst:'B3',ubiCara:'frente',ubiFil:'3',ubiCol:'5'}, k2:{id:'k2',n:'KITADOL JARABE',pvp:30000,u:1,bar:['7840199000002']} }); const A=window.__ar.st(); A.items=A.items||{}; Object.assign(A.items,{ e1:{id:'e1',n:'KITADOL FORTE COMP',pvp:19600,u:1,pa:'Ibuprofeno',conc:'400 mg',proc:'nac',lab:'Lasca',bar:['7840199086491']}, e2:{id:'e2',n:'ACTRON 400 CAPS',pvp:12650,u:1,pa:'Ibuprofeno',conc:'400 mg',proc:'imp',lab:'Bayer',bar:['7790000000011']}, e3:{id:'e3',n:'IBUPROFENO LASCA 400',pvp:8000,u:1,pa:'Ibuprofeno',conc:'400 mg',proc:'nac',lab:'Lasca',bar:['7840000000022']} }); V.stk={k1:10,k2:4}; const t=V.tabs[0]; V.cur=t.id; t.lines=[]; window.__vt.open(); }); await p.waitForTimeout(300);
  await p.evaluate(()=>document.querySelectorAll('.ico-ov,.vt-aut,.ask-ov').forEach(o=>o.remove()));
  await p.waitForTimeout(800); await p.click('#vtQ'); await p.keyboard.type('kitadol',{delay:30}); await p.waitForTimeout(800);

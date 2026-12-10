@@ -1,7 +1,7 @@
 // v1308 · barras: producto sin barra → se le crea la interna; copiar la barra desde el sistema cuando el lector no lee; al cambiar la barra la vieja queda inactiva con fecha y rige la nueva; etiquetas para imprimir
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
- await p.evaluate(()=>{ window.__noBarVal=false; window.open=()=>null; window.__vt.open(); const V=window.__vt.st(); V.open=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vs={id:'vs',va:1,n:'Gripasan C comp x10',u:10,bar:[],pvp:5000,costo:2000,cod:'1151',frac:false,neg:'pvp'}; V.stk.vs=50; const t=V.tabs[0]; V.cur=t.id; t.lines=[]; window.__vt.open(); });
+ await p.evaluate(()=>{ window.__noBarVal=false; window.open=()=>null; window.__vt.open(); const V=window.__vt.st(); V.pr=V.pr||{}; V.pr.barLock=1; V.open=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vs={id:'vs',va:1,n:'Gripasan C comp x10',u:10,bar:[],pvp:5000,costo:2000,cod:'1151',frac:false,neg:'pvp'}; V.stk.vs=50; const t=V.tabs[0]; V.cur=t.id; t.lines=[]; window.__vt.open(); });
  await p.waitForTimeout(1300);
  const nl=()=>p.evaluate(()=>window.__vt.st().tabs[0].lines.map(l=>l.n+' x'+l.q).join(' | '));
  const toast=()=>p.evaluate(()=>document.getElementById('toast').textContent);

@@ -1,7 +1,7 @@
 // v1466 · el que cuenta y el que autoriza es SIEMPRE el de la sesión abierta en la máquina; nadie elige un nombre
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
- await p.evaluate(()=>{ delete window.__invTestAuth; delete window.__invOneStep; window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barFree=false; V.pr.invCopy=true; V.inv=null; V.invH=[]; window.__inv.demo(); V.vendAct='VIRGILIO BARRIOS GAUTO'; window.__plk=0; window.__plkAsk=(w,cb)=>{ window.__plk++; window.__plkW=w; cb('x'); }; window.__vtUsed=0; window.__vtAut=(w,d,cb)=>{ window.__vtUsed++; cb('Otro (PIN)'); }; });
+ await p.evaluate(()=>{ delete window.__invTestAuth; delete window.__invOneStep; window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barLock=1; V.pr.invCopy=true; V.inv=null; V.invH=[]; window.__inv.demo(); V.vendAct='VIRGILIO BARRIOS GAUTO'; window.__plk=0; window.__plkAsk=(w,cb)=>{ window.__plk++; window.__plkW=w; cb('x'); }; window.__vtUsed=0; window.__vtAut=(w,d,cb)=>{ window.__vtUsed++; cb('Otro (PIN)'); }; });
  await p.waitForTimeout(900); const me=await p.evaluate(()=>window.__acc.who()); console.log('sesión:',me);
  await p.evaluate(()=>window.__inv.open()); await p.waitForTimeout(300); await p.click('#invOv [data-iv="abrir"]'); await p.waitForTimeout(500);
  ok(await p.evaluate(()=>!!window.__inv.st()),'el dueño abre el inventario con su sesión');

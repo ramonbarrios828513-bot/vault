@@ -30,7 +30,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  // cliente nuevo rápido (nombre, C.I., WhatsApp) desde la venta
  await p.click('#ventas [data-vt="quickcli"]'); await p.waitForTimeout(200);
  await p.fill('.vt-ov [data-q="n"]','Cliente QA'); await p.fill('.vt-ov [data-q="doc"]','1234567'); await p.fill('.vt-ov [data-q="tel"]','0981 123 456'); await p.click('.vt-ov [data-ok="1"]'); await p.waitForTimeout(300);
- const cl=await p.evaluate(()=>{ const V=window.__vt.st(); return { n:V.clients.filter(c=>c.ci==='1234567').length, cat:V.tabs[0].cat, cli:V.tabs[0].cli }; }); ok(cl.n===1&&cl.cat==='cd'&&cl.cli==='Cliente QA','⚡ registra cliente nuevo rápido y queda en la venta como registrado '+JSON.stringify(cl));
+ const cl=await p.evaluate(()=>{ const V=window.__vt.st(); V.pr=V.pr||{}; V.pr.barLock=1; return { n:V.clients.filter(c=>c.ci==='1234567').length, cat:V.tabs[0].cat, cli:V.tabs[0].cli }; }); ok(cl.n===1&&cl.cat==='cd'&&cl.cli==='Cliente QA','⚡ registra cliente nuevo rápido y queda en la venta como registrado '+JSON.stringify(cl));
  // cobrar en efectivo con 100.000 → vuelto por billetes
  const total=await p.evaluate(()=>{ const t=window.__vt.st().tabs[0]; return t; }); 
  await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(300);

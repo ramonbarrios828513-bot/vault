@@ -1,7 +1,7 @@
 // v1308 · presupuesto / delivery: se arma buscando por descripción (queda «⏳ Validar por barra»), no deja facturar hasta validar cada producto por su barra; el lector valida sin sumar cantidad
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
- await p.evaluate(()=>{ window.__noBarVal=false; window.__vt.open(); const V=window.__vt.st(); V.open=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vk={id:'vk',va:1,n:'Kitadol Forte caja x20',u:20,bar:['7840199086491'],pvp:20000,costo:7000,cod:'1',frac:false,neg:'pvp'}; V.arts.vz={id:'vz',va:1,n:'Zetamol 500 caja x10',u:10,bar:['7840000000017'],pvp:10000,costo:4000,cod:'2',frac:false,neg:'pvp'}; V.stk.vk=100; V.stk.vz=100; const t=V.tabs.find(x=>x.k==='p'); V.cur=t.id; t.lines=[]; window.__vt.open(); });
+ await p.evaluate(()=>{ window.__noBarVal=false; window.__vt.open(); const V=window.__vt.st(); V.pr=V.pr||{}; V.pr.barLock=1; V.open=true; Object.keys(V.arts).forEach(k=>delete V.arts[k]); V.arts.vk={id:'vk',va:1,n:'Kitadol Forte caja x20',u:20,bar:['7840199086491'],pvp:20000,costo:7000,cod:'1',frac:false,neg:'pvp'}; V.arts.vz={id:'vz',va:1,n:'Zetamol 500 caja x10',u:10,bar:['7840000000017'],pvp:10000,costo:4000,cod:'2',frac:false,neg:'pvp'}; V.stk.vk=100; V.stk.vz=100; const t=V.tabs.find(x=>x.k==='p'); V.cur=t.id; t.lines=[]; window.__vt.open(); });
  await p.waitForTimeout(1300);
  const L=()=>p.evaluate(()=>{ const V=window.__vt.st(); return V.tabs.find(x=>x.id===V.cur).lines.map(l=>l.n+' x'+l.q+(l.val===true?' ✔':' ⏳')).join(' | '); });
  const toast=()=>p.evaluate(()=>document.getElementById('toast').textContent);
