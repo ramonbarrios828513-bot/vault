@@ -157,3 +157,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1635 · 9 dic · Lista de todos: botón «💵 Pagado» en cada fila (2 confirmaciones, respeta el aviso del control) y «↩️ quitar»; la fila pagada queda toda amarilla. Test t800.
 - v1636 · 10 dic · Lista de todos: botón «🖨️ Recibo» en cada fila (pregunta cómo imprimir, con o sin amonestación). Test t801.
 - v1637 · 10 dic · Lista de todos: tilde por fila + barra «☑️ Marcar todos / ⬜ Desmarcar / 🖨️ Imprimir recibos marcados (N)». Test t802.
+- v1638 · 10 dic · Arreglo: marcar/quitar pagado sube la hora de cambio (mt) del funcionario y lo marca para guardar; antes la copia de la nube podía pisar el pagado (caso Nancy). Test t803.
