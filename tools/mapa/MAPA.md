@@ -156,3 +156,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1634 · 9 dic · YA PROCESADOS: el ya PAGADO se ve amarillo con 💵 (leyenda 🟥/🟩/🟨). «Costo por sucursal» rediseñado: cuadro comparativo con color por sucursal, barra y %, compartidos en lista, tarjeta de color por sucursal con subtotales por grupo, 🖨️ Imprimir. Tests t798, t799.
 - v1635 · 9 dic · Lista de todos: botón «💵 Pagado» en cada fila (2 confirmaciones, respeta el aviso del control) y «↩️ quitar»; la fila pagada queda toda amarilla. Test t800.
 - v1636 · 10 dic · Lista de todos: botón «🖨️ Recibo» en cada fila (pregunta cómo imprimir, con o sin amonestación). Test t801.
+- v1637 · 10 dic · Lista de todos: tilde por fila + barra «☑️ Marcar todos / ⬜ Desmarcar / 🖨️ Imprimir recibos marcados (N)». Test t802.
