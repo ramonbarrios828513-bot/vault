@@ -155,3 +155,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1633 · 9 dic · Recibos: tilde «📝 Con su amonestación» (por defecto sí): recibo y su amonestación en la hoja siguiente; sin tilde solo recibo; «📝 Imprimir amonestaciones» sigue aparte. La amonestación la arma sola el sistema (llegadas tardías + salidas antes) y dice que la generó el sistema. Test t797.
 - v1634 · 9 dic · YA PROCESADOS: el ya PAGADO se ve amarillo con 💵 (leyenda 🟥/🟩/🟨). «Costo por sucursal» rediseñado: cuadro comparativo con color por sucursal, barra y %, compartidos en lista, tarjeta de color por sucursal con subtotales por grupo, 🖨️ Imprimir. Tests t798, t799.
 - v1635 · 9 dic · Lista de todos: botón «💵 Pagado» en cada fila (2 confirmaciones, respeta el aviso del control) y «↩️ quitar»; la fila pagada queda toda amarilla. Test t800.
+- v1636 · 10 dic · Lista de todos: botón «🖨️ Recibo» en cada fila (pregunta cómo imprimir, con o sin amonestación). Test t801.
