@@ -164,3 +164,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1643 · 10 dic · Recibo largo: si hay que achicarlo para que entre en una A4, primero se ensancha (194/zoom mm) y así ocupa todo el ancho de la hoja; pagaré al pie más compacto y con letra que acompaña al recibo.
 - v1644 · 10 dic · Recibo: usa todo el alto de la A4 (antes calculaba con 249 mm; ahora 274 mm útiles), letra hasta 15 px en recibos cortos y renglones estirados hasta llenar la hoja; también en los recibos largos achicados.
 - v1645 · 10 dic · Conciliado: botón «🧾 Recibo separado» (recibo sin el pagaré al pie, dice «pagaré firmado aparte»); el «🖨️ Recibo» sigue siendo híbrido (recibo + pagaré). Test t804.
+- v1646 · impresión: la hoja oculta de impresión ya no se borra a los 1,5 s (rompía la vista previa mientras la impresora se conectaba); se borra al terminar de imprimir (afterprint), en la próxima impresión o a los 10 min — qPrKeep()
