@@ -163,3 +163,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1642 · 10 dic · Recibo híbrido: al conciliar, el pagaré lleva N.º correlativo (cfg.pgrN) y se imprime al pie del recibo («✂ PAGARÉ forma parte de este recibo»); el recibo dice «Cubierto con pagaré N.º …». Pagaré suelto opcional. Test t804.
 - v1643 · 10 dic · Recibo largo: si hay que achicarlo para que entre en una A4, primero se ensancha (194/zoom mm) y así ocupa todo el ancho de la hoja; pagaré al pie más compacto y con letra que acompaña al recibo.
 - v1644 · 10 dic · Recibo: usa todo el alto de la A4 (antes calculaba con 249 mm; ahora 274 mm útiles), letra hasta 15 px en recibos cortos y renglones estirados hasta llenar la hoja; también en los recibos largos achicados.
+- v1645 · 10 dic · Conciliado: botón «🧾 Recibo separado» (recibo sin el pagaré al pie, dice «pagaré firmado aparte»); el «🖨️ Recibo» sigue siendo híbrido (recibo + pagaré). Test t804.
