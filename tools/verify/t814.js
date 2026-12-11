@@ -18,4 +18,11 @@ const setup=require('./rvlib.js');
  chk(await p.evaluate(()=>window.__tes.st().cfg.sol.list[0].est==='wa'),'estado enviado WA');
  await p.click('#tesoreria [data-sol="new"]'); await p.waitForTimeout(300); chk(await p.evaluate(()=>document.querySelector('#tesoreria [data-solf="prov"]').value==='') ,'nuevo vacío');
  await p.click('#tesoreria [data-sol="open"]'); await p.waitForTimeout(300); chk(await p.evaluate(()=>document.querySelector('#tesoreria [data-solf="prov"]').value==='PROVEEDOR X'),'abre guardado');
+ // v1660: ✉️ correo con elección (Gmail / Outlook / programa / copiar)
+ await p.fill('#tesoreria [data-solf="mail"]','compras@ejemplo.com'); await p.dispatchEvent('#tesoreria [data-solf="mail"]','change'); await p.waitForTimeout(300);
+ await p.evaluate(()=>window.__opened=[]); await p.click('#tesoreria [data-sol="mail"]'); await p.waitForTimeout(300);
+ chk(!!(await p.$('.sol-mail [data-solm="gm"]')),'aparece la elección de correo');
+ await p.click('.sol-mail [data-solm="gm"]'); await p.waitForTimeout(300);
+ const g=await p.evaluate(()=>window.__opened[0]||''); chk(/^https:\/\/mail\.google\.com\/mail\/\?view=cm&fs=1&to=compras%40ejemplo\.com&su=/.test(g)&&/PROVEEDOR%20X/.test(g),'Gmail con el escrito '+g.slice(0,90));
+ chk(!(await p.$('.sol-mail')),'se cierra la elección'); chk(await p.evaluate(()=>window.__tes.st().cfg.sol.list[0].est==='mail'),'estado enviado correo');
  console.log(ok?'✅ todo bien':'❌ falló'); await b.close(); })();
