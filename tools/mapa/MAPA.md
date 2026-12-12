@@ -191,3 +191,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1670 (12 dic): «📝 Agenda de tareas» también en el Inicio clásico (panel Trabajo, primer botón).
 - v1671 (12 dic): 🗄️ Copias automáticas EN LA CENTRAL (bk/…): foto cifrada de todo el Baúl por módulo; el dueño elige 📅 una por día (por defecto) / 🕐 una por hora / 💾 en cada guardado; últimas 14; 🔍 comparar con hoy (faltan/cambiaron/nuevos por módulo) y ⬇️ bajar archivo; copia antes de cambiar la contraseña. Menú y tarjeta de Inicio «🗄️ En la central». Test t823.
 - v1672 (12 dic): Agenda — cada tarea muestra «📝 Cargada el dd/mm/aaaa hh:mm por <usuario> en <aparato>», «✏️ Cambiada…» y «✅ Hecha… por… en…» (by/dev/mby/mdev/okBy/okDev/okW). window.__svDev y __accWho.
+- v1673 (12 dic): Agenda — «De otros módulos del Baúl» muestra resumen (cheques/pagos/legales con totales) y solo 5 líneas, con «▼ Mostrar más (N más)» / «▲ Mostrar menos».

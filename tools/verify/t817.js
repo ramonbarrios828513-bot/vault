@@ -22,6 +22,9 @@ const setup=require('./rvlib.js');
  await p.click('#agenda [data-agmn="a1"]'); await p.waitForTimeout(300); chk(await p.evaluate(()=>window.__agt.st().list.find(x=>x.id==='a1').f)>H.hoy,'pasa a mañana');
  // tarjeta y documento
  const txt=await p.evaluate(()=>document.querySelector('#agenda .agt-day').innerText); chk(/En 2 día\(s\) vence BANCO X/.test(txt),'aviso de tarjeta 2 días antes: '+txt.slice(0,300)); chk(/HOY VENCE Cédula de identidad/.test(txt),'documento vence hoy'); chk(/Cierre de BANCO X/.test(txt),'cierre de tarjeta');
+ // mostrar más / menos
+ await p.evaluate((H)=>{ const T=window.__tes.st(); T.ag=(T.ag||[]); for(let i=0;i<9;i++) T.ag.push({id:'z'+i,f:H.ayer2,con:'PAGO '+i,m:1000,est:'pend'}); window.__agt.draw(); },H);
+ const nb=await p.$('#agenda [data-agotros]'); chk(!!nb,'hay botón mostrar más'); if(nb){ const before=await p.evaluate(()=>document.querySelector('.agt-otros').innerText.split('\n').length); await nb.click(); await p.waitForTimeout(300); const after=await p.evaluate(()=>document.querySelector('.agt-otros').innerText.split('\n').length); chk(after>before,'mostrar más abre la lista '+before+'→'+after); }
  // filtro
  await p.click('#agenda [data-agfil="fug"]'); await p.waitForTimeout(250); chk(await p.evaluate((h)=>window.__agt.dia(h).every(x=>x.t.tipo==='fug'),H.hoy),'filtro fugaces'); await p.click('#agenda [data-agfil="all"]'); await p.waitForTimeout(250);
  // borrar con doble confirmación
