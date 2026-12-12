@@ -193,3 +193,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1672 (12 dic): Agenda — cada tarea muestra «📝 Cargada el dd/mm/aaaa hh:mm por <usuario> en <aparato>», «✏️ Cambiada…» y «✅ Hecha… por… en…» (by/dev/mby/mdev/okBy/okDev/okW). window.__svDev y __accWho.
 - v1673 (12 dic): Agenda — «De otros módulos del Baúl» muestra resumen (cheques/pagos/legales con totales) y solo 5 líneas, con «▼ Mostrar más (N más)» / «▲ Mostrar menos».
 - v1674 (12 dic): una clave que abre algún archivo viejo pero NO los datos guardados del aparato (VID) ya no entra ni cambia la clave del aparato («🚫 Esa clave no abre tus datos de este aparato: es una clave ANTERIOR»). Test t824 (ganchos __tEnc/__tMatPush solo con webdriver).
+- v1675 (12 dic): 🩺 Estado de la IA ya no dice «Todo bien» si la última prueba dio clave mala / sin crédito / sin permiso / sesión vencida (muestra el error); con clave propia no aparece la ❌ de «Familia».
