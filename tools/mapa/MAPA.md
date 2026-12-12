@@ -189,3 +189,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1668 (12 dic): una lista VACÍA («Funcionario: []», «Cheque: []»…) nunca se sube encima de una lista con datos de la central (se vuelve a lo de la central).
 - v1669 (12 dic): Planilla → ♻️ Copias de seguridad → «🔍 Comparar con hoy»: muestra funcionarios que faltan/sobran y qué cambió de cada uno (solo mirar). Test t822.
 - v1670 (12 dic): «📝 Agenda de tareas» también en el Inicio clásico (panel Trabajo, primer botón).
+- v1671 (12 dic): 🗄️ Copias automáticas EN LA CENTRAL (bk/…): foto cifrada de todo el Baúl por módulo; el dueño elige 📅 una por día (por defecto) / 🕐 una por hora / 💾 en cada guardado; últimas 14; 🔍 comparar con hoy (faltan/cambiaron/nuevos por módulo) y ⬇️ bajar archivo; copia antes de cambiar la contraseña. Menú y tarjeta de Inicio «🗄️ En la central». Test t823.
