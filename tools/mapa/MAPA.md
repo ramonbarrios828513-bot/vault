@@ -186,3 +186,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1665 (12 dic): aparato VACIADO (después de borrar el dato viejo) quedaba sin datos: el espejo creía «ya lo tengo» (known) y solo bajaba lo nuevo (since). Ahora svHas/svMissing detectan lo que falta y al entrar baja TODO; vbFix pone since=0. Test t819.
 - v1666 (12 dic): 🛡️ escudo de cambios en masa: si un aparato quiere subir >120 cambios de una vez (OPPO quiso subir 2842 tras vaciarse), no sube nada y pregunta: «↩ No subir: quedarme con lo de la CENTRAL (recomendado)» o «⬆️ Subirlos igual» (doble confirmación). Test t820.
 - v1667 (12 dic): tocar «⏳ Subiendo N cambio(s)» abre la lista de lo pendiente con «⬆️ Reintentar subir» o «↩ Descartar: quedarme con la CENTRAL» (doble confirmación). Test t821.
+- v1668 (12 dic): una lista VACÍA («Funcionario: []», «Cheque: []»…) nunca se sube encima de una lista con datos de la central (se vuelve a lo de la central).
