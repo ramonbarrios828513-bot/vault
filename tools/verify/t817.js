@@ -10,6 +10,7 @@ const setup=require('./rvlib.js');
  // fugaz rápida con Enter
  await p.click('#agenda [data-agq="fug"]'); await p.waitForTimeout(400); await p.fill('#agenda [data-agf="t"]','Llamar al técnico de la heladera'); await p.press('#agenda [data-agf="t"]','Enter'); await p.waitForTimeout(400);
  let L=await p.evaluate(()=>window.__agt.st().list.map(x=>x.tipo+':'+x.t+':'+x.f)); chk(L.length===1&&/^fug:Llamar/.test(L[0])&&L[0].endsWith(H.hoy),'fugaz de hoy '+L);
+ chk(/Cargada el \d\d\/\d\d\/\d{4}[^<]* por [\s\S]* en (Notebook|Computadora|Celular|Mac)/.test(await p.evaluate(()=>document.querySelector('#agenda .agt-day').innerText)),'muestra cuándo, quién y en qué aparato');
  // esporádico atrasado (hace 2 días) → aparece hoy como atrasado
  await p.evaluate((H)=>{ const S=window.__agt.st(); S.list.push({id:'a1',t:'Pagar la patente',tipo:'esp',f:H.ayer2,pri:1,rep:'',ok:0}); S.list.push({id:'a2',t:'Leer la Biblia en familia',tipo:'per',f:H.ayer2,pri:2,rep:'d',okD:{}}); window.__agt.draw(); },H);
  let D=await p.evaluate((h)=>window.__agt.dia(h).map(x=>x.t.id+(x.late?'L':'')),H.hoy); chk(D.includes('a1L')&&D.includes('a2'),'atrasada pasa a hoy y rutina diaria '+D);
