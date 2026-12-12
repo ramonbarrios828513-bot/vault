@@ -188,3 +188,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1667 (12 dic): tocar «⏳ Subiendo N cambio(s)» abre la lista de lo pendiente con «⬆️ Reintentar subir» o «↩ Descartar: quedarme con la CENTRAL» (doble confirmación). Test t821.
 - v1668 (12 dic): una lista VACÍA («Funcionario: []», «Cheque: []»…) nunca se sube encima de una lista con datos de la central (se vuelve a lo de la central).
 - v1669 (12 dic): Planilla → ♻️ Copias de seguridad → «🔍 Comparar con hoy»: muestra funcionarios que faltan/sobran y qué cambió de cada uno (solo mirar). Test t822.
+- v1670 (12 dic): «📝 Agenda de tareas» también en el Inicio clásico (panel Trabajo, primer botón).
