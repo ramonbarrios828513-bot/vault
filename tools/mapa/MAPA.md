@@ -275,3 +275,9 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - En 🧾 Gestión de cheques (filtro «Pagado»), cada cheque pagado del banco muestra el botón «➖ Se descuenta del saldo · cambiar» o «🚫 NO se descuenta del saldo · cambiar».
 - Al tocarlo pregunta con el saldo ahora → queda en. Si el cheque es anterior al último saldo real, avisa que no cambia el saldo (el saldo real manda).
 - Queda en el registro (hist). Prueba: t856.
+
+## v1715 · 15 dic — Lo cargado SIN CONEXIÓN no lo pisa la central · ♻️ recuperar cheques pagados perdidos
+- Causa: al reconectar, svStart rearmaba cada módulo solo con lo de la central y pisaba lo cambiado sin conexión en registros que ya existían (ej.: cheques A pagar → Pagado).
+- Ahora: huella `sv-h` (solo hashes) de lo que aparato y central tenían igual. Al reconectar, lo que cambió este aparato y la central no tocó queda y se sube. En cheques gana el cambio más reciente (c.u). Si los dos cambiaron, queda la central y lo propio se guarda aparte (`sv-resc`) → cuadro «🛟 Usar la mía / Dejar la de la central».
+- svCheck ya no descarta lo pendiente de subir (antes, a los 3 min, ganaba la central).
+- ♻️ Aviso arriba de Tesorería: cheques que el registro (hist) dice «✅ Debitado y pagado» y hoy están «A pagar». Se recuperan con fecha de débito y «¿descontar del saldo?», con doble confirmación, o «No es un pago». Prueba: t857.
