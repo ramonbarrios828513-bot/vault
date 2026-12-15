@@ -224,3 +224,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1701 · 15 dic
 - Saldos diarios: lista «🟰 Es el saldo / ➕ SUMAR (depósito) / ➖ RESTAR (retiro)» junto al monto (en Android el teclado no tiene «+»), pregunta «Saldo ahora → Queda en» antes de guardar. Actualizar todas juntas: botón ➕ por cuenta (forma rápida) y 💵 Depósito con N.º de boleta (forma completa, movimiento del banco). Prueba t848.
+
+## v1702 · 15 dic
+- Saldos: «🚫 Desvincular» pide doble confirmación y queda dentro de «⋯»; aviso «🚫 Cuentas desvinculadas ↩️ Reactivar» en Saldos diarios y en Actualizar todas juntas (antes solo en Proveedores → Mis empresas). Actualizar todas juntas en tarjetas compactas de 2 líneas (cuenta + saldo de hoy · ➕ 💵 monto · ⋯), letra más chica y nítida, monto con separador de miles. «⚡ Cargar rápido»: cuenta en lista con su saldo, Sumar/Restar, «queda X» en vivo. Pruebas t848, t849 (t842 ajustada al nuevo botón 💵).

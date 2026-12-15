@@ -16,7 +16,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const det=await p.evaluate(()=>{ const d=document.querySelector('.ico-ov tr.tx-det'); if(d) d.querySelector('details').open=true; return d?d.innerText.replace(/\s+/g,' '):''; }); ok(/QUIMFA/.test(det),'«🧾» muestra el cheque pagado en la cuenta: '+det.slice(0,140));
  await p.evaluate(()=>{ const x=document.querySelector('.ico-ov [data-ndc="q1"]'); x.click(); }); await p.waitForTimeout(700);
  ok(await sal()===23511893,'al tildar «descontar» baja 10.000.000: '+await sal());
- await p.evaluate(()=>{ const r=[...document.querySelectorAll('.ico-ov #txST tr[data-row]')].find(x=>/Basa-G/.test(x.textContent)); r.querySelector('[data-s="mv"]').click(); }); await p.waitForTimeout(500);
+ await p.evaluate(()=>{ const r=[...document.querySelectorAll('.ico-ov #txST tr[data-row]')].find(x=>/Basa-G/.test(x.textContent)); r.querySelector('[data-s="mv"]:not([data-dep])').click(); }); await p.waitForTimeout(500);
  await p.evaluate(()=>{ const o=[...document.querySelectorAll('.ico-ov')].pop(); const m=o.querySelector('[data-k="m"]'); m.value='220000'; m.dispatchEvent(new Event('input',{bubbles:true})); const b=o.querySelector('[data-tx="ok"]')||[...o.querySelectorAll('button')].find(x=>/Guardar/.test(x.textContent)); b.click(); }); await p.waitForTimeout(700);
  for(let k=0;k<2;k++){ await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes]'); y&&y.click(); }); await p.waitForTimeout(300); }
  ok(await sal()===23291893,'🏦 Chequera 220.000 descontada del saldo: '+await sal());
