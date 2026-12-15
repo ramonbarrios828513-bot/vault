@@ -227,3 +227,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1702 · 15 dic
 - Saldos: «🚫 Desvincular» pide doble confirmación y queda dentro de «⋯»; aviso «🚫 Cuentas desvinculadas ↩️ Reactivar» en Saldos diarios y en Actualizar todas juntas (antes solo en Proveedores → Mis empresas). Actualizar todas juntas en tarjetas compactas de 2 líneas (cuenta + saldo de hoy · ➕ 💵 monto · ⋯), letra más chica y nítida, monto con separador de miles. «⚡ Cargar rápido»: cuenta en lista con su saldo, Sumar/Restar, «queda X» en vivo. Pruebas t848, t849 (t842 ajustada al nuevo botón 💵).
+
+## v1703 · 15 dic
+- 🔗 Stock compartido entre aparatos de la misma sucursal: la caja principal (la que tiene el stock) publica el stock real y la hora; cada aparato publica lo vendido en esa sucursal después de esa hora y todos lo restan. Un ingreso no pierde lo vendido por otros; un inventario contado manda. No restan: anuladas, sucursal de pruebas y ventas 🧪 (interruptor por aparato en ☁️ Cajas en la central; marca las ventas desde que se prende). Las de prueba igual suben a la central y se ven aparte. Panel muestra el rol: 💻 CAJA PRINCIPAL / 📱 VENDEDOR EXTERNO. Arreglo: el aviso a la central al guardar la caja (v1690) no corría porque se envolvía save antes de definirla. Prueba t850.
