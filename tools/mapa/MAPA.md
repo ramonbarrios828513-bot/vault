@@ -319,3 +319,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - «2 · FALTA DEPOSITAR» decía «⚠️ sin dato» y «Qué hacer hoy» se bloqueaba por los 3 atrasados. Ahora, si el saldo real de ESE banco se cargó hoy, los atrasados que siguen «A pagar» cuentan como pendientes confirmados (tesFiable).
 - «DISPONIBLE DE VERDAD» pasadas las 17 h: «PARA MAÑANA MIÉ 16/12» = plata real − retenido − lo que vence mañana (−26.453.312 en el caso real).
 - tesCob (pico 30 días / rojo 6 meses / gráfico): lo atrasado y lo de hoy sin debitar cae en el próximo cobro, no «hoy». Prueba: t863.
+
+## v1724 · 15 dic — Cheques propios adelantados: estado y separados
+- Cada adelantado muestra ESTADO (✅ Debitado dd/mm o ⏳ A pagar). Primero «⏳ FALTAN PAGAR · n · ₲», después «✅ YA DEBITADOS · n · ₲». Tarjetas: «⏳ Falta cubrir en el banco» (solo pendientes) y «✅ Ya debitados». Prueba: t864.
