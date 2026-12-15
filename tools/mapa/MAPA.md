@@ -218,3 +218,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1697 · 15 dic · 💵 Descuento de cheques: nueva sección «💸 Cheques propios adelantados» con cada cheque adelantado (entidad, monto, te entregaron, costo, días, % mensual, ✏️) y totales. t844 ampliado.
 - v1698 · 15 dic · 🧾 Cargar/editar cheque: «¿Para qué es este cheque?» (🛒 Pago de mercaderías / 💸 Descuento o adelanto de cheque / 📄 Otro); si es descuento aparecen ahí mismo entidad, monto que te entregaron y fecha (con el costo calculado); en Cheques a pagar avisa si falta cargar lo entregado. t844 ampliado.
 - v1699 · 15 dic · 📒 Cargar chequera: «💰 Costo de la chequera ₲», «¿Descontar del banco?» y fecha → se anota como gasto del banco «Chequera N1–N2» que mueve o no el saldo (se ve en 🧾 de Saldos reales). Prueba t845.
+
+## v1700 · 15 dic
+- Tesorería: cartel rojo «🔴 FALTA DEPOSITAR HOY ₲ X» en la tarjeta del banco (Cheques a pagar, Saldos diarios, Saldo de cada banco hoy) cuando el saldo no alcanza para los cheques de hoy y atrasados; si alcanza, «👍 Alcanza · sobran ₲ X». Calendario: «🔴 Falta depositar: ₲ X» con el monto exacto. Prueba t846.
