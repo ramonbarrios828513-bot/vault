@@ -1,0 +1,23 @@
+// v1704 · tarjeta de Saldos diarios con 🟰 Corregir saldo · ➕ Sumar depósito · ➖ Restar (cuenta ya elegida, «queda en» en vivo, confirma y guarda)
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+const yes=async p=>{ await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes]'); y&&y.click(); }); await p.waitForTimeout(500); };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:390,height:844}});
+ await p.evaluate(()=>{ const T=window.__tes.st(); T.sal.push({cta:'Basa-G',f:'2026-12-15',h:'10:55',m:21000000}); window.__tes.ui.tab='sal'; window.__tes.open(); }); await p.waitForTimeout(1200);
+ ok(await p.evaluate(()=>document.querySelectorAll('#tesoreria [data-sq][data-c="Basa-G"]').length===3),'3 botones en la tarjeta de Basa-G');
+ const last=()=>p.evaluate(()=>{ const L=window.__tes.st().sal.filter(x=>x.cta==='Basa-G'); return L[L.length-1].m; });
+ await p.evaluate(()=>document.querySelector('#tesoreria [data-sq="="][data-c="Basa-G"]').click()); await p.waitForTimeout(400);
+ await p.type('#tesSqM','61701893'); await p.waitForTimeout(200);
+ ok(/Queda en: ₲ 61\.701\.893/.test(await p.evaluate(()=>document.getElementById('tesSqR').innerText)),'🟰 muestra «Queda en 61.701.893»');
+ await p.evaluate(()=>document.querySelector('[data-q="ok"]').click()); await p.waitForTimeout(300); await yes(p);
+ ok(await last()===61701893,'corrigió a 61.701.893');
+ await p.evaluate(()=>document.querySelector('#tesoreria [data-sq="+"][data-c="Basa-G"]').click()); await p.waitForTimeout(400);
+ await p.type('#tesSqM','21000000'); await p.fill('#tesSqN','555'); await p.waitForTimeout(200);
+ ok(/82\.701\.893/.test(await p.evaluate(()=>document.getElementById('tesSqR').innerText)),'➕ muestra 61.701.893 + 21.000.000 = 82.701.893');
+ await p.screenshot({path:'/tmp/claude-0/t851.png'});
+ await p.evaluate(()=>document.querySelector('[data-q="ok"]').click()); await p.waitForTimeout(300); await yes(p);
+ ok(await last()===82701893,'sumó el depósito');
+ ok(await p.evaluate(()=>/boleta 555/.test(window.__tes.st().sal.slice(-1)[0].nota)),'anotó la boleta');
+ await p.evaluate(()=>document.querySelector('#tesoreria [data-sq="-"][data-c="Basa-G"]').click()); await p.waitForTimeout(400);
+ await p.type('#tesSqM','1701893'); await p.evaluate(()=>document.querySelector('[data-q="ok"]').click()); await p.waitForTimeout(300); await yes(p);
+ ok(await last()===81000000,'➖ restó');
+ ok(!errs.length,'sin errores '+errs.join('|')); console.log(fail?'❌ t851':'✅ t851'); await b.close(); })();

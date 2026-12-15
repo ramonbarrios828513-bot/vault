@@ -230,3 +230,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1703 · 15 dic
 - 🔗 Stock compartido entre aparatos de la misma sucursal: la caja principal (la que tiene el stock) publica el stock real y la hora; cada aparato publica lo vendido en esa sucursal después de esa hora y todos lo restan. Un ingreso no pierde lo vendido por otros; un inventario contado manda. No restan: anuladas, sucursal de pruebas y ventas 🧪 (interruptor por aparato en ☁️ Cajas en la central; marca las ventas desde que se prende). Las de prueba igual suben a la central y se ven aparte. Panel muestra el rol: 💻 CAJA PRINCIPAL / 📱 VENDEDOR EXTERNO. Arreglo: el aviso a la central al guardar la caja (v1690) no corría porque se envolvía save antes de definirla. Prueba t850.
+
+## v1704 · 15 dic
+- Saldos diarios: cada tarjeta de banco con 🟰 Corregir saldo · ➕ Sumar depósito (con N.º de boleta) · ➖ Restar → cuadrito con la cuenta ya elegida, «Saldo ahora» y «Queda en» en vivo, confirma y guarda. Al reactivar una cuenta, el aviso indica usar «🟰 Corregir saldo». Prueba t851.
