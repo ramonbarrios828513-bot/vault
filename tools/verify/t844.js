@@ -17,5 +17,8 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  const row=await p.evaluate(()=>{ const r=[...document.querySelectorAll('#tesoreria .tes-t tr')].find(x=>/PRESTAMO RAMON/.test(x.innerText)); return r?r.innerText.replace(/\s+/g,' '):''; });
  ok(/Te entregaron ₲ 27\.000\.000/.test(row) && /costo ₲ 3\.000\.000/.test(row),'en Cheques a pagar se ve el costo del adelanto: '+row.slice(0,160));
  ok(await p.evaluate(()=>!!document.querySelector('#tesoreria [data-tesed="p1"]')),'cada cheque tiene ✏️ para editar ahí mismo');
+ await p.evaluate(()=>{ window.__tes.ui.tab='dsc'; window.__tes.open(); }); await p.waitForTimeout(800);
+ const dv=await p.evaluate(()=>document.getElementById('tesoreria').innerText.replace(/\s+/g,' '));
+ ok(/Cheques propios adelantados \(1\)/.test(dv) && /PRESTAMO RAMON/.test(dv) && /3\.000\.000/.test(dv),'en «💵 Descuento de cheques» aparece la lista de cheques propios adelantados con su costo');
  ok(!errs.length,'sin errores '+errs.join('|'));
  console.log(fail?'❌ t844':'✅ t844'); await b.close(); })();
