@@ -238,3 +238,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Caja en PASOS: ① Turno (abrir caja / caja del turno: inicio, billetes, remesa, cierre; en el celular una línea que se abre al tocar) → ② Desde dónde vendo (sucursal, productos y avisos) → ③ Venta → 🧰 Herramientas. La caja del turno ya no queda escondida en Herramientas.
 - ⚖️ Ajustar billetes de la caja durante el turno: se cuenta lo que hay de verdad; detecta cambio de billetes (misma plata) o faltante/sobrante; pide autorización y motivo, imprime comprobante y queda en 🔎 Análisis de ajustes. Botón del inicio: «Inicio del turno: ver lo cargado / corregir».
 - Aviso de configuración más claro («Una sola vez… ☁️ Usar los de la caja principal (recomendado)»). Pruebas t852, t853.
+
+## v1706 · 15 dic
+- Cuentas: el estado de cada cuenta (activa / desvinculada / ya no existe) se guarda con su hora (cfg.ctaSt) y al espejar gana el cambio más nuevo de CADA cuenta. Antes la lista entera del otro aparato pisaba la reactivación (Basa-G volvía a quedar desvinculada). Botón «🗑️ Ya no existe» en el aviso de desvinculadas (doble confirmación, historial guardado, se recupera en Mis empresas). Prueba t854.
