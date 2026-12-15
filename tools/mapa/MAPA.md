@@ -314,3 +314,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Antes el Calendario/Panel de control mostraba ₲ 6.453.312 (ya le sumaba la venta del día, cfg.ventaDia ₲ 20 M) y Saldos/Cheques a pagar ₲ 26.453.312.
 - Ahora en todos: número grande = con lo que hay hoy en el banco; abajo «💵 Venta promedio que entra: ₲ 20.000.000 (la plata que se recoge mañana de la venta de hoy) → con esa venta sigue faltando ₲ 6.453.312» (o «alcanza»). tesFaltaDia / tesVentaTxt; pcSt; tesSalFalta; tarjetas y resumen de Cheques a pagar.
 - Calendario: pasadas las 17 h el día de hoy ya no muestra falta (se mira el próximo cobro). Prueba: t861.
+
+## v1723 · 15 dic — Panel corregido (dueño: «no me parece correcto»)
+- «2 · FALTA DEPOSITAR» decía «⚠️ sin dato» y «Qué hacer hoy» se bloqueaba por los 3 atrasados. Ahora, si el saldo real de ESE banco se cargó hoy, los atrasados que siguen «A pagar» cuentan como pendientes confirmados (tesFiable).
+- «DISPONIBLE DE VERDAD» pasadas las 17 h: «PARA MAÑANA MIÉ 16/12» = plata real − retenido − lo que vence mañana (−26.453.312 en el caso real).
+- tesCob (pico 30 días / rojo 6 meses / gráfico): lo atrasado y lo de hoy sin debitar cae en el próximo cobro, no «hoy». Prueba: t863.
