@@ -247,3 +247,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1708 · 15 dic
 - Cuentas: el estado con hora solo se anota cuando se decide a mano (Reactivar / Desvincular / Ya no existe). La v1706 anotaba solo el estado viejo de otro aparato (notebook) y el espejo lo traía de vuelta; esas marcas automáticas ya no mandan. Prueba t854 ampliada.
+
+## v1709 · 15 dic
+- «🗑️ Ya no existe»: doble confirmación sin dos cuadros seguidos (1.er toque → «⚠️ Tocá otra vez para confirmar», 2.º toque → un solo «Sí»). En el OPPO el segundo cuadro seguido se cerraba solo y la cuenta no se sacaba. Prueba t854 ampliada.
