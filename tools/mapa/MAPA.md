@@ -305,3 +305,7 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 ## v1720 · 15 dic — «Falta depositar» inteligente: pasadas las 17 h mira MAÑANA; desde las 00:00, HOY
 - tesCorteLbl() / tesSalFalta(): «🔴 PARA MAÑANA mié 16/12 FALTA DEPOSITAR ₲ X» con detalle (atrasados sin debitar + los que vencen ese día − saldo en el banco). Antes de las 17 h (y desde las 00:00): «HOY».
 - Aplicado en: Saldos diarios, Cheques a pagar (tarjetas), Panel (🔴 2 · FALTA DEPOSITAR), tablero «Saldo de cada banco», Calendario del mes y Agenda de tareas (los atrasados se ven en el próximo cobro). El Panel de control ya lo hacía (v1415). Prueba: t861.
+
+## v1721 · 15 dic — Cheques a pagar: siempre arranca por vencimiento (el más viejo primero) · atrasados y del día en grupos
+- El orden «💰 Monto» dura solo mientras mirás (TES_UI.apOrd); al entrar, siempre «📅 Vencimiento». El activo lleva ✅.
+- En el día del cobro: «⏰ ATRASADOS — vencieron antes y todavía no se cobraron · N · ₲» y «📅 VENCEN EL MIÉ 16/12 · N · ₲». Filas del día en azul suave (no negro). Prueba: t862.
