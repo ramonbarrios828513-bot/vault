@@ -268,3 +268,5 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Prendida: la cámara queda siempre leyendo (BarcodeDetector o ZXing); al ver una barra (2 lecturas iguales, EAN válida) muestra el precio solo, con pitido; no repite el mismo código por 6 s.
 - Vista chica de la cámara abajo a la derecha. Al salir del verificador se apaga.
 - t855 ampliado.
+
+## v1713 · 15 dic · El verificador (#vfOv) y la cámara (#barCamOv) no cuentan como «pantalla tapada» en el informe de botones (son pantallas completas a propósito).
