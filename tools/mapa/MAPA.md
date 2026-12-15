@@ -284,3 +284,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1716 · 15 dic — 🛟 «Volver a dejarlos como estaban» no respondía
 - El escucha de «📥 Recibir compra» (captura, [data-rec]) frenaba los botones de Tesorería data-rec all/selall/mark. Ahora los deja pasar. Prueba: t858.
+
+## v1717 · 15 dic — Cheques a pagar: resumen, cuentas desvinculadas con cheques, ✅ cheques ya pagados
+- Arriba: «💳 A pagar hoy (con atrasados)» vs «🏦 Saldo en los bancos» y «🔴 Falta depositar».
+- Si una cuenta tiene cheques a pagar pero está desvinculada (ej.: Basa-G), aviso con ↩️ Reactivar ahí mismo.
+- «✅ CHEQUES YA PAGADOS · revisar y corregir» (desplegable): filtro Mes / Desde–Hasta (fecha de débito) / Banco / búsqueda + atajos Hoy, 7 días, Este mes, Mes anterior, Todo. Por cheque: ✏️ Editar, ESTADO y ➖/🚫 descuenta. Prueba: t859.
