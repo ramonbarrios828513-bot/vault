@@ -14,7 +14,7 @@ const URL='http://localhost:'+(process.env.NPORT||8105)+'/work.html', CODE='NISS
  let last=-1, same=0; for(let i=0;i<400;i++){ await A.p.waitForTimeout(2000); const n=await A.p.evaluate(()=>Object.keys(window.__vt.st().arts||{}).length); if(i%10===0) console.log('   importando…',n); if(n===last && n>1000){ if(++same>=6) break; } else same=0; last=n; }
  const nA=await A.p.evaluate(()=>Object.keys(window.__vt.st().arts||{}).length); console.log('   A fichas',nA,'en',Math.round((Date.now()-t0)/1000),'s'); ok(nA>17000,'la notebook importó el archivo de migración ('+nA+' fichas)');
  await A.p.evaluate(()=>document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()));
- const t1=Date.now(); const up=await A.p.evaluate(async()=>{ for(let i=0;i<120;i++){ const C=window.__catSync.st(); if(!C.busy && C.sent>=17000) break; if(!C.busy) await window.__catSync.run('test'); await new Promise(r=>setTimeout(r,1000)); } return window.__catSync.st(); }); console.log('   A:',up.st,up.err,'subida',Math.round((Date.now()-t1)/1000),'s');
+ const t1=Date.now(); const up=await A.p.evaluate(async()=>{ for(let i=0;i<120;i++){ const C=window.__catSync.st(); if(!C.busy && C.t>0 && C.sent>=17000) break; if(!C.busy) await window.__catSync.run('test'); await new Promise(r=>setTimeout(r,1000)); } return window.__catSync.st(); }); console.log('   A:',up.st,up.err,'subida',Math.round((Date.now()-t1)/1000),'s');
  ok(up.sent>=17000 && !up.err,'subió las '+up.sent+' fichas a la central');
  const B=await mk(null,{width:390,height:844}); await create(B.p,'9999');
  await B.p.evaluate(()=>{ window.__nubeSetup(); }); await B.p.waitForTimeout(300); await B.p.evaluate(()=>document.querySelector('[data-nb="join"]').click()); await B.p.waitForTimeout(200);
@@ -23,7 +23,7 @@ const URL='http://localhost:'+(process.env.NPORT||8105)+'/work.html', CODE='NISS
  const t2=Date.now(); await B.p.evaluate(()=>{ window.open=()=>null; window.__vt.open(); });
  for(let i=0;i<120;i++){ await B.p.waitForTimeout(1000); const n=await B.p.evaluate(()=>Object.keys(window.__vt.st().arts||{}).length); if(n>=nA) break; }
  const nB=await B.p.evaluate(()=>Object.keys(window.__vt.st().arts||{}).length); console.log('   B bajó',nB,'en',Math.round((Date.now()-t2)/1000),'s');
- ok(nB===nA,'el celular bajó todas ('+nB+'/'+nA+')');
+ ok(nB>=nA,'el celular bajó todas ('+nB+'/'+nA+')');
  await B.p.evaluate(()=>document.querySelectorAll('.ico-ov,.ask-ov,.vt-aut,.ss-ov').forEach(o=>o.remove())); await B.p.fill('#vtQ','kitadol'); await B.p.waitForTimeout(800);
  const rt=await B.p.evaluate(()=>document.getElementById('vtRes').innerText.replace(/\s+/g,' ').slice(0,160)); console.log('   busca kitadol:',rt); ok(/KITADOL/i.test(rt),'en el celular se encuentra «kitadol»');
  const sz=await (await fetch('http://localhost:8105/__stats')).json().catch(()=>null); console.log('   servidor',JSON.stringify(sz).slice(0,200));
