@@ -244,3 +244,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1707 · 15 dic
 - Cuentas: el estado con hora de cada cuenta (ctaSt) se aplica cada vez que se lee Tesorería, así una marca vieja que traiga el espejo (desvinculada / eliminada) no vuelve atrás lo que decidiste. Prueba t854 ampliada.
+
+## v1708 · 15 dic
+- Cuentas: el estado con hora solo se anota cuando se decide a mano (Reactivar / Desvincular / Ya no existe). La v1706 anotaba solo el estado viejo de otro aparato (notebook) y el espejo lo traía de vuelta; esas marcas automáticas ya no mandan. Prueba t854 ampliada.

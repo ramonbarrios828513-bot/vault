@@ -15,4 +15,9 @@ const yes=async p=>{ await p.evaluate(()=>{ const y=document.querySelector('.ask
  ok(g.gone&&g.hist&&!g.ban,'🗑️ Ueno-R ya no aparece en el aviso y su historial queda guardado '+JSON.stringify(g));
  await p.evaluate(()=>{ const T=window.__memcGet().tes; T.cfg.ctaOff['Basa-G']='2026-12-15'; delete T.cfg.ctaGone['Ueno-R']; /* el espejo trae marcas viejas sueltas */ window.__tes.open(); }); await p.waitForTimeout(500);
  ok(await p.evaluate(()=>!document.querySelector('#tesoreria [data-ctaon="Basa-G"]') && !document.querySelector('#tesoreria [data-ctaon="Ueno-R"]')),'aunque el espejo traiga una marca vieja, manda el estado con hora (Basa-G activa, Ueno-R eliminada)');
+ await p.evaluate(()=>{ const T=window.__memcGet().tes; T.cfg.ctaSt['Basa-G'].st='off'; T.cfg.ctaSt['Basa-G'].t=1; delete T.cfg.ctaSt['Basa-G'].m; T.cfg.ctaOff['Basa-G']='2026-12-15'; window.__tes.open(); }); await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>!!document.querySelector('#tesoreria [data-ctaon="Basa-G"]')),'una marca automática vieja no manda: se ve lo que hay (desvinculada) hasta que se decida a mano');
+ await p.evaluate(()=>document.querySelector('#tesoreria [data-ctaon="Basa-G"]').click()); await p.waitForTimeout(300); await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes]'); y&&y.click(); }); await p.waitForTimeout(400);
+ await p.evaluate(()=>{ const T=window.__memcGet().tes; T.cfg.ctaOff['Basa-G']='2026-12-15'; window.__tes.open(); }); await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>!document.querySelector('#tesoreria [data-ctaon="Basa-G"]')),'reactivada a mano: aunque vuelva la marca vieja, sigue activa');
  ok(!errs.length,'sin errores '+errs.join('|')); console.log(fail?'❌ t854':'✅ t854'); await b.close(); })();
