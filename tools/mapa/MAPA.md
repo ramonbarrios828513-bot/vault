@@ -270,3 +270,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - t855 ampliado.
 
 ## v1713 · 15 dic · El verificador (#vfOv) y la cámara (#barCamOv) no cuentan como «pantalla tapada» en el informe de botones (son pantallas completas a propósito).
+
+## v1714 · 15 dic — Cheque pagado: cambiar «se descuenta / no se descuenta» del saldo
+- En 🧾 Gestión de cheques (filtro «Pagado»), cada cheque pagado del banco muestra el botón «➖ Se descuenta del saldo · cambiar» o «🚫 NO se descuenta del saldo · cambiar».
+- Al tocarlo pregunta con el saldo ahora → queda en. Si el cheque es anterior al último saldo real, avisa que no cambia el saldo (el saldo real manda).
+- Queda en el registro (hist). Prueba: t856.
