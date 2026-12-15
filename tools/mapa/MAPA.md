@@ -221,3 +221,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1700 · 15 dic
 - Tesorería: cartel rojo «🔴 FALTA DEPOSITAR HOY ₲ X» en la tarjeta del banco (Cheques a pagar, Saldos diarios, Saldo de cada banco hoy) cuando el saldo no alcanza para los cheques de hoy y atrasados; si alcanza, «👍 Alcanza · sobran ₲ X». Calendario: «🔴 Falta depositar: ₲ X» con el monto exacto. Prueba t846.
+
+## v1701 · 15 dic
+- Saldos diarios: lista «🟰 Es el saldo / ➕ SUMAR (depósito) / ➖ RESTAR (retiro)» junto al monto (en Android el teclado no tiene «+»), pregunta «Saldo ahora → Queda en» antes de guardar. Actualizar todas juntas: botón ➕ por cuenta (forma rápida) y 💵 Depósito con N.º de boleta (forma completa, movimiento del banco). Prueba t848.

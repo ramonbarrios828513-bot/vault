@@ -1,0 +1,24 @@
+// v1701 · en Android no hay «+»: ➕ SUMAR / ➖ RESTAR en Saldos diarios (lista) y botón ➕ por cuenta en «Actualizar todas juntas»
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+const yes=async p=>{ for(let k=0;k<2;k++){ await p.evaluate(()=>{ const y=document.querySelector('.ask-ov [data-ak=yes]'); y&&y.click(); }); await p.waitForTimeout(400); } };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:390,height:844}});
+ await p.evaluate(()=>{ const T=window.__tes.st(); T.sal.push({cta:'Basa-G',f:'2026-12-14',m:61701893}); window.__tes.ui.tab='sal'; window.__tes.open(); }); await p.waitForTimeout(1200);
+ ok(await p.evaluate(()=>!!document.getElementById('tesSOp')),'lista ➕ Sumar / ➖ Restar junto al monto');
+ await p.evaluate(()=>{ document.getElementById('tesSC').value='Basa-G'; document.getElementById('tesSOp').value='+'; }); await p.fill('#tesSM','21000000');
+ await p.evaluate(()=>document.querySelector('[data-tes="salAdd"]').click()); await p.waitForTimeout(400);
+ const q=await p.evaluate(()=>{ const a=document.querySelector('.ask-ov'); return a?a.innerText.replace(/\s+/g,' '):''; }); ok(/Queda en: ₲ 82\.701\.893/.test(q),'pregunta antes: '+q.slice(0,120));
+ await yes(p);
+ let m=await p.evaluate(()=>{ const L=window.__tes.st().sal; return L[L.length-1]; }); ok(m.m===82701893,'queda 61.701.893 + 21.000.000 = 82.701.893 ('+m.m+') nota: '+m.nota);
+ await p.evaluate(()=>{ document.getElementById('tesSC').value='Basa-G'; document.getElementById('tesSOp').value='='; }); await p.fill('#tesSM','50000000');
+ await p.evaluate(()=>document.querySelector('[data-tes="salAdd"]').click()); await p.waitForTimeout(400);
+ m=await p.evaluate(()=>{ const L=window.__tes.st().sal; return L[L.length-1]; }); ok(m.m===50000000,'«Es el saldo» reemplaza como siempre');
+ await p.evaluate(()=>document.querySelector('#tesoreria [data-tx2="sal"]').click()); await p.waitForTimeout(600);
+ const idx=await p.evaluate(()=>[...document.querySelectorAll('#txST tr[data-row]')].findIndex(x=>/Basa-G/.test(x.textContent)));
+ await p.evaluate(i=>document.querySelector('#txST [data-s="sum"][data-i="'+i+'"]').click(),idx); await p.fill('#txST tr[data-row="'+idx+'"] input[data-sc]','1000000'); await p.waitForTimeout(300);
+ ok(/queda: 51\.000\.000/.test(await p.evaluate(i=>document.querySelectorAll('#txST tr[data-row]')[i].innerText,idx)),'botón ➕ muestra «queda 51.000.000»');
+ await p.evaluate(()=>document.querySelector('.ico-ov [data-s="ok"]').click()); await p.waitForTimeout(500); await yes(p);
+ m=await p.evaluate(()=>{ const L=window.__tes.st().sal.filter(x=>x.cta==='Basa-G'); return L[L.length-1]; }); ok(m.m===51000000,'guarda 51.000.000 ('+m.m+')');
+ await p.evaluate(()=>window.__tes.open()); await p.waitForTimeout(500); await p.evaluate(()=>document.querySelector('#tesoreria [data-tx2="sal"]').click()); await p.waitForTimeout(600);
+ await p.evaluate(i=>document.querySelector('#txST [data-s="mv"][data-dep="1"][data-i="'+i+'"]').click(),idx); await p.waitForTimeout(500);
+ const fv=await p.evaluate(()=>{ const ov=[...document.querySelectorAll('.ico-ov')].pop(); return ov.innerText.replace(/\s+/g,' '); }); ok(/Depósito al banco/.test(fv)&&/N\.º de boleta/.test(fv),'💵 abre «Depósito al banco» con N.º de boleta');
+ ok(!errs.length,'sin errores '+errs.join('|')); console.log(fail?'❌ t848':'✅ t848'); await b.close(); })();
