@@ -296,3 +296,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - 🧾 Ver tickets: por venta «🔁 Corregir» y «📲 Mandar», y «📋 Correcciones».
 - 🔁 Corregir: forma de pago (mismo total → 📝 corrección sin anular; o 🚫 siempre anular, V.pr.corrModo, lo cambia el dueño) · cambia el total → anula + factura nueva ligada (ref) · ↩️ devolución / 🚫 anular toda: stock y lotes vuelven; dinero 🎟️ vale de compra (favor del cliente + V.vales) o 💵 devolver. PIN de quien autoriza, motivo, V.corrs.
 - La venta ahora guarda el costo de cada renglón (para recalcular igual). Diseño: claude/delivery-cobro-y-correcciones.md. Prueba: t860.
+
+## v1719 · 15 dic — Debitado y pagado: fecha de débito por defecto HOY · pagados agrupados por día
+- Caso real: QUIMFA ₲ 14.933.153 se debitó el 15/12 pero el cuadro trajo la fecha del cheque (14/12) → quedó antes del último saldo real y no se restó (Baúl 36.449.638 vs banco 21.516.485).
+- Al marcar «✅ Debitado y pagado» la fecha de débito viene con HOY (editable; muestra cuándo vencía). «Marcar N como debitados» también usa HOY.
+- «✅ Cheques ya pagados»: agrupados por día de débito con «📅 HOY mar 15/12 · N cheque(s) · ₲ X». Pruebas: t858, t859.

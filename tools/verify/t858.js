@@ -11,6 +11,6 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.click('#tesoreria [data-rec="mark"]'); await p.waitForTimeout(500);
  ok(await p.evaluate(()=>!!document.querySelector('.ask-ov')),'✅ Marcar pide confirmación');
  await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(800);
- ok(await p.evaluate(()=>window.__tes.st().chq.find(c=>c.id==='y1').st==='pag'),'el tildado quedó pagado');
+ ok(await p.evaluate(()=>{ const c=window.__tes.st().chq.find(c=>c.id==='y1'), h=new Date(), H=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0'); return c.st==='pag'&&c.fdeb===H; }),'el tildado quedó pagado con fecha de débito HOY (no la del vencimiento)');
  ok(!errs.length,'sin errores '+errs.join('|'));
  console.log(fail?'❌ t858':'✅ t858'); await b.close(); })();
