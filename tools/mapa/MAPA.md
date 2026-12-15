@@ -309,3 +309,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 ## v1721 · 15 dic — Cheques a pagar: siempre arranca por vencimiento (el más viejo primero) · atrasados y del día en grupos
 - El orden «💰 Monto» dura solo mientras mirás (TES_UI.apOrd); al entrar, siempre «📅 Vencimiento». El activo lleva ✅.
 - En el día del cobro: «⏰ ATRASADOS — vencieron antes y todavía no se cobraron · N · ₲» y «📅 VENCEN EL MIÉ 16/12 · N · ₲». Filas del día en azul suave (no negro). Prueba: t862.
+
+## v1722 · 15 dic — «Falta depositar» con la plata REAL del banco + venta promedio y cuánto sigue faltando
+- Antes el Calendario/Panel de control mostraba ₲ 6.453.312 (ya le sumaba la venta del día, cfg.ventaDia ₲ 20 M) y Saldos/Cheques a pagar ₲ 26.453.312.
+- Ahora en todos: número grande = con lo que hay hoy en el banco; abajo «💵 Venta promedio que entra: ₲ 20.000.000 (la plata que se recoge mañana de la venta de hoy) → con esa venta sigue faltando ₲ 6.453.312» (o «alcanza»). tesFaltaDia / tesVentaTxt; pcSt; tesSalFalta; tarjetas y resumen de Cheques a pagar.
+- Calendario: pasadas las 17 h el día de hoy ya no muestra falta (se mira el próximo cobro). Prueba: t861.
