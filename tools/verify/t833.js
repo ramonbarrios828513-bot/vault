@@ -1,0 +1,22 @@
+// v1683 · 📱 COMPRAS en el celular: la vista elegida en «Ver:» se respeta (Fila simple, Tabla, Tarjetas…) y sus botones funcionan con el dedo; «📱 Celular» vuelve a un producto por pantalla
+const setup=require('./rvlib.js');
+let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ const {b,p,errs}=await setup({vp:{width:390,height:844},ctx:{hasTouch:true,isMobile:true}});
+ await p.evaluate(()=>window.__ar.open()); await p.waitForTimeout(800); await p.click('#articulos [data-ar="demo1"]'); await p.waitForTimeout(1500);
+ await p.click('#articulos .cp-b.o'); await p.waitForTimeout(300); await p.fill('#plQ','distrimed'); await p.press('#plQ','Enter'); await p.waitForTimeout(1500);
+ const nm=await p.evaluate(()=>document.querySelectorAll('#articulos .ng-mob').length); ok(nm>=1,'arranca en el celu: un producto por pantalla ('+nm+')');
+ ok(!!await p.$('#articulos [data-ng="view"][data-v="mob"].y'),'el botón «📱 Celular» está marcado');
+ const tapV=async v=>{ const el=await p.$('#articulos [data-ng="view"][data-v="'+v+'"]'); await el.scrollIntoViewIfNeeded(); await el.tap(); await p.waitForTimeout(1200); };
+ await tapV('flt');
+ ok(await p.evaluate(()=>document.querySelectorAll('#articulos [data-ngfrow]').length>0 && !document.querySelector('#articulos .ng-mob')),'tocar «🎛️ Fila simple» la muestra de verdad en el celu');
+ ok(!!await p.$('#articulos [data-ng="view"][data-v="flt"].y'),'«Fila simple» queda marcada en amarillo');
+ const nb=await p.evaluate(()=>{ const r=document.querySelector('#articulos [data-ngfrow]'); return r?r.querySelectorAll('button').length:0; }); ok(nb>=6,'cada fila tiene sus botones ('+nb+')');
+ const btn=await p.$('#articulos [data-ngfrow] button'); await btn.scrollIntoViewIfNeeded(); const before=await p.evaluate(()=>document.body.innerText.length+'|'+document.querySelectorAll('.ico-ov,.ng-pop,[class*="flt"]').length);
+ await btn.tap(); await p.waitForTimeout(900);
+ const after=await p.evaluate(()=>document.body.innerText.length+'|'+document.querySelectorAll('.ico-ov,.ng-pop,[class*="flt"]').length);
+ ok(before!==after,'tocar un botón de la fila abre su cuadro ('+before+' → '+after+')');
+ await p.evaluate(()=>document.querySelectorAll('.ico-ov,.ng-fov').forEach(o=>o.remove()));
+ await tapV('tab'); ok(await p.evaluate(()=>!document.querySelector('#articulos .ng-mob')),'«📊 Tabla larga» también se respeta');
+ await tapV('mob'); ok(await p.evaluate(()=>document.querySelectorAll('#articulos .ng-mob').length>=1),'«📱 Celular» vuelve a un producto por pantalla');
+ ok(!errs.length,'sin errores '+errs.join('|'));
+ console.log(fail?'❌ t833':'✅ t833'); await b.close(); })();
