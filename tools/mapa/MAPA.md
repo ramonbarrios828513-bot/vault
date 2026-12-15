@@ -262,3 +262,9 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Botón «📷 Escanear» en el verificador (usa window.__barCam, el mismo lector por cámara de la caja).
 - Búsqueda manual al instante (220 ms, sin Enter) por nombre, principio activo, laboratorio, código Nissi o parte de la barra; lista para tocar.
 - t855 ampliado.
+
+## v1712 · 15 dic · Verificador: 📷 cámara fija (tablet)
+- Botón arriba «📷 Cámara fija: apagada / frontal / trasera» (se guarda en el aparato, localStorage vf-cam).
+- Prendida: la cámara queda siempre leyendo (BarcodeDetector o ZXing); al ver una barra (2 lecturas iguales, EAN válida) muestra el precio solo, con pitido; no repite el mismo código por 6 s.
+- Vista chica de la cámara abajo a la derecha. Al salir del verificador se apaga.
+- t855 ampliado.
