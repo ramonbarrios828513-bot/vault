@@ -257,3 +257,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Al pasar la barra (o tipear código/nombre): ⭐ mejor precio de hoy, tabla con todas las formas de pago (registrado / sin registrarte), promos de banco del día y aviso «Registrate gratis».
 - Usa el mismo cálculo de la caja (lineP); nunca muestra costo ni depósito. Vuelve a la espera a los 30 s. Salir: ✕ dos toques.
 - Prueba: t855 (PC y celular).
+
+## v1711 · 15 dic · Verificador: 📷 cámara y búsqueda al instante
+- Botón «📷 Escanear» en el verificador (usa window.__barCam, el mismo lector por cámara de la caja).
+- Búsqueda manual al instante (220 ms, sin Enter) por nombre, principio activo, laboratorio, código Nissi o parte de la barra; lista para tocar.
+- t855 ampliado.
