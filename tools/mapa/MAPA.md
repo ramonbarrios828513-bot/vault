@@ -250,3 +250,10 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1709 · 15 dic
 - «🗑️ Ya no existe»: doble confirmación sin dos cuadros seguidos (1.er toque → «⚠️ Tocá otra vez para confirmar», 2.º toque → un solo «Sí»). En el OPPO el segundo cuadro seguido se cerraba solo y la cuenta no se sacaba. Prueba t854 ampliada.
+
+## v1710 · 15 dic · 🖥️ Verificador de precios para clientes
+- Caja › 🧰 Herramientas › «🖥️ Verificador de precios (para clientes)», o la dirección terminada en `#verificador` (para dejar fija en una PC del pasillo).
+- Pantalla completa: en espera muestra «Pasá tu producto aquí», carrusel de promos de hoy, cotización y hora.
+- Al pasar la barra (o tipear código/nombre): ⭐ mejor precio de hoy, tabla con todas las formas de pago (registrado / sin registrarte), promos de banco del día y aviso «Registrate gratis».
+- Usa el mismo cálculo de la caja (lineP); nunca muestra costo ni depósito. Vuelve a la espera a los 30 s. Salir: ✕ dos toques.
+- Prueba: t855 (PC y celular).
