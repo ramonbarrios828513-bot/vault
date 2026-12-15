@@ -301,3 +301,7 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Caso real: QUIMFA ₲ 14.933.153 se debitó el 15/12 pero el cuadro trajo la fecha del cheque (14/12) → quedó antes del último saldo real y no se restó (Baúl 36.449.638 vs banco 21.516.485).
 - Al marcar «✅ Debitado y pagado» la fecha de débito viene con HOY (editable; muestra cuándo vencía). «Marcar N como debitados» también usa HOY.
 - «✅ Cheques ya pagados»: agrupados por día de débito con «📅 HOY mar 15/12 · N cheque(s) · ₲ X». Pruebas: t858, t859.
+
+## v1720 · 15 dic — «Falta depositar» inteligente: pasadas las 17 h mira MAÑANA; desde las 00:00, HOY
+- tesCorteLbl() / tesSalFalta(): «🔴 PARA MAÑANA mié 16/12 FALTA DEPOSITAR ₲ X» con detalle (atrasados sin debitar + los que vencen ese día − saldo en el banco). Antes de las 17 h (y desde las 00:00): «HOY».
+- Aplicado en: Saldos diarios, Cheques a pagar (tarjetas), Panel (🔴 2 · FALTA DEPOSITAR), tablero «Saldo de cada banco», Calendario del mes y Agenda de tareas (los atrasados se ven en el próximo cobro). El Panel de control ya lo hacía (v1415). Prueba: t861.
