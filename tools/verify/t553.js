@@ -1,7 +1,7 @@
 // v1308 · 💤 «No vuelven» mira todas las sucursales: separa al cliente que sigue en Nissifarma pero compra en otra sucursal del que no compra en ninguna
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
- await p.evaluate(()=>{ window.__vt.open(); }); await p.click('#ventas [data-vt="tdemo"]').catch(()=>{}); await p.waitForTimeout(500);
+ await p.evaluate(()=>{ window.__vt.open(); }); await p.evaluate(()=>document.querySelector('#ventas [data-vt="tdemo"]').click()).catch(()=>{}); await p.waitForTimeout(500);
  await p.evaluate(()=>{ const V=window.__vt.st(); V.obj={suc:'KM 7 Central',dia:0,vend:[],prod:{},nv:30,av:3}; const a=V.clients.find(x=>x.id==='cdemo0'), c=V.clients.find(x=>x.id==='cdemo1'); a.demo=0; a.n='Cliente Mudado'; c.demo=0; c.n='Cliente Perdido'; const D=864e5, now=Date.now(); V.sales=[]; V.hist=[{t:now-D,sales:[
    {t:now-40*D,cid:'cdemo0',suc:'KM 7 Central',total:100000,lines:[],pays:[]},{t:now-5*D,cid:'cdemo0',suc:'KM 8',total:60000,lines:[],pays:[]},{t:now-12*D,cid:'cdemo0',suc:'KM 8',total:30000,lines:[],pays:[]},
    {t:now-45*D,cid:'cdemo1',suc:'KM 7 Central',total:80000,lines:[],pays:[]}]}]; window.__vt.open(); });

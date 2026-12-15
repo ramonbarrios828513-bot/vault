@@ -2,7 +2,7 @@
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const W=+(process.env.W||1366); const {b,p,errs}=await setup({vp:{width:W,height:W>1000?768:900}});
  await p.evaluate(()=>{ window.__vt.open(); });
- await p.click('#ventas [data-vt="tdemo"]'); await p.waitForTimeout(900);
+ await p.evaluate(()=>document.querySelector('#ventas [data-vt="tdemo"]').click()); await p.waitForTimeout(900);
  const prep=(cat,cid)=>p.evaluate(([cat,cid])=>{ const V=window.__vt.st(); V.open=true; V.stock={GS:{50000:5,20000:5,10000:5,5000:5,2000:5,1000:5},BRL:{},USD:{}}; const t=V.tabs[0]; V.cur=t.id; t.cat=cat; t.cid=cid||''; t.cli=''; t.fp='ef'; t.bk=''; t.lines=[{aid:'m1',n:'Prueba PVP 100.000',q:1,pvp:100000,cost:35000,uq:1}]; window.__vt.open(); },[cat,cid]);
  const tt=(fp,bk)=>p.evaluate(([fp,bk])=>{ const V=window.__vt.st(); const t=V.tabs[0]; t.fp=fp; t.bk=bk||''; window.__vt.open(); return +document.querySelector('#ventas .vt-sum .vt-big, #ventas .vt-big').textContent.replace(/\D/g,''); },[fp,bk]);
  await prep('sd'); let r={ef:await tt('ef'),tc:await tt('tc')};

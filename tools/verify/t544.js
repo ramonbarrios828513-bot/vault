@@ -2,7 +2,7 @@
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
  await p.evaluate(()=>{ window.__vt.open(); });
- await p.click('#ventas [data-vt="tdemo"]').catch(()=>{}); await p.waitForTimeout(600);
+ await p.evaluate(()=>document.querySelector('#ventas [data-vt="tdemo"]').click()).catch(()=>{}); await p.waitForTimeout(600);
  // metas y datos
  await p.evaluate(()=>{ const V=window.__vt.st(); V.obj={suc:'KM 7 Central',dia:1000000,vend:[{n:'Ana',meta:500000},{n:'Beto',meta:400000}],prod:{},nv:30,av:3};
    V.arts.vk={id:'vk',va:1,n:'Kitadol Forte caja x20',u:20,bar:['7840199086491'],pvp:20000,costo:7000,cod:'1',frac:false,neg:'pvp'};

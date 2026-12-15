@@ -3,7 +3,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
  await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barFree=true; V.inv=null; V.invH=[]; V.facC=[]; V.sales=[]; V.tabs.forEach(t=>t.lines=[]); V.cur=V.tabs[0].id; V.tabs[0].k='v'; V.stock={GS:{100000:20,50000:10,20000:10,10000:10,5000:10,2000:10,1000:10,500:20,100:20,50:20},BRL:{},USD:{}}; window.__vt.open(); });
  await p.waitForTimeout(1300);
- await p.click('#ventas [data-vt="tvenc"]'); await p.waitForTimeout(500);
+ await p.evaluate(()=>document.querySelector('#ventas [data-vt="tvenc"]').click()); await p.waitForTimeout(500);
  const al=await p.evaluate(()=>document.body.innerText); ok(/Stock de prueba por vencimiento cargado/.test(al)&&/3 Caja/.test(al)&&/1 Blíster/.test(al),'🧪 carga 3 productos de prueba con stock por presentación y vencimiento');
  await p.screenshot({path:SH+'1-carga.png'}); await p.evaluate(()=>document.querySelectorAll('.ss-ov,.ask-ov,.vt-ss').forEach(o=>o.remove())); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
  await p.evaluate(()=>{ document.querySelectorAll('.ico-ov').forEach(o=>{ if(!o.closest('#ventas')) o.remove(); }); });
@@ -68,7 +68,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.click('#invOv [data-iv="cerrar"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(600);
  ok((await p.evaluate(()=>window.__inv.hist().length))===1,'inventario cerrado y en el historial');
  // borrar prueba
- await p.evaluate(()=>{ document.querySelectorAll('#invOv').forEach(o=>o.remove()); }); await p.click('#ventas [data-vt="tdel"]'); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(500);
+ await p.evaluate(()=>{ document.querySelectorAll('#invOv').forEach(o=>o.remove()); }); await p.evaluate(()=>document.querySelector('#ventas [data-vt="tdel"]').click()); await p.waitForTimeout(250); await p.click('.ask-ov [data-ak=yes], [data-cf=yes]'); await p.waitForTimeout(500);
  ok(await p.evaluate(()=>{ const V=window.__vt.st(); return !V.arts.dvA&&!V.lotes.dvA&&!V.pres.dvA; }),'🗑️ Borrar datos de prueba se lleva productos, presentaciones y lotes de prueba');
  ok(!errs.length,'sin errores '+errs.slice(0,3).join(' | '));
  await b.close(); process.exit(fail?1:0); })();

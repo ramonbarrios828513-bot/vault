@@ -1,7 +1,7 @@
 // v1307 · el cliente se busca SOLO por cédula o RUC (nunca por nombre); si en el cobro se escribe la C.I. de uno ya registrado, lo reconoce y aplica su descuento; el registro rápido pide primero la C.I. y no duplica
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
- await p.evaluate(()=>{ window.__vt.open(); }); await p.click('#ventas [data-vt="tdemo"]').catch(()=>{}); await p.waitForTimeout(500);
+ await p.evaluate(()=>{ window.__vt.open(); }); await p.evaluate(()=>document.querySelector('#ventas [data-vt="tdemo"]').click()).catch(()=>{}); await p.waitForTimeout(500);
  await p.evaluate(()=>{ document.querySelectorAll('.vt-ov').forEach(o=>o.remove()); const V=window.__vt.st(); V.open=true; V.pr.promos=[]; const c=V.clients.find(x=>x.id==='cdemo0'); c.demo=0; c.cat='cd'; c.ci='4567890'; c.n='Cliente Prueba Alfa'; V.clients.push(Object.assign({},c,{id:'cX2',n:'Cliente Prueba Beta',ci:'1234567',tjs:[]})); const t=V.tabs[0]; V.cur=t.id; t.cid=''; t.cli=''; t.cat='sd'; t.fp='ef'; t.lines=[{aid:'m1',n:'Kitadol prueba',q:1,pvp:100000,uq:1,cost:35000}]; window.__vt.open(); });
  await p.waitForTimeout(250);
  // buscador de la venta: por nombre no encuentra, por cédula sí

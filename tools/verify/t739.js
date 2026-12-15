@@ -3,7 +3,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
  await p.evaluate(()=>{ window.__vt.open(); const V=window.__vt.st(); V.open=true; V.pr=V.pr||{}; V.pr.barFree=true; V.pr.venLibre=0; V.inv=null; V.sales=[]; V.tabs.forEach(t=>t.lines=[]); V.cur=V.tabs[0].id; V.tabs[0].k='v'; window.__vt.open(); });
  await p.waitForTimeout(1300);
- await p.click('#ventas [data-vt="tvenc"]'); await p.waitForTimeout(500);
+ await p.evaluate(()=>document.querySelector('#ventas [data-vt="tvenc"]').click()); await p.waitForTimeout(500);
  await p.evaluate(()=>{ document.querySelectorAll('.ss-ov,.ask-ov,.vt-ss').forEach(o=>o.remove()); document.querySelectorAll('.ico-ov').forEach(o=>{ if(!o.closest('#ventas')) o.remove(); }); }); await p.keyboard.press('Escape');
  const bar=await p.evaluate(()=>window.__vt.st().arts.dvA.bar[0]);
  const scan=async()=>{ await p.click('#vtQ'); await p.fill('#vtQ',bar); await p.keyboard.press('Enter'); await p.waitForTimeout(500); };

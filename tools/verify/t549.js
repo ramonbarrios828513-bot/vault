@@ -1,7 +1,7 @@
 // v1307 · 🧠 «¿Cómo le conviene pagar?», reporte «Cómo se cobró» y control: el descuento es del cliente que queda al cobrar (cambiar el cliente recalcula y queda anotado), ticket a otro nombre queda marcado
 const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
 (async()=>{ const {b,p,errs}=await setup({vp:{width:1366,height:900}});
- await p.evaluate(()=>{ window.__vt.open(); }); await p.click('#ventas [data-vt="tdemo"]').catch(()=>{}); await p.waitForTimeout(500);
+ await p.evaluate(()=>{ window.__vt.open(); }); await p.evaluate(()=>document.querySelector('#ventas [data-vt="tdemo"]').click()).catch(()=>{}); await p.waitForTimeout(500);
  await p.evaluate(()=>{ document.querySelectorAll('.vt-ov').forEach(o=>o.remove()); const V=window.__vt.st(); V.open=true; V.sales=[]; V.stock={GS:{100000:5,50000:5,20000:5,10000:5,5000:5,2000:5,1000:5,500:5},BRL:{},USD:{}}; V.pr.promos=[{on:true,fp:'tc',bk:'Itaú',pct:30,dias:[0,1,2,3,4,5,6],todos:true}]; const c=V.clients.find(x=>x.id==='cdemo0'); c.demo=0; c.cat='cd'; c.tjs=[{tp:'cre',bk:'Itaú',mc:'Visa',n:3}]; const t=V.tabs[0]; V.cur=t.id; t.cid=c.id; t.cli=c.n; t.cat='cd'; t.fp='ef'; t.bk=''; t.lines=[{aid:'m1',n:'Kitadol prueba',q:1,pvp:100000,uq:1,cost:35000},{aid:'m2',n:'Zetamol prueba',q:1,pvp:40000,uq:1,cost:24000}]; window.__vt.open(); });
  await p.waitForTimeout(250); await p.click('#ventas [data-vt="cobrar"]'); await p.waitForTimeout(400);
  const cv=await p.evaluate(()=>(document.querySelector('.vt-ov [data-conv]')||{}).innerText||''); console.log(cv.replace(/\s+/g,' '));
