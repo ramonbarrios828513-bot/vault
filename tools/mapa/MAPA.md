@@ -289,3 +289,10 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Arriba: «💳 A pagar hoy (con atrasados)» vs «🏦 Saldo en los bancos» y «🔴 Falta depositar».
 - Si una cuenta tiene cheques a pagar pero está desvinculada (ej.: Basa-G), aviso con ↩️ Reactivar ahí mismo.
 - «✅ CHEQUES YA PAGADOS · revisar y corregir» (desplegable): filtro Mes / Desde–Hasta (fecha de débito) / Banco / búsqueda + atajos Hoy, 7 días, Este mes, Mes anterior, Todo. Por cheque: ✏️ Editar, ESTADO y ➖/🚫 descuenta. Prueba: t859.
+
+## v1718 · 15 dic — 🛵 Delivery: facturar al cobrar · 🔁 Corregir venta · 🎟️ Vale de compra (ventas de prueba, modelo para Alberto)
+- Pedido de delivery: botón «🛵 Cobrar en la puerta (forma de pago REAL) y facturar»: cada forma de pago con su total; si cambió, avisa la diferencia y pide motivo; transferencia/PIX/QR piden N.º de comprobante. Pasa a venta y abre el cobro. La venta guarda cobP (dijo → real).
+- Después del cobro de un delivery: «📲 Mandar el comprobante» por WhatsApp (wa.me, 595…) o correo (mailto).
+- 🧾 Ver tickets: por venta «🔁 Corregir» y «📲 Mandar», y «📋 Correcciones».
+- 🔁 Corregir: forma de pago (mismo total → 📝 corrección sin anular; o 🚫 siempre anular, V.pr.corrModo, lo cambia el dueño) · cambia el total → anula + factura nueva ligada (ref) · ↩️ devolución / 🚫 anular toda: stock y lotes vuelven; dinero 🎟️ vale de compra (favor del cliente + V.vales) o 💵 devolver. PIN de quien autoriza, motivo, V.corrs.
+- La venta ahora guarda el costo de cada renglón (para recalcular igual). Diseño: claude/delivery-cobro-y-correcciones.md. Prueba: t860.
