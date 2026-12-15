@@ -36,5 +36,6 @@ const URL='http://localhost:'+(process.env.NPORT||8105)+'/work.html', CODE='NISS
  const sb=await st(B.p,'x1'); ok(sb===50-2-4,'ingreso en la notebook: base nueva (50) sin perder lo vendido por los otros → '+sb);
  await B.p.evaluate(()=>window.__cjSync.panel()); await B.p.waitForTimeout(2500);
  ok(/Stock compartido de KM 8/.test(await B.p.evaluate(()=>document.body.innerText)),'el panel ☁️ explica el stock compartido y el interruptor 🧪');
+ ok(/VENDEDOR EXTERNO/.test(await B.p.evaluate(()=>document.body.innerText)),'el celular figura como 📱 VENDEDOR EXTERNO');
  ok(!errs.length,'sin errores '+errs.join('|').slice(0,300));
  console.log(fail?'❌ t850':'✅ t850'); await b.close(); })();
