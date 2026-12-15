@@ -241,3 +241,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1706 · 15 dic
 - Cuentas: el estado de cada cuenta (activa / desvinculada / ya no existe) se guarda con su hora (cfg.ctaSt) y al espejar gana el cambio más nuevo de CADA cuenta. Antes la lista entera del otro aparato pisaba la reactivación (Basa-G volvía a quedar desvinculada). Botón «🗑️ Ya no existe» en el aviso de desvinculadas (doble confirmación, historial guardado, se recupera en Mis empresas). Prueba t854.
+
+## v1707 · 15 dic
+- Cuentas: el estado con hora de cada cuenta (ctaSt) se aplica cada vez que se lee Tesorería, así una marca vieja que traiga el espejo (desvinculada / eliminada) no vuelve atrás lo que decidiste. Prueba t854 ampliada.

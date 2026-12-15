@@ -13,4 +13,6 @@ const yes=async p=>{ await p.evaluate(()=>{ const y=document.querySelector('.ask
  await p.evaluate(()=>document.querySelector('#tesoreria [data-ctagone="Ueno-R"]').click()); await p.waitForTimeout(300); await yes(p); await yes(p);
  const g=await p.evaluate(()=>{ const T=window.__tes.st(); return {gone:!!T.cfg.ctaGone['Ueno-R'], hist:T.sal.some(x=>x.cta==='Ueno-R'), ban:!!document.querySelector('#tesoreria [data-ctaon="Ueno-R"]')}; });
  ok(g.gone&&g.hist&&!g.ban,'🗑️ Ueno-R ya no aparece en el aviso y su historial queda guardado '+JSON.stringify(g));
+ await p.evaluate(()=>{ const T=window.__memcGet().tes; T.cfg.ctaOff['Basa-G']='2026-12-15'; delete T.cfg.ctaGone['Ueno-R']; /* el espejo trae marcas viejas sueltas */ window.__tes.open(); }); await p.waitForTimeout(500);
+ ok(await p.evaluate(()=>!document.querySelector('#tesoreria [data-ctaon="Basa-G"]') && !document.querySelector('#tesoreria [data-ctaon="Ueno-R"]')),'aunque el espejo traiga una marca vieja, manda el estado con hora (Basa-G activa, Ueno-R eliminada)');
  ok(!errs.length,'sin errores '+errs.join('|')); console.log(fail?'❌ t854':'✅ t854'); await b.close(); })();
