@@ -281,3 +281,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Ahora: huella `sv-h` (solo hashes) de lo que aparato y central tenían igual. Al reconectar, lo que cambió este aparato y la central no tocó queda y se sube. En cheques gana el cambio más reciente (c.u). Si los dos cambiaron, queda la central y lo propio se guarda aparte (`sv-resc`) → cuadro «🛟 Usar la mía / Dejar la de la central».
 - svCheck ya no descarta lo pendiente de subir (antes, a los 3 min, ganaba la central).
 - ♻️ Aviso arriba de Tesorería: cheques que el registro (hist) dice «✅ Debitado y pagado» y hoy están «A pagar». Se recuperan con fecha de débito y «¿descontar del saldo?», con doble confirmación, o «No es un pago». Prueba: t857.
+
+## v1716 · 15 dic — 🛟 «Volver a dejarlos como estaban» no respondía
+- El escucha de «📥 Recibir compra» (captura, [data-rec]) frenaba los botones de Tesorería data-rec all/selall/mark. Ahora los deja pasar. Prueba: t858.
