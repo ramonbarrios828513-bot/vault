@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async () => { const b = await chromium.launch(), p = await b.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto('http://localhost:' + (process.env.PORT || 8099) + '/work.html'); await p.waitForTimeout(3000);
+  await p.evaluate(() => { window.__cbk.st().busy = true; window.__cbk.open(); }); await p.waitForTimeout(1200);
+  await p.click('#cbkOv [data-cb="now"]'); await p.waitForTimeout(400);
+  const t1 = await p.textContent('#cbkOv'), d1 = await p.evaluate(() => document.querySelector('#cbkOv [data-cb="now"]').disabled);
+  await p.evaluate(() => { window.__cbk.st().busy = false; }); await p.waitForTimeout(1500);
+  const t2 = await p.textContent('#cbkOv');
+  const ok = t1.indexOf('Ya se está haciendo una copia') >= 0 && d1 && t2.indexOf('Hacer una copia ahora') >= 0 && !errs.length;
+  console.log(ok ? 'todo bien' : 'FALLA ' + d1 + ' | ' + t1.slice(300, 700) + ' | ' + t2.slice(300, 700) + errs.join('|')); await b.close(); })();

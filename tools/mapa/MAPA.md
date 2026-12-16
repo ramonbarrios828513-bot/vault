@@ -406,3 +406,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - La central vive ahora en el repositorio privado `desapego`, carpeta `grupo-nissi/` (proyecto de Cloudflare `grupo-nissi`, base D1 `grupo-nissi-db`, dirección sistema.gruponissi.com.py → CNAME `grupo-nissi.pages.dev`).
 - v1741 · 16 dic · 🗄️ «Copias automáticas en la central» ahora aparece en el buscador de ☰ Todas las herramientas (antes solo en la tarjeta del inicio, que se esconde después de hacer una copia). Prueba t874.
 - v1742 · 16 dic · 🗄️ Copias en la central sin parpadeo: al tocar un botón ya no salta arriba y la lista queda a la vista mientras se actualiza. Prueba t875.
+- v1743 · 16 dic · 🗄️ Copias en la central: si tocás «Hacer una copia ahora» mientras se hace la automática, avisa «Ya se está haciendo una copia… esperá unos segundos» (antes decía «No se pudo») y el botón queda en «⏳ Haciendo la copia…» hasta terminar. Prueba t876.
