@@ -10,7 +10,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await p.evaluate(()=>{ const V=window.__vt.st(); V.stk.vk=0; const t=V.tabs[0]; t.cat='sd'; t.fp='ef'; t.lines=[{val:true,aid:'vk',pid:'caja',pt:'caja',n:'Kitadol Forte caja x20',q:1,pvp:20000,cost:7000,uq:20}]; window.__vt.open(); }); await p.waitForTimeout(1300);
  await p.click('#ventas [data-vt="lsuc"]'); await p.waitForTimeout(400);
  ok(/⭐ Sucursal Espejo/.test(await p.evaluate(()=>document.querySelector('#sucDlg').innerText)),'el pedido urgente sugiere la sucursal espejo');
- await p.click('#sucDlg [data-str="Sucursal Espejo (pruebas)"]'); await p.waitForTimeout(500);
+ await p.click('#sucDlg [data-str="Sucursal Espejo (pruebas)"]'); await p.waitForTimeout(500); await p.click('#sucDlg [data-fok]'); await p.waitForTimeout(300); await p.click('#sucDlg [data-fclose]'); await p.waitForTimeout(300); 
  r=await st(); ok(r.stk===20&&r.esp===180,'transferido: 20 acá, la espejo queda en 180: '+JSON.stringify(r));
  await sw('Sucursal Espejo (pruebas)'); ok(/ventas abiertas/.test(await p.evaluate(()=>document.getElementById('toast').textContent))&&(await st()).suc==='KM 7 Central','no deja cambiar de sucursal con una venta abierta');
  await p.evaluate(()=>{ window.__vt.st().tabs[0].lines=[]; window.__vt.open(); }); await p.waitForTimeout(1300);

@@ -11,7 +11,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  ok(r.need==='40','hace falta 40 UN (2 cajas x20)');
  ok(/^⭐ KM 8/.test(r.rows[1])&&/10/.test(r.rows[1]),'⭐ sugiere KM 8: 10 días de stock, aunque Franco tiene más cantidad (900 pero 3 días)');
  ok(r.rows.some(x=>/KM 11/.test(x)&&/no alcanza/.test(x)),'KM 11 no alcanza (10 UN)');
- await p.click('#sucDlg [data-str="KM 8"]'); await p.waitForTimeout(500);
+ await p.click('#sucDlg [data-str="KM 8"]'); await p.waitForTimeout(500); await p.click('#sucDlg [data-fok]'); await p.waitForTimeout(300); await p.click('#sucDlg [data-fclose]'); await p.waitForTimeout(300); 
  const s=await p.evaluate(()=>{ const V=window.__vt.st(); return {stk:V.stk.vk, km8:V.sucS['KM 8'].vk.s, tr:V.transf.map(q=>q.de+'>'+q.a+':'+q.q+':'+q.modo), line:V.tabs[0].lines[0].tr&&V.tabs[0].lines[0].tr.de, toast:document.getElementById('toast').textContent.slice(0,110), pill:(document.querySelector('#ventas .vt-pill')||{}).innerText||''}; });
  console.log(JSON.stringify(s));
  ok(s.stk===40&&s.km8===360,'transferencia automática: el stock entra acá (40) y baja en KM 8 (360)');

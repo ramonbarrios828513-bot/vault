@@ -378,3 +378,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Toda sucursal sin stock suficiente tiene «📨 Solicitar igual» (`data-sno`, la sucursal aprueba o rechaza); la central queda como una opción más.
 - `dr` con guardia contra redibujo doble (blur → change).
 - Prueba: t871. (t555 «ticket RETIRAR EN» ya fallaba en v1733.)
+
+## v1735 · 16 dic — 📨 Ficha antes de pedir a otra sucursal
+- `sucDlg`: los botones `data-str/sno/senc/scen` ya NO mandan solos: abren la ficha `frmH()` (estado `fm`) con a dónde va (de → para), cuánto (`data-fq`), para qué (`sucfp` urgencia/reposición), para cuándo (`sucfc` ahora / hora `data-fh` / otro día `data-fd`), nota (`data-fn`). «✅ Enviar» (`data-fok`) y «← Volver» (`data-fback`). Al enviar, pantalla «✅ Listo» (`data-fdone`, `data-fclose`).
+- La solicitud guarda `para`, `cuando`, `nota`, `modo`; la transferencia también. La lista 📨 Solicitudes muestra para qué / cuándo / nota.
+- Pruebas: t872 (nueva); t555/t556/t558/t871 ahora confirman en la ficha.

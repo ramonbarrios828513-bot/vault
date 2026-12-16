@@ -20,7 +20,7 @@ const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?
  await init({}); await dlg(); R=await rows();
  ok(R.length>=3&&R.every(x=>/Solicitar igual/.test(x)),'sin stock cargado: cada sucursal tiene «📨 Solicitar igual»');
  ok(await p.$('#sucDlg [data-scen]')!==null,'la central sigue como una opción más');
- await p.click('#sucDlg [data-sno="Franco"]'); await p.waitForTimeout(400);
+ await p.click('#sucDlg [data-sno="Franco"]'); await p.waitForTimeout(400); await p.click('#sucDlg [data-fok]'); await p.waitForTimeout(300); await p.click('#sucDlg [data-fclose]'); await p.waitForTimeout(300); 
  const s=await p.evaluate(()=>{ const q=window.__vt.st().sol[0]; return q&&(q.de+':'+q.tipo); }); ok(/^Franco:nou/.test(s||''),'la solicitud va a Franco (la sucursal confirma): '+s);
  ok(!errs.length,'sin errores: '+errs.join(' | '));
  console.log(fail?'HAY FALLAS':'todo bien'); await b.close(); process.exit(fail?1:0); })();
