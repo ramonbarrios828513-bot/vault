@@ -355,3 +355,9 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - 👥 Inventario: «✔ Dejar así» con diferencia pide la clave de OTRA persona que la que contó (`o.ok2`); `V.pr.inv2 === false` lo apaga.
 - Avisos que se generan: registro/anexo/baja de aparatos, intentos bloqueados (otra sucursal, aparato WEB, inventario ajeno), fuera de horario, huellas, cambios de configuración, bitácora o ventas tocadas, diferencias de inventario faltantes.
 - Prueba: t869. Ganchos: `__segNow`, `__segBioTest`, `window.__seg`.
+
+## v1731 · 📑 Modelos de escritos de RR HH (15 dic)
+- Lista «📝 Escritos de RRHH»: arriba «✍️ ¿Qué querés preparar?» con botones grandes (`.es-menu`, `data-esn="lib" data-esmod=…`): Convocatoria a reunión, Comunicado, Llamado de atención, Pedido de descargo, Acta de reunión, Escrito libre y Objetivo de incentivo. Abajo «Otras herramientas» y «📂 Escritos guardados».
+- Escrito libre: select `data-esf="mod"` (ES_MODS / ES_MODT) + campos `femi` (fecha del escrito, date), `fecha` (date), `hora` (time), `lugar` (datalist de sucursales), `tema` (por defecto «conciliación y continuidad laboral»), `plazo`, `dirig` (f/s/t), `hecho`; se muestran según el modelo (`data-esms`). `esMod(E, A, f)` arma la hoja con membrete, nombre, C.I., cargo, sucursal; `esFL` fecha larga con día de la semana. Cambiar cualquier campo rearma (pregunta si la hoja se corrigió a mano). El modelo elegido queda en `pl-esc-last.mod`.
+- Accesos: botón «✍️ NOTAS Y ESCRITOS» en el encabezado del funcionario de la planilla (`.who-fi[data-rhesc][data-rhemp]`, abre con ese funcionario elegido vía `ES_PRE`), en el panel lateral de inicio («Trabajo» → `data-rhesc`) y en 🧰 Todas las herramientas (TOOLREG).
+- Prueba: t870.
