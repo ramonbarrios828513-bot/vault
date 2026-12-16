@@ -28,6 +28,12 @@ jobs:
           for d in data icons blob arquitecto instalar proveedor billetera; do [ -d "$d" ] && cp -r "$d" _site/; done
           cp arquitecto-web-latest.html _site/ 2>/dev/null || true
           printf '/*\n  Cache-Control: no-cache\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: same-origin\n' > _site/_headers
+      - name: 🛡️ Seguro anti-mezcla (el Baúl no lleva nada del Sistema Grupo Nissi)
+        if: env.HAS_CF == 'true'
+        run: |
+          if grep -rIlE "gn_users|gn_art|grupo-nissi-db|/api/crear-admin|X-Ses" _site functions 2>/dev/null; then
+            echo "⛔ Se encontró código del Sistema Grupo Nissi dentro del Baúl. No se publica."; exit 1; fi
+          echo "✅ Limpio: nada del Sistema Grupo Nissi."
       - name: Crear el proyecto la primera vez
         if: env.HAS_CF == 'true'
         uses: cloudflare/wrangler-action@v3
