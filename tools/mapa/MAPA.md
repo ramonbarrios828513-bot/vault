@@ -383,3 +383,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - `sucDlg`: los botones `data-str/sno/senc/scen` ya NO mandan solos: abren la ficha `frmH()` (estado `fm`) con a dónde va (de → para), cuánto (`data-fq`), para qué (`sucfp` urgencia/reposición), para cuándo (`sucfc` ahora / hora `data-fh` / otro día `data-fd`), nota (`data-fn`). «✅ Enviar» (`data-fok`) y «← Volver» (`data-fback`). Al enviar, pantalla «✅ Listo» (`data-fdone`, `data-fclose`).
 - La solicitud guarda `para`, `cuando`, `nota`, `modo`; la transferencia también. La lista 📨 Solicitudes muestra para qué / cuándo / nota.
 - Pruebas: t872 (nueva); t555/t556/t558/t871 ahora confirman en la ficha.
+
+## v1736 · 16 dic — 🌐 Mis direcciones y dominios
+- `window.__dom.open()` (después de `window.__skl`): lista fija `FIJAS` (webs del Grupo Nissi tienda./popa./joshi.gruponissi.com.py y Desapego, sistemas, dominios registrados, administración: Cloudflare, NIC.py, Gmail, Search Console) + propias en localStorage `baul-dominios` (agregar/editar con askBox, borrar con doble confirmación). Botones Abrir / Copiar / WhatsApp. Solo direcciones, nunca claves.
+- Acceso: tarjeta `f:dom` (sala Trabajo), botón `data-domopen` en el menú lateral Trabajo, TOOLREG (buscador).
+- Prueba: t873.
