@@ -322,3 +322,10 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1724 · 15 dic — Cheques propios adelantados: estado y separados
 - Cada adelantado muestra ESTADO (✅ Debitado dd/mm o ⏳ A pagar). Primero «⏳ FALTAN PAGAR · n · ₲», después «✅ YA DEBITADOS · n · ₲». Tarjetas: «⏳ Falta cubrir en el banco» (solo pendientes) y «✅ Ya debitados». Prueba: t864.
+
+## v1725 · 15 dic — 📉 MONITOR DE PÉRDIDAS FINANCIERAS (Tesorería, pestaña «perd»)
+- Cuenta como pérdida (dueño): 💳 tarjetas (adelanto de efectivo ~14 %/mes, intereses del resumen por financiar ANDE/IPS/terrenos, cargos; se cargan con «➕ Cargar costo de tarjeta», T.tarC), 💸 adelanto de cheques propios (tesAdvCalc), 💵 descuento de cheques de terceros (cfg.dsco), 🤝 intereses de préstamos (T.deu int, o mes si es «sin cuota/solo interés»; el del hermano también: es costo mientras haga falta el capital), 🏦 comisiones/multas/intereses del banco (T.mov), 🔴 cheques rechazados (cantidad).
+- Por mes y año, promedio, sube/baja, proyección anual, % de las ventas (venta promedio × días sin domingos), por tipo.
+- «📊 ¿Qué plata te sale más cara?»: % mensual de cada fuente (hermano 2 %, adelantos, tarjeta 14 %…).
+- «🔎 Por qué pasó»: cada adelanto/descuento con los cheques que vencían esa semana. «🛡️ Cómo evitarlo»: reserva del peor mes, venta extra por día, intereses que se ahorran, reglas.
+- Accesos desde «💵 Descuento de cheques» y «💳 Deudas y préstamos». Prueba: t865.
