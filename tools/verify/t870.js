@@ -12,7 +12,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  await set('mod','desc'); await set('hecho','Faltante en caja del turno tarde'); r=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText);
  ok(/SOLICITUD DE DESCARGO/.test(r)&&/descargo por escrito/.test(r)&&/2 día\(s\) hábil/.test(r)&&/Faltante en caja/.test(r),'pedido de descargo');
  await set('mod','acta'); await set('pedido','Se acordó seguir trabajando.'); r=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText); ok(/ACTA DE COMPARECENCIA/.test(r)&&/Se acordó seguir/.test(r)&&/Testigo/.test(r),'acta de comparecencia');
- await set('mod','com'); await set('dirig','s'); r=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText); ok(/COMUNICADO/.test(r)&&/todo el personal de la Sucursal KM8/i.test(r),'comunicado a toda la sucursal');
+ await set('mod','com'); await set('dirig','s'); r=await p.evaluate(()=>document.querySelector('.pl-escov .ed-doc').innerText); ok(/COMUNICADO/.test(r)&&/todo el personal de la Sucursal KM8/i.test(r),'comunicado a toda la sucursal'); ok(/convoca al personal a una reunión de conciliación/.test(r)&&/Gerencia de EMPRESA X/.test(r)&&!/Gerencia de TITULAR/.test(r),'comunicado con reunión: lleva día, hora y motivo; la Gerencia es de la empresa');
  await p.click('.pl-escov [data-ess]'); await p.waitForTimeout(300); await p.click('.ask-ov [data-ak=yes]'); await p.waitForTimeout(300); ok(await p.evaluate(()=>(window.__pla.st().cfg.escritos||[]).some(d=>d.f&&d.f.mod==='com')),'se guarda con el modelo');
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'sin desborde horizontal');
  ok(!errs.length,'sin errores '+errs.join('|')); await b.close(); }

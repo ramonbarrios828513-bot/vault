@@ -361,3 +361,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Escrito libre: select `data-esf="mod"` (ES_MODS / ES_MODT) + campos `femi` (fecha del escrito, date), `fecha` (date), `hora` (time), `lugar` (datalist de sucursales), `tema` (por defecto «conciliación y continuidad laboral»), `plazo`, `dirig` (f/s/t), `hecho`; se muestran según el modelo (`data-esms`). `esMod(E, A, f)` arma la hoja con membrete, nombre, C.I., cargo, sucursal; `esFL` fecha larga con día de la semana. Cambiar cualquier campo rearma (pregunta si la hoja se corrigió a mano). El modelo elegido queda en `pl-esc-last.mod`.
 - Accesos: botón «✍️ NOTAS Y ESCRITOS» en el encabezado del funcionario de la planilla (`.who-fi[data-rhesc][data-rhemp]`, abre con ese funcionario elegido vía `ES_PRE`), en el panel lateral de inicio («Trabajo» → `data-rhesc`) y en 🧰 Todas las herramientas (TOOLREG).
 - Prueba: t870.
+
+## v1732 · 📢 Comunicado que no queda vacío (15 dic)
+- El modelo Comunicado también muestra Día, Hora, Lugar y Motivo: si se elige el día, la hoja agrega la convocatoria (comparecencia para uno, «convoca al personal» para la sucursal o todos). Sin texto ni día, la hoja muestra un aviso amarillo de qué completar (antes quedaba una raya vacía).
+- «La Gerencia de …» usa el nombre de la empresa (o «Nissifarma»), nunca el nombre del titular.
+- Prueba: t870.
