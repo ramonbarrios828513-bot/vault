@@ -366,3 +366,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - El modelo Comunicado también muestra Día, Hora, Lugar y Motivo: si se elige el día, la hoja agrega la convocatoria (comparecencia para uno, «convoca al personal» para la sucursal o todos). Sin texto ni día, la hoja muestra un aviso amarillo de qué completar (antes quedaba una raya vacía).
 - «La Gerencia de …» usa el nombre de la empresa (o «Nissifarma»), nunca el nombre del titular.
 - Prueba: t870.
+
+## v1733 · 🖋️ Membrete y firmas de los escritos (15 dic)
+- `P.cfg.escFirma = {mem, ruc, f[]}` (por defecto NISSIFARMA, con RUC, firmas «Director General» y «Encargada de Recursos Humanos», sin nombres). `esHd` arma el membrete; `esFirmasH` pone al funcionario a la izquierda y las firmas de la empresa al lado, con 80 px para firma y sello. «La Gerencia de Nissifarma» sale del membrete.
+- Botón «🖋️ Membrete y firmas» (`data-esfir`) en la barra del escrito: nombre de arriba, RUC sí/no, una firma por renglón; guarda con confirmación y rearma la hoja (pregunta si estaba corregida a mano). Vale para modelos y escrito libre; el objetivo de incentivo no cambia.
+- Prueba: t870.
