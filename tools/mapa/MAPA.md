@@ -344,3 +344,14 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Aparato 🌐 WEB: solo «🌐 Vender online» (dueño, encargados, vendedores habilitados en V.pr.onl, con PIN); nunca caja, inventario, ajustes ni carga. La venta queda con online {by, rol, de} y dev.
 - Inventario: no se abre ni se suma a uno de otra sucursal. La máquina central genera «🔐 Habilitar aparato auditor» (código 6 dígitos, 30 min, permiso inventario, IP pública del local vía /cdn-cgi/trace). El auditor entra con el código y la misma IP (Wi-Fi/cable del local).
 - Doc para Alberto: claude/sucursales-aparatos-y-venta-online.md. Prueba: t868.
+
+## v1730 · 🛡️ Seguridad de las sucursales (15 dic)
+- Módulo SEG en el cierre de la caja (después de vsOnlCfg): botón `[data-segop]` en la barra ② con 🔔 de avisos nuevos → panel `#segOv` con pestañas 🔔 Avisos · 📜 Bitácora · 🖥️ Aparatos y QR · 🕘 Horario · 👆 Huella · 👥 Inventario · 📖 Guía (imprimible).
+- 📜 `segLog(k, txt, by, lv)` → `V.bit` numerada (`V.bitN`), encadenada SHA-256 (`p`→`h`) y firmada ECDSA con la clave del aparato (`kd`, `s`); `segVerify` detecta líneas cambiadas, borradas en el medio o al final. lv 'a' = aviso; `V.pr.segVisto` marca vistos (pide clave). `V.pr.segTel` = WhatsApp del dueño (wa.me).
+- 🔏 `segKeyEnsure`: clave ECDSA P-256 no exportable en IndexedDB `seg-nissi`; pública en `V.devReg[id].pk`. Cada venta cobrada se firma (`svM.sg`, `segSaleCore`); `segSalesCheck` avisa si se cambió después de cobrar. `⛔ Dar de baja` (`V.devReg[id].baja`) → `vsDev()` devuelve null y hay que registrar de nuevo.
+- 📱 QR: `segQrMake` (aparato registrado + clave) → enlace `#anx=` firmado, 10 min, IP del local; `segAnxAsk` controla firma, vencimiento, misma IP (`vsIp`), uso único (`seg-anx-used`) y pregunta antes de anexar.
+- 👆 `window.__segBio` (WebAuthn de plataforma, lista en localStorage `seg-bio`); `plkAsk` muestra «👆 Con huella o rostro».
+- 🕘 `V.pr.hor[suc] = {on, ab, ci}` (mismo horario = 24 h, cruza medianoche); fuera de hora, ini/abrir/cobrar y inventario abrir/unir piden clave → `V.horP[suc] = {until, by}` (1 h o hasta que abra).
+- 👥 Inventario: «✔ Dejar así» con diferencia pide la clave de OTRA persona que la que contó (`o.ok2`); `V.pr.inv2 === false` lo apaga.
+- Avisos que se generan: registro/anexo/baja de aparatos, intentos bloqueados (otra sucursal, aparato WEB, inventario ajeno), fuera de horario, huellas, cambios de configuración, bitácora o ventas tocadas, diferencias de inventario faltantes.
+- Prueba: t869. Ganchos: `__segNow`, `__segBioTest`, `window.__seg`.
