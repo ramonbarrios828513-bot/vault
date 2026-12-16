@@ -400,3 +400,7 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 ## v1739 · 16 dic — 🖼️ Ícono propio del Sistema Grupo Nissi
 - Script después del `<link rel="manifest">`: si `window.__GN`, cambia el manifiesto a `/icons/gn.webmanifest` (nombre «Sistema Grupo Nissi», corto «Grupo Nissi»), el apple-touch-icon `/icons/gn-apple-180.png`, el theme-color verde y el favicon. Íconos GN verde y dorado en `icons/gn-*.png`.
 - En Desapego (`functions/_middleware.js`): cada subdominio de tienda sirve su propio manifiesto, `icon.svg` y `apple-touch-icon.png` (T verde, P rosado, J negro y dorado, JR azul).
+
+## v1740 · 16 dic — 🏢 Grupo Nissi sale del Baúl
+- Pedido de Ramón: el Sistema Grupo Nissi es **otra empresa, otra app**, sin relación con el Baúl (el Baúl queda como su laboratorio). Se quitó del Baúl el script `__GN`/`__APPN` del head, el cambio de manifiesto e íconos GN, y el paso del dominio en `cloudflare.yml`. (Quedan referencias inertes a `window.__GN` en el título y la marca: sin el script valen el Baúl de siempre.)
+- La central vive ahora en el repositorio privado `desapego`, carpeta `grupo-nissi/` (proyecto de Cloudflare `grupo-nissi`, base D1 `grupo-nissi-db`, dirección sistema.gruponissi.com.py → CNAME `grupo-nissi.pages.dev`).

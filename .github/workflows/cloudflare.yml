@@ -44,15 +44,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: 6f17af0479fa8a6d9c9fd45c18a0921a
         run: |
           if npx -y wrangler@3 pages secret list --project-name=baul-nissi 2>/dev/null | grep -q VAPID_JWK; then echo "VAPID_JWK ya existe"; else node tools/vapid.mjs | npx -y wrangler@3 pages secret put VAPID_JWK --project-name=baul-nissi; fi
-      - name: Dirección del Sistema Grupo Nissi (sistema.gruponissi.com.py)
-        if: env.HAS_CF == 'true'
-        continue-on-error: true
-        env:
-          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: |
-          A=6f17af0479fa8a6d9c9fd45c18a0921a
-          curl -s -X POST "https://api.cloudflare.com/client/v4/accounts/$A/pages/projects/baul-nissi/domains" -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" --data '{"name":"sistema.gruponissi.com.py"}' | head -c 300; echo
-          curl -s "https://api.cloudflare.com/client/v4/accounts/$A/pages/projects/baul-nissi/domains" -H "Authorization: Bearer $CF_TOKEN" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);(j.result||[]).forEach(x=>console.log("DOMINIO", x.name, x.status))})'
       - name: Publicar
         if: env.HAS_CF == 'true'
         uses: cloudflare/wrangler-action@v3
