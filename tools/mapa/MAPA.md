@@ -388,3 +388,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - `window.__dom.open()` (después de `window.__skl`): lista fija `FIJAS` (webs del Grupo Nissi tienda./popa./joshi.gruponissi.com.py y Desapego, sistemas, dominios registrados, administración: Cloudflare, NIC.py, Gmail, Search Console) + propias en localStorage `baul-dominios` (agregar/editar con askBox, borrar con doble confirmación). Botones Abrir / Copiar / WhatsApp. Solo direcciones, nunca claves.
 - Acceso: tarjeta `f:dom` (sala Trabajo), botón `data-domopen` en el menú lateral Trabajo, TOOLREG (buscador).
 - Prueba: t873.
+
+## v1737 · 16 dic — 🏢 Sistema Grupo Nissi (réplica del Baúl)
+- Script en el `<head>`: `window.__GN` = abierto desde sistema.gruponissi.com.py (o `?gn=1`); `window.__APPN` = 'Sistema Grupo Nissi' / 'Baúl Nissi'. Cambia título, `#libTitle`, pantalla de entrada y `.brand`. Mismos módulos; los datos quedan aparte porque cada dirección (origen) guarda lo suyo y usa su propio código de nube.
+- `cloudflare.yml`: paso que agrega el dominio sistema.gruponissi.com.py al proyecto baul-nissi (falta el CNAME `sistema` → baul-nissi.pages.dev en Cloudflare DNS).
+- Mis direcciones: entrada «Sistema Grupo Nissi».
