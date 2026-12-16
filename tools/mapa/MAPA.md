@@ -393,3 +393,6 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Script en el `<head>`: `window.__GN` = abierto desde sistema.gruponissi.com.py (o `?gn=1`); `window.__APPN` = 'Sistema Grupo Nissi' / 'Baúl Nissi'. Cambia título, `#libTitle`, pantalla de entrada y `.brand`. Mismos módulos; los datos quedan aparte porque cada dirección (origen) guarda lo suyo y usa su propio código de nube.
 - `cloudflare.yml`: paso que agrega el dominio sistema.gruponissi.com.py al proyecto baul-nissi (falta el CNAME `sistema` → baul-nissi.pages.dev en Cloudflare DNS).
 - Mis direcciones: entrada «Sistema Grupo Nissi».
+
+## v1738 · 16 dic — 📄 Ficha del Grupo Nissi para imprimir
+- En «🌐 Mis direcciones y dominios»: bloque «📄 Documentos del Grupo Nissi» con 🖨️ Imprimir (`data-domprint`) y 👁️ Ver (`data-domver`). `FICHA()` arma la hoja A4: dominio, servidores DNS, registros CNAME, direcciones, dónde se administra, pendientes y recuadro para anotar a mano (sin claves). `window.__dom.ficha()` para pruebas.
