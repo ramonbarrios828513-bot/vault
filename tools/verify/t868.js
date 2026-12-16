@@ -1,0 +1,36 @@
+// v1729 · 🔒 cada aparato de sucursal vende, abre caja e inventario SOLO en su sucursal (registro con clave) y no tiene venta online · 🌐 aparato WEB: solo venta online (habilitados con PIN), sin caja, inventario, ajustes ni carga de productos
+const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'✔ ':'✘ FALLA ')+m); if(!c) bad++; };
+const reg=async(p,v)=>{ await p.evaluate(()=>document.querySelector('[data-vdev]').click()); await p.waitForTimeout(300); await p.evaluate((v)=>{ const r=[...document.querySelectorAll('#vsRegOv input[name="vsr"]')].find(x=>x.value===v); r.checked=true; document.querySelector('#vsRegOv [data-vr="ok"]').click(); },v); await p.waitForTimeout(600); };
+const fake=async(p,k)=>{ await p.evaluate((k)=>{ document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()); const b=document.createElement('button'); b.dataset.vt=k; document.getElementById('ventas').appendChild(b); b.click(); b.remove(); },k); await p.waitForTimeout(300); return p.evaluate(()=>document.body.innerText); };
+(async()=>{ for (const vp of [{width:1366,height:900},{width:390,height:844}]) { const {b,p,errs}=await setup({vp});
+ await p.evaluate(()=>{ window.__vsStrict=1; window.__vsTestKey='Dueño'; try{localStorage.removeItem('vt-dev');}catch(e){} window.__vt.open(); const V=window.__vt.st(); V.sucs=[{n:'KM 7'},{n:'KM 8'},{n:'SANTA ANA'}]; V.obj=V.obj||{}; V.obj.suc=''; V.open=false; window.__vt.open(); });
+ await p.waitForTimeout(800); await p.evaluate(()=>document.querySelectorAll('.ico-ov,.ask-ov,.vt-aut').forEach(o=>o.remove()));
+ ok(await p.evaluate(()=>/Registrar este aparato/.test((document.getElementById('vtSucBar')||{}).innerText||'')),'aparato sin registrar: pide registrarlo');
+ await reg(p,'KM 8');
+ let r=await p.evaluate(()=>{ const sel=document.querySelector('[data-vsuc]'); return {suc:window.__vt.st().obj.suc, dis:[...sel.options].filter(o=>o.disabled).map(o=>o.value), on:!!document.querySelector('[data-von]')}; });
+ ok(r.suc==='KM 8'&&r.dis.indexOf('KM 7')>=0&&r.dis.indexOf('SANTA ANA')>=0&&r.dis.indexOf('KM 8')<0,'aparato de KM 8: KM 7 y Santa Ana 🔒');
+ ok(!r.on,'el aparato de sucursal NO tiene venta online');
+ await p.evaluate(()=>{ const s=document.querySelector('[data-vsuc]'); const o=[...s.options].find(x=>x.value==='KM 7'); o.disabled=false; s.value='KM 7'; s.dispatchEvent(new Event('change',{bubbles:true})); }); await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>window.__vt.st().obj.suc==='KM 8'&&/Este aparato es de KM 8/.test(document.body.innerText)),'forzar KM 7: no deja');
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()); window.__vt.st().inv={id:'ivx',suc:'KM 7',fase:'cont',it:{},t0:Date.now()}; });
+ ok(/inventario abierto de KM 7/.test(await fake(p,'inv')),'inventario abierto de KM 7: no se puede contar desde el aparato de KM 8');
+ await p.evaluate(()=>{ window.__vt.st().inv=null; });
+ await p.evaluate(()=>{ const V=window.__vt.st(); window.__vsTestIp='181.1.2.3'; V.inv={id:'iv8',suc:'KM 8',fase:'cont',it:{},t0:Date.now(),room:'r8'}; document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()); const b=document.createElement('button'); b.dataset.ivaut='1'; document.body.appendChild(b); b.click(); b.remove(); }); await p.waitForTimeout(400);
+ const au=await p.evaluate(()=>{ const a=window.__vt.st().inv.aut; return {a, txt:document.body.innerText}; });
+ ok(au.a&&au.a.ip==='181.1.2.3'&&au.a.perm&&au.a.perm[0]==='inv'&&/red de esta sucursal/.test(au.txt)&&/^\d{6}$/.test(au.a.c)&&au.a.exp>Date.now()&&new RegExp('Código para el aparato auditor: '+au.a.c).test(au.txt),'la máquina de la sucursal genera el código de auditor (30 min)');
+ await p.evaluate(()=>{ window.__vt.st().inv=null; document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()); });
+ await p.evaluate(()=>document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()));
+ await reg(p,'__web');
+ ok(await p.evaluate(()=>/Aparato WEB/.test(document.getElementById('vtSucBar').innerText)&&!!document.querySelector('[data-von]')),'aparato WEB: tiene «🌐 Vender online»');
+ ok(/aparato WEB/.test(await fake(p,'ini'))&&/aparato WEB/.test(await fake(p,'inv'))&&/aparato WEB/.test(await fake(p,'arts')),'WEB no abre caja, no hace inventario ni carga productos');
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()); window.__vsTestWho='Pedro Vendedor'; document.querySelector('[data-von]').click(); }); await p.waitForTimeout(300);
+ await p.evaluate(()=>{ const r=[...document.querySelectorAll('#vsOnOv input[name="vso"]')].find(x=>x.value==='SANTA ANA'); r.checked=true; document.querySelector('#vsOnOv [data-vo="ok"]').click(); }); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>/no está habilitado/.test(document.querySelector('#vsOnOv [data-vom]').textContent)),'vendedor no habilitado: no vende online');
+ await p.evaluate(()=>{ window.__vt.st().pr.onl=['Pedro Vendedor']; document.querySelector('#vsOnOv [data-vo="ok"]').click(); }); await p.waitForTimeout(600);
+ r=await p.evaluate(()=>({suc:window.__vt.st().obj.suc, on:window.__vt.st().obj.online, bar:(document.getElementById('vtSucBar')||{}).innerText||''}));
+ ok(r.suc==='SANTA ANA'&&r.on&&r.on.by==='Pedro Vendedor'&&/VENTA ONLINE desde SANTA ANA/.test(r.bar),'habilitado: vende online desde Santa Ana');
+ await p.evaluate(()=>{ document.querySelectorAll('.ico-ov,.ask-ov,.ss-ov').forEach(o=>o.remove()); document.querySelector('[data-vonx]').click(); }); await p.waitForTimeout(400);
+ ok(await p.evaluate(()=>!window.__vt.st().obj.online),'«Salir» termina la venta online');
+ ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'sin desborde horizontal');
+ ok(!errs.length,'sin errores '+errs.join('|')); await b.close(); }
+ console.log(bad?'❌ t868':'✅ t868'); })();

@@ -338,3 +338,9 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - 📄 PDF armado en el aparato (cc2Pdf, Helvetica WinAnsi, sin internet ni librerías). 📤 Compartir (navigator.share con el PDF), 🟢 WhatsApp (comparte el PDF si se puede; si no, lo descarga y abre wa.me con el resumen), ✉️ Correo (descarga + mailto), 🖨️ Imprimir. Prueba: t866.
 
 ## v1728 · 15 dic — Caja abierta: «⚙️ Modo» (Barra libre, Ver tickets) en una fila a lo ancho, sin hueco a la derecha (.vt-cmodo). Prueba: t867.
+
+## v1729 · 15 dic — 🔒 Cada aparato en su sucursal · 🌐 venta online solo web · 🔐 auditor anexado por la máquina central (misma red)
+- Registro del aparato (una vez, clave dueño/encargado; localStorage 'vt-dev' + V.devReg; ID de sucursal V.sucId S01…). Aparato de sucursal: «Vendo desde» con las otras 🔒; no puede abrir caja, remesar, pagar, billetes, inventario, ajustes ni carga de productos de otra sucursal.
+- Aparato 🌐 WEB: solo «🌐 Vender online» (dueño, encargados, vendedores habilitados en V.pr.onl, con PIN); nunca caja, inventario, ajustes ni carga. La venta queda con online {by, rol, de} y dev.
+- Inventario: no se abre ni se suma a uno de otra sucursal. La máquina central genera «🔐 Habilitar aparato auditor» (código 6 dígitos, 30 min, permiso inventario, IP pública del local vía /cdn-cgi/trace). El auditor entra con el código y la misma IP (Wi-Fi/cable del local).
+- Doc para Alberto: claude/sucursales-aparatos-y-venta-online.md. Prueba: t868.
