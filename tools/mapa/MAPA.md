@@ -331,3 +331,8 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Accesos desde «💵 Descuento de cheques» y «💳 Deudas y préstamos». Prueba: t865.
 
 ## v1726 · 15 dic — Adelantados: la fila ya debitada va toda en verde (tr.adv-pg). Prueba: t864.
+
+## v1727 · 15 dic — 🖨️ Cheques a cubrir: rango, por fecha o por cuenta, PDF propio, WhatsApp/correo/compartir
+- Botones: Hoy · Mañana (próximo cobro, por defecto pasadas las 17 h) · Hasta el viernes · Próximos 7 días · Desde/Hasta a mano. «Incluir atrasados» (tildado).
+- 📅 Por fecha: ⏰ atrasados primero y después día por día con total del día, acumulado y «falta depositar hasta este día». 🏦 Por cuenta: como antes. Resumen con venta promedio.
+- 📄 PDF armado en el aparato (cc2Pdf, Helvetica WinAnsi, sin internet ni librerías). 📤 Compartir (navigator.share con el PDF), 🟢 WhatsApp (comparte el PDF si se puede; si no, lo descarga y abre wa.me con el resumen), ✉️ Correo (descarga + mailto), 🖨️ Imprimir. Prueba: t866.
