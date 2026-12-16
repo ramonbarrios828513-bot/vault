@@ -371,3 +371,10 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - `P.cfg.escFirma = {mem, ruc, f[]}` (por defecto NISSIFARMA, con RUC, firmas «Director General» y «Encargada de Recursos Humanos», sin nombres). `esHd` arma el membrete; `esFirmasH` pone al funcionario a la izquierda y las firmas de la empresa al lado, con 80 px para firma y sello. «La Gerencia de Nissifarma» sale del membrete.
 - Botón «🖋️ Membrete y firmas» (`data-esfir`) en la barra del escrito: nombre de arriba, RUC sí/no, una firma por renglón; guarda con confirmación y rearma la hoja (pregunta si estaba corregida a mano). Vale para modelos y escrito libre; el objetivo de incentivo no cambia.
 - Prueba: t870.
+
+## v1734 · 16 dic — ⏱️ Urgencia al pedir a otra sucursal
+- `sucRank(x, need, mo, ds)`: `mo` = 'dias' (por defecto: más días de stock después de dar), 'cerca' (la más cercana por Km), 'dlv' (primero la sucursal donde está el delivery `V.dlvSuc`, después la más cercana). Siempre primero las que pueden dar sin quedarse sin la última unidad.
+- `sucDlg`: fila «⏱️ ¿Qué tan urgente?» (radios `name=sucurg`, select `data-sdl`), texto de ayuda `data-surgh`.
+- Toda sucursal sin stock suficiente tiene «📨 Solicitar igual» (`data-sno`, la sucursal aprueba o rechaza); la central queda como una opción más.
+- `dr` con guardia contra redibujo doble (blur → change).
+- Prueba: t871. (t555 «ticket RETIRAR EN» ya fallaba en v1733.)
