@@ -329,3 +329,5 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - «📊 ¿Qué plata te sale más cara?»: % mensual de cada fuente (hermano 2 %, adelantos, tarjeta 14 %…).
 - «🔎 Por qué pasó»: cada adelanto/descuento con los cheques que vencían esa semana. «🛡️ Cómo evitarlo»: reserva del peor mes, venta extra por día, intereses que se ahorran, reglas.
 - Accesos desde «💵 Descuento de cheques» y «💳 Deudas y préstamos». Prueba: t865.
+
+## v1726 · 15 dic — Adelantados: la fila ya debitada va toda en verde (tr.adv-pg). Prueba: t864.

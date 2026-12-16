@@ -10,6 +10,7 @@ const setup=require('./rvlib.js'); let bad=0; const ok=(c,m)=>{ console.log((c?'
  ok(/Falta cubrir en el banco 25\.000\.000/i.test(t),'falta cubrir solo lo pendiente (25.000.000)');
  ok(/Ya debitados 30\.000\.000/i.test(t),'ya debitados 30.000.000');
  ok(t.indexOf('15603603')<t.indexOf('15603580')&&/FALTAN PAGAR/i.test(t)&&/YA DEBITADOS ·/i.test(t)&&/✅ Debitado/.test(t),'primero los pendientes, después los debitados con su estado');
+ ok(await p.evaluate(()=>{ const r=document.querySelector('#tesoreria tr.adv-pg'); return !!r&&getComputedStyle(r.querySelector('td')).backgroundColor==='rgb(22, 101, 52)'; }),'la fila debitada va toda en verde');
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'sin desborde horizontal');
  ok(!errs.length,'sin errores '+errs.join('|')); await b.close(); }
  console.log(bad?'❌ t864':'✅ t864'); })();
