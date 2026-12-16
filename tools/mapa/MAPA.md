@@ -336,3 +336,5 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - Botones: Hoy · Mañana (próximo cobro, por defecto pasadas las 17 h) · Hasta el viernes · Próximos 7 días · Desde/Hasta a mano. «Incluir atrasados» (tildado).
 - 📅 Por fecha: ⏰ atrasados primero y después día por día con total del día, acumulado y «falta depositar hasta este día». 🏦 Por cuenta: como antes. Resumen con venta promedio.
 - 📄 PDF armado en el aparato (cc2Pdf, Helvetica WinAnsi, sin internet ni librerías). 📤 Compartir (navigator.share con el PDF), 🟢 WhatsApp (comparte el PDF si se puede; si no, lo descarga y abre wa.me con el resumen), ✉️ Correo (descarga + mailto), 🖨️ Imprimir. Prueba: t866.
+
+## v1728 · 15 dic — Caja abierta: «⚙️ Modo» (Barra libre, Ver tickets) en una fila a lo ancho, sin hueco a la derecha (.vt-cmodo). Prueba: t867.
