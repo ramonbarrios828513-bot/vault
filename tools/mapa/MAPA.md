@@ -396,3 +396,7 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 
 ## v1738 · 16 dic — 📄 Ficha del Grupo Nissi para imprimir
 - En «🌐 Mis direcciones y dominios»: bloque «📄 Documentos del Grupo Nissi» con 🖨️ Imprimir (`data-domprint`) y 👁️ Ver (`data-domver`). `FICHA()` arma la hoja A4: dominio, servidores DNS, registros CNAME, direcciones, dónde se administra, pendientes y recuadro para anotar a mano (sin claves). `window.__dom.ficha()` para pruebas.
+
+## v1739 · 16 dic — 🖼️ Ícono propio del Sistema Grupo Nissi
+- Script después del `<link rel="manifest">`: si `window.__GN`, cambia el manifiesto a `/icons/gn.webmanifest` (nombre «Sistema Grupo Nissi», corto «Grupo Nissi»), el apple-touch-icon `/icons/gn-apple-180.png`, el theme-color verde y el favicon. Íconos GN verde y dorado en `icons/gn-*.png`.
+- En Desapego (`functions/_middleware.js`): cada subdominio de tienda sirve su propio manifiesto, `icon.svg` y `apple-touch-icon.png` (T verde, P rosado, J negro y dorado, JR azul).
