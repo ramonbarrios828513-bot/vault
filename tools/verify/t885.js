@@ -1,0 +1,14 @@
+// v1753 · en cada cuenta: ✅ dejar el monto / ➕ sumar / ➖ restar · 💾 Guardar siempre visible
+const setup=require('./rvlib.js'); let fail=0; const ok=(c,m)=>{ console.log((c?'✔':'✘ FALLA')+' '+m); if(!c) fail++; };
+(async()=>{ for (const W of [1366,360]) { const {b,p,errs}=await setup({vp:{width:W,height:W>500?800:740}});
+ await p.evaluate(()=>{ const T=window.__tes.st(); const h=new Date(); const y=new Date(h-2*864e5); const f=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0'); ['Basa-G','Cont-difer-G','Cont-vista-G','Itau-R','Continental-R','Gnb-R','Ueno-R','BAUL ADM','CAJA SR'].forEach((c,i)=>T.sal.push({id:'s'+i,cta:c,f:f,h:'10:00',m:1000000*(i+1)})); window.__tes.ui.tab='apag'; window.__tes.open(); }); await p.waitForTimeout(1000);
+ await p.evaluate(()=>{ const b=document.createElement('button'); b.dataset.tx2='sal'; document.getElementById('tesoreria').appendChild(b); b.click(); }); await p.waitForTimeout(800);
+ const vis = await p.evaluate(()=>{ const b=document.querySelector('[data-s="ok"]'); const r=b.getBoundingClientRect(); return r.bottom<=innerHeight+2 && r.top>=0; }); ok(vis, W+' 💾 Guardar se ve sin bajar');
+ ok((await p.$$('[data-s="op"]')).length>=27, W+' cada cuenta tiene dejar / sumar / restar');
+ await p.fill('[data-sc="0"]','14399026'); await p.waitForTimeout(200); ok(/14\.399\.026/.test(await p.textContent('[data-dif="0"]')), W+' dejar: muestra cómo queda');
+ await p.click('[data-s="op"][data-op="sum"][data-i="1"]'); await p.fill('[data-sc="1"]','500000'); await p.waitForTimeout(200); ok(/2\.500\.000/.test(await p.textContent('[data-dif="1"]')), W+' sumar: 2.000.000 + 500.000');
+ await p.click('[data-s="op"][data-op="res"][data-i="2"]'); await p.fill('[data-sc="2"]','500000'); await p.waitForTimeout(200); ok(/2\.500\.000/.test(await p.textContent('[data-dif="2"]')), W+' restar: 3.000.000 − 500.000');
+ await p.click('[data-s="ok"]'); await p.waitForTimeout(900); await p.evaluate(()=>{ document.querySelectorAll('.dbl-ov [data-dbl="si"]').forEach(x=>x.click()); }); await p.waitForTimeout(400); await p.evaluate(()=>{ document.querySelectorAll('.dbl-ov [data-dbl="si"]').forEach(x=>x.click()); }); await p.waitForTimeout(600);
+ const sv = await p.evaluate(()=>{ const T=window.__tes.st(), h=new Date(), f=h.getFullYear()+'-'+String(h.getMonth()+1).padStart(2,'0')+'-'+String(h.getDate()).padStart(2,'0'); return [T.sal.some(x=>x.cta==='Basa-G'&&x.f===f&&+x.m===14399026), T.sal.some(x=>x.cta==='Cont-difer-G'&&x.f===f&&+x.m===2500000), T.sal.some(x=>x.cta==='Cont-vista-G'&&x.f===f&&+x.m===2500000)]; }); ok(sv[0], W+' dejar el monto: Basa-G queda 14.399.026'); ok(sv[1]&&sv[2], W+' sumar y restar guardados bien');
+ ok(!errs.length, W+' sin errores '+errs.join(' | ')); await p.screenshot({path:'/home/claude/gnt/b885-'+W+'.png'}); await b.close(); }
+ console.log(fail?'fallas '+fail:'TODO OK'); })().catch(e=>{ console.log('✘ Error '+e.message); process.exit(1); });
