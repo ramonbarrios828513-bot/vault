@@ -421,3 +421,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1755 (17-dic-2026): Planilla → botón «📤 Pasar funcionarios al Sistema Grupo Nissi» (solo ficha, vacaciones y neto real de noviembre 2026). Prueba t887.
 - v1756 (17-dic-2026): «Pasar funcionarios» lleva IPS como lo calcula la planilla (con/mixto = IPS, factura/categoría sin IPS = sin IPS), inactivos/de baja y neto de noviembre calculado si no se cerró. Prueba t887.
 - v1757 (18-dic-2026): 🎯 Descuentos inteligentes: referencia como «% del tope» (por grupo, rubro o producto), interruptores por regla «todas las formas de pago toman la referencia» y «sin datos = registrado» (✅ sí · ⛔ no · ↳ hereda), margen bajo marcado (proveedor no pasa la retención). Prueba t888.
+- v1758 (18-dic-2026): Compras (#articulos): mientras abre ya muestra «← Volver» (en celulares lentos aparecía el ✕ de emergencia, informe de botones Android 335×658). Prueba t889.
