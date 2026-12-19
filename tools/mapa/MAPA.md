@@ -434,3 +434,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1768 · 18 dic · 📥 ¿Cómo lo vas a cargar? (Proveedores → Cargar facturas/extracto): «A mano» con su color y el 👁 adentro; en el celular las 3 formas una debajo de otra (t897)
 - v1769 · 18 dic · 📂 Grupos y subgrupos de Vital: nombres reales (125 grupos, 651 subgrupos) y cada ficha se ordena sola por su código interno (MIG 04 «G2-S41»), solo lo vacío; el nombre del dueño manda (t898)
 - v1770 · 19 dic · Venta: casillero «Total» reparte en cascada entre vencimientos (el que vence antes primero) + sugerencia de llevar combinado con otra presentación que vence antes. Inventario: 🏆 Ranking de diferencias por persona, ubicación y motivo (t899, t900).
+- v1771 · 19 dic · 🏢 Mis empresas: botón «📤 Pasar Mis empresas al Sistema Grupo Nissi» (archivo con nombre, RUC y titular; no pasa por el chat).
