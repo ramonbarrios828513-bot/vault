@@ -432,3 +432,4 @@ Cada cambio deja su nota `/* vNNNN (decisión/pedido del dueño) … */` en la a
 - v1766 · 18 dic · 🔗 enlace del vendedor: 🔁 contrapropuesta de cantidad (con su motivo) y ➕ productos nuevos sugeridos; en la orden el comprador acepta su cantidad (una o todas) o deja las suyas, y suma los sugeridos que quiera · prueba t895
 - v1767 · 18 dic · 🔎 Buscador de RUC con el listado público de la DNIT (ex SET): carga ruc0…ruc9 (.zip/.txt) en cajones por los 4 últimos números (nube del Baúl o este aparato), busca nombre/DV/estado; aviso en 👥 Clientes al escribir el RUC (t896)
 - v1768 · 18 dic · 📥 ¿Cómo lo vas a cargar? (Proveedores → Cargar facturas/extracto): «A mano» con su color y el 👁 adentro; en el celular las 3 formas una debajo de otra (t897)
+- v1769 · 18 dic · 📂 Grupos y subgrupos de Vital: nombres reales (125 grupos, 651 subgrupos) y cada ficha se ordena sola por su código interno (MIG 04 «G2-S41»), solo lo vacío; el nombre del dueño manda (t898)
